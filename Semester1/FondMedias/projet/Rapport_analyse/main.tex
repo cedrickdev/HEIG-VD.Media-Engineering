@@ -1,0 +1,110 @@
+\documentclass[11pt,a4paper]{article}
+
+% -----------------------------------------------------
+% ENCODAGE ET LANGUE
+% -----------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+% -----------------------------------------------------
+% MISE EN PAGE
+% -----------------------------------------------------
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\usetikzlibrary{calc,arrows}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+% -----------------------------------------------------
+% DOCUMENT
+% -----------------------------------------------------
+\begin{document}
+\pagestyle{empty}
+
+% =====================================================
+% EN-TÊTE
+% =====================================================
+
+\colorbox{white}{
+    \begin{minipage}[c]{0.16\textwidth}
+        \begin{flushright}
+            \includegraphics[width=3.2cm]{Heig-MEI.png}
+        \end{flushright}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.62\textwidth}
+        \begin{center}
+
+            {\LARGE \textbf{Analyse technique}}\\[0.15cm]
+
+            {\large \textbf{La Triennale de Setouchi}}
+
+            \vspace{0.3cm}
+
+            \textbf{Étudiant :} Cédrick Vanel TCHINDA FEZE
+
+        \end{center}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.16\textwidth}
+        \begin{flushleft}
+            \includegraphics[width=3.2cm]{HES_SO_logo.png}
+        \end{flushleft}
+    \end{minipage}
+}
+
+\vspace{0.2cm}
+
+\noindent
+\begin{tikzpicture}
+    \path[use as bounding box] (0,0)--(\linewidth,0);
+    \draw[thick] (0,0)--(\linewidth,0);
+\end{tikzpicture}
+
+\vspace{0.5cm}
+
+% =====================================================
+% ANALYSE
+% =====================================================
+
+\section*{1. Utilisation des images fournies}
+
+Oui, j'ai pu utiliser les images fournies. J'ai quand même fait attention à leur qualité, surtout quand je les agrandissais dans InDesign, car certaines pouvaient devenir moins nettes.
+
+J'ai donc essayé de ne pas trop agrandir les photos. Le logo d’origine étant pixelisé, j’ai récupéré celui disponible sur le site officiel, puis j’ai supprimé son arrière-plan à l’aide de Photoshop afin d’obtenir un rendu plus propre sur la couverture.
+
+\vspace{0.5cm}
+
+\section*{2. Impression de la photo d'Arief-R}
+
+La photo d'Arief-R est en \textbf{RVB} avec un profil \textbf{sRGB}, alors qu'une impression professionnelle utilise généralement le \textbf{CMJN}.
+
+Lors de la conversion, certaines couleurs visibles à l'écran ne peuvent pas être reproduites exactement par les encres CMJN. Les couleurs les plus saturées peuvent donc devenir moins vives ou légèrement différentes à l'impression.
+
+\vspace{0.5cm}
+
+\section*{3. Éléments techniques à surveiller pour l'impression}
+
+Pour obtenir une bonne qualité d'impression, il faut contrôler la résolution  des images, idéalement proche de \textbf{300 ppp} à leur taille d'utilisation.
+
+Il faut également vérifier les profils colorimétriques et la conversion vers le CMJN, les fonds perdus ainsi que les marges de sécurité.
+
+Les images doivent être correctement liées dans InDesign et ne pas être excessivement agrandies. Les logos et les éléments graphiques devraient de préférence être vectoriels.
+
+Enfin, il faut exporter un PDF adapté à l'impression en respectant les paramètres demandés par l'imprimeur.
+
+\vfill
+
+\begin{center}
+    \small
+    HEIG-VD -- Fondamentaux des médias -- Analyse technique
+\end{center}
+
+\end{document}
