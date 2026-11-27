@@ -1,0 +1,1350 @@
+\documentclass[11pt,a4paper]{article}
+
+% =====================================================
+% ENCODAGE, LANGUE, POLICE
+% =====================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% =====================================================
+% MISE EN PAGE
+% =====================================================
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shadows}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{pdflscape}
+\usepackage{ragged2e}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,calc,backgrounds,fit}
+
+% -----------------------------------------------------
+% Qualité des images : pdfLaTeX intègre les PNG sans
+% perte (aucun ré-échantillonnage). La compression
+% ci-dessous est elle aussi sans perte (Flate).
+% Les captures (3024 x 1900 px) sont donc restituées
+% à environ 450 ppp dans le PDF final.
+% -----------------------------------------------------
+\pdfcompresslevel=9
+\pdfobjcompresslevel=2
+\pdfimageresolution=144
+\graphicspath{{images/}{./}}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=crsred,
+    urlcolor=blue!60!black,
+    pdftitle={Analyse d'écosystème digital -- Croix-Rouge suisse},
+    pdfauthor={Cédrick Vanel TCHINDA FEZE}
+}
+
+\definecolor{crsred}{HTML}{C8102E}
+\definecolor{crsdark}{HTML}{8E1B1B}
+\definecolor{crsgrey}{HTML}{F2F2F2}
+
+\newcolumntype{P}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+
+% Tableaux aérés : interligne plus grand, colonnes espacées,
+% filets fins et lignes alternées pour la lisibilité
+\renewcommand{\arraystretch}{1.45}
+\setlength{\tabcolsep}{7pt}
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\setlength{\heavyrulewidth}{0.9pt}
+\setlength{\lightrulewidth}{0.5pt}
+\newcommand{\thead}[1]{\textbf{\color{white}#1}}
+\newcommand{\theadrow}{\rowcolor{crsdark}}
+\newcommand{\zebra}{\rowcolors{2}{white}{crsgrey}}
+\newcommand{\tabsource}[1]{\par\vspace{3pt}{\footnotesize\textit{Source :} #1\par}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Analyse d'écosystème digital -- Croix-Rouge suisse}
+\fancyhead[R]{\small Marketing digital 1}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+% -----------------------------------------------------
+% Capture d'écran : cadre fin + légende + source
+% \capture[largeur]{fichier}{légende}{source}{label}
+% -----------------------------------------------------
+\newcommand{\capture}[5][0.97\textwidth]{%
+\begin{figure}[H]
+    \centering
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}%
+    \fcolorbox{gray!50}{white}{\includegraphics[width=#1,height=0.42\textheight,keepaspectratio]{#2}}}
+    \caption{#3}\label{#5}
+    \vspace{-2pt}
+    {\footnotesize\textit{Source :} #4\par}
+\end{figure}}
+
+% Encadré « à retenir »
+\newcommand{\aretenir}[1]{%
+\par\noindent\colorbox{crsgrey}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{À retenir.} #1}}\par}
+
+% =====================================================
+\begin{document}
+% =====================================================
+
+% =====================================================
+% PAGE DE TITRE
+% =====================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  % bandeau rouge
+  \fill[crsred] ([yshift=-4.2cm]current page.north west) rectangle ([yshift=-15.2cm]current page.north east);
+  \fill[crsdark] ([yshift=-15.2cm]current page.north west) rectangle ([yshift=-15.5cm]current page.north east);
+  % logos
+  \node[anchor=north west] at ([xshift=2cm,yshift=-1.4cm]current page.north west) {\includegraphics[height=1.5cm]{Heig-MEI.png}};
+  \node[anchor=north east] at ([xshift=-2cm,yshift=-1.4cm]current page.north east) {\includegraphics[height=1.5cm]{HES_SO_logo.png}};
+  % titre
+  \node[anchor=north west,text=white,align=left,text width=17cm] at
+([xshift=2cm,yshift=-5.4cm]current page.north west)
+  {{\fontsize{30}{34}\selectfont\bfseries Analyse d'écosystème digital}\\[0.5cm]
+   {\LARGE La Croix-Rouge suisse (CRS)}\\[0.25cm]
+   {\large\ttfamily redcross.ch/fr}};
+  % capture du site, à cheval sur le bandeau
+  \node[anchor=north,inner sep=0pt,drop shadow={opacity=0.35,shadow xshift=1.5mm,shadow yshift=-1.5mm}]
+    at ([yshift=-11.3cm]current page.north)
+    {\setlength{\fboxsep}{0pt}\fcolorbox{gray!40}{white}{\includegraphics[width=13cm]{accueil.png}}};
+  % bloc infos
+  \node[anchor=south west,align=left] at ([xshift=2cm,yshift=2.2cm]current page.south west)
+    {\begin{tabular}{@{}l@{\hspace{0.6cm}}l}
+      {\color{crsred}\textbf{Étudiant}} & Cédrick Vanel TCHINDA FEZE \\[2pt]
+      {\color{crsred}\textbf{Cours}} & M55/2 -- Marketing digital 1 \\[2pt]
+      {\color{crsred}\textbf{Enseignant}} & Prof. Arnaud Dufour \\[2pt]
+      {\color{crsred}\textbf{Filière}} & Ingénierie des médias, HEIG-VD \\[2pt]
+      {\color{crsred}\textbf{Date}} & 30 novembre 2026 \\
+    \end{tabular}};
+  \draw[crsred,line width=1.2pt] ([xshift=1.6cm,yshift=2.2cm]current page.south west) -- ([xshift=1.6cm,yshift=6.2cm]current page.south west);
+\end{tikzpicture}
+\end{titlepage}
+
+% =====================================================
+% SOMMAIRE + MÉTHODE
+% =====================================================
+\tableofcontents
+\vspace{0.8cm}
+
+\section*{Note méthodologique}
+\addcontentsline{toc}{section}{Note méthodologique}
+
+J'ai fait cette analyse \textbf{de l'extérieur}, comme n'importe quel visiteur. Je n'avais pas accès aux outils internes de la CRS (statistiques du site, fichier des donateurs, statistiques des réseaux sociaux). Les chiffres que je donne sont donc ceux que tout le monde peut voir. D'autres, comme le taux d'ouverture de la newsletter ou le nombre de dons faits en ligne, ne sont pas publics.
+
+La plupart des captures d'écran datent du 24 octobre 2026. Les autres relevés (TikTok, YouTube, code source, test Lighthouse) datent du 19 novembre 2026. Je me suis servi d'une extension de navigateur qui détecte les technologies, du code source des pages, de Google Lighthouse et des rapports officiels de la CRS.
+Les références suivent la norme ISO~690 et sont regroupées en fin de
+document.1
+
+\newpage
+
+% =====================================================
+% 1. ORGANISATION
+% =====================================================
+\section{L'organisation de référence : la Croix-Rouge suisse}
+
+\subsection{Histoire et statut}
+
+La Croix-Rouge suisse (CRS) a été fondée en 1866, trois ans après
+la création à Genève du Comité international de la Croix-Rouge (CICR),
+par Henry Dunant et d'autres fondateurs
+\cite{crs-histoire}. Elle est reconnue par le CICR depuis le 22 août
+1866 \cite{crs-orga24}. En 1951,
+un arrêté fédéral en a fait l'\textbf{unique société nationale de la
+Croix-Rouge en Suisse} \cite{arrete1951}. Ce texte lui donne aussi un rôle d'appui aux autorités, en particulier au service sanitaire de l'armée \cite{arrete1951}.
+
+Comme toutes les sociétés nationales, elle se réfère aux sept principes
+fondamentaux du Mouvement : humanité, impartialité, neutralité,
+indépendance, volontariat, unité et universalité \cite{crs-ra24}. En
+2026, la CRS fête ses 160 ans \cite{crs-histoire}. On retrouve cet anniversaire partout dans sa communication («~Depuis 160 ans. Là.
+Par humanité.~»), visible sur Facebook et LinkedIn
+(figures~\ref{fig:facebook} et~\ref{fig:linkedin}).
+
+\subsection{Une organisation en réseau}
+
+Derrière le nom «~CRS~», il y a en fait plusieurs organisations, et cela se voit directement sur Internet
+(voir section~\ref{sec:points}) \cite{crs-orga24} :
+
+\begin{itemize}
+    \item l'\textbf{association nationale}, dont le siège est à Berne ;
+    \item \textbf{24 associations cantonales}, indépendantes sur le plan juridique, qui assurent la plupart des services sur le terrain (transport,
+    aide aux proches aidants, garde d'enfants malades, etc.) ;
+    \item \textbf{4 organisations de sauvetage} : Samaritains Suisse,
+    Société Suisse de Sauvetage (SSS), REDOG (chiens de recherche) et
+    Société Suisse des Troupes Sanitaires ;
+    \item des \textbf{institutions}, dont Transfusion CRS Suisse SA, qui
+    gère le don du sang en Suisse.
+\end{itemize}
+
+\subsection{Activités, produits et services}
+
+\begin{itemize}
+    \item \textbf{Aide au quotidien et en cas d'urgence en Suisse :}
+    aide aux personnes âgées et aux proches aidants, transports
+    bénévoles (18,6 millions de kilomètres parcourus en 2025),
+    ergothérapie (102\,873 heures), recherche de personnes disparues,
+    regroupement familial \cite{crs-apercu25,crs-offre}.
+    \item \textbf{Formation :} la CRS est le deuxième prestataire de cours
+    à la population en Suisse \cite{crs-ra24}. En 2025, 171\,119
+    personnes ont suivi un cours Croix-Rouge \cite{crs-apercu25}.
+    L'offre est diffusée avec les associations cantonales et les
+    organisations de sauvetage \cite{crs-formations}.
+    \item \textbf{Sauvetage et don du sang :} 252\,703 dons de sang
+    en 2025 \cite{crs-apercu25}, collectés notamment lors de collectes
+    mobiles dans 1\,040 localités \cite{crs-orga24}.
+    \item \textbf{Professions de la santé :} reconnaissance et
+    enregistrement des diplômes étrangers, sur mandat fédéral
+    \cite{crs-diplomes}.
+    \item \textbf{Coopération internationale :} aide d'urgence et projets
+    de développement dans 45 pays en 2025, avec 133 projets menés à
+    l'étranger et 41 sociétés nationales soutenues \cite{crs-apercu25}.
+\end{itemize}
+
+\subsection{Chiffres clés}
+
+Le tableau~\ref{tab:chiffres} rassemble les données consolidées de
+l'ensemble des organisations CRS. Il ne faut pas les confondre avec ceux de l'association nationale seule, dont le produit n'est «~que~» de 122 millions de CHF, soit moins d'un cinquième du total.
+
+\begin{table}[H]
+\centering
+\caption{Chiffres clés de la Croix-Rouge suisse (ensemble des organisations CRS)}
+\label{tab:chiffres}
+\zebra
+\begin{tabular}{P{9.6cm}rr}
+\toprule
+\theadrow
+\thead{Indicateur} & \thead{2024} & \thead{2025} \\
+\midrule
+Produit d'exploitation (mio CHF) & 650,1 & 667,7 \\
+Charges d'exploitation (mio CHF) & 689,6 & 702,1 \\
+Résultat (mio CHF) & +1,2 & $-$4,5 \\
+Produit des associations cantonales (mio CHF) & -- & 365,4 \\
+Produit des institutions, p.\,ex. Transfusion (mio CHF) & -- & 168,1 \\
+Produit de l'association nationale (mio CHF) & 118 & 121,6 \\
+Collaboratrices et collaborateurs & 5\,783 & 5\,870 \\
+Équivalents plein temps & 2\,941 & 2\,927 \\
+Bénévoles & 48\,432 & 48\,381 \\
+Heures de bénévolat & 3\,099\,835 & 3\,022\,423 \\
+Membres & 472\,306 & 473\,762 \\
+Pays d'intervention & 39 & 45 \\
+\bottomrule
+\end{tabular}
+\tabsource{Croix-Rouge suisse, \textit{Aperçu financier 2025} \cite{crs-apercu25} ; produit 2024 de l'association : \textit{Rapport annuel 2024 : finances} \cite{crs-finances24}. «~--~» : non publié dans l'aperçu.}
+\end{table}
+
+Deux chiffres m'ont frappé, et ils comptent pour le marketing digital :
+
+\begin{itemize}
+    \item \textbf{La CRS vend beaucoup.} Sur les 668 millions de produits
+    2025, 297 millions (44\,\%) proviennent de livraisons et de
+    prestations (cours, transports, services, sang) et 236 millions
+    (35\,\%) des pouvoirs publics. Les dons privés ne pèsent que 96
+    millions (14\,\%) \cite{crs-apercu25}. Le site doit donc
+    \emph{vendre des services} autant que collecter des dons.
+    \item \textbf{94\,\% des fonds sont affectés en Suisse}, seulement 6\,\% à l'étranger \cite{crs-apercu25}. Pourtant, le public pense surtout aux urgences à l'étranger (Soudan, Ukraine). L'image de la CRS ne correspond donc pas vraiment à l'endroit où va l'argent.
+\end{itemize}
+
+Pour l'association nationale seule, les dons ont atteint 46 millions de
+CHF en 2025 : 26 millions de dons privés, 9 millions de legs et
+successions, 6 millions d'entreprises, 3 millions de fondations et
+2 millions de cantons et communes \cite{crs-finances25}. Les legs font donc environ un cinquième des dons. Pas étonnant qu'ils aient leur propre page sur le site \cite{crs-legs}.
+
+\subsection{Publics cibles}
+
+\begin{itemize}
+    \item \textbf{Bénéficiaires :} seniors, proches aidants, personnes
+    migrantes, familles en difficulté, victimes de crises à l'étranger
+    \cite{crs-offre} ;
+    \item \textbf{Donateurs :} particuliers (ponctuels ou réguliers),
+    testateurs, entreprises et fondations ;
+    \item \textbf{Bénévoles :} près de 48\,000 personnes, dont 9\,900
+    jeunes \cite{crs-ra24} ;
+    \item \textbf{Clients :} participants aux cours (171\,119 en 2025)
+    \cite{crs-apercu25}, entreprises qui forment leur personnel,
+    acheteurs de la boutique en ligne ;
+    \item \textbf{Institutions et médias :} Confédération, cantons et
+    communes (236 millions de prestations des pouvoirs publics en 2025)
+    \cite{crs-apercu25}, Chaîne du Bonheur \cite{crs-finances25},
+    journalistes.
+\end{itemize}
+
+\subsection{Concurrents et homologues}
+
+Sur le marché des dons, la CRS est en concurrence avec les autres
+organisations d'entraide. En 2024, 2,25 milliards de francs leur ont été
+versés \cite{zewo-stat24}. Parmi les organisations comparables, on
+trouve \textbf{Caritas Suisse}, \textbf{Médecins Sans Frontières
+Suisse} et \textbf{Terre des hommes}. Toutes travaillent en Suisse et à l'étranger, et toutes demandent des dons au grand public. Sur le marché des cours, la concurrence vient plutôt des écoles
+privées de premiers secours. Les Samaritains, eux, font partie de la
+famille CRS \cite{crs-orga24}. J'ai retenu Caritas et MSF pour le benchmark
+(section~\ref{sec:benchmark}), car ils visent les mêmes donateurs et leurs formulaires de don se comparent facilement.
+
+\newpage
+
+% =====================================================
+% 2. TRANSFORMATION DIGITALE
+% =====================================================
+\section{La transformation digitale du secteur humanitaire}
+
+Pendant longtemps, les ONG ont récolté leur argent par bulletin de versement, par courrier et dans la rue. Ces moyens existent encore. Mais quatre changements ont transformé leur façon de travailler.
+
+\subsection{Le don devient numérique et mobile}
+
+En Suisse, TWINT est le moyen de paiement numérique le plus utilisé
+pour les dons et celui qui rapporte le plus de dons \cite{zewo-stat24}. En 2025, 93\,\% des
+organisations certifiées Zewo proposaient un paiement numérique ou une
+QR-facture en ligne \cite{zewo-stat25}. Il y a toutefois un revers : le don numérique moyen (95 CHF) est deux fois plus
+faible que le virement bancaire (198 CHF) \cite{zewo-stat24}, et 84\,\%
+des organisations jugent les frais des solutions de paiement trop
+élevés \cite{zewo-stat25}. Il faut donc plus de donateurs, et les garder grâce au don régulier. Or le prélèvement LSV+, très utilisé pour
+les dons récurrents, sera supprimé au plus tard le 30 septembre 2028
+\cite{zewo-stat25}. Les ONG vont devoir trouver autre chose pour les dons réguliers.
+
+\subsection{La communication passe par l'image et la vidéo courte}
+
+Les réseaux sociaux permettent de montrer le terrain : témoignages, coulisses, vidéos au format vertical. Selon l'étude INKA publiée dans le
+\textit{Rapport sur les dons Suisse 2025}, la valeur de communication
+des organisations à but non lucratif sur les réseaux sociaux a augmenté
+de près de 45\,\% entre 2024 et 2025. Aucun autre canal n'a autant progressé. Les ONG misent de plus en plus sur leurs propres comptes. L'étude rappelle quand même qu'être vu ne suffit pas à être cru, et qu'il devient plus difficile de capter l'attention
+\cite{spendenreport25}.
+
+Le même rapport constate que les dons numériques directs sont
+«~restés en deçà des attentes~» malgré les investissements. Il met l'accent sur deux points : le choix des canaux et la fidélité des donateurs,
+qui «~doit être repensée~» \cite{spendenreport25}.
+
+\subsection{Les services aux bénéficiaires se numérisent}
+
+Inscriptions aux cours, demandes de prestations, recrutement de
+bénévoles : beaucoup de démarches se font maintenant en ligne. La Fédération internationale (FICR) en a fait une priorité. Sa stratégie digitale repose sur deux piliers : un \textbf{modèle de maturité numérique} en trois étapes, qui permet à chaque société nationale de voir où elle en est, et une organisation pour partager les ressources \cite{ifrc-strategy}.
+
+\subsection{La donnée et l'IA au service de la relation}
+
+Un fichier de donateurs bien tenu (CRM) permet d'adapter le message à chaque personne. Les tests A/B comparent deux versions d'un formulaire pour garder la meilleure. Les chatbots répondent aux questions les plus courantes. Le cours rappelle aussi que Google et les IA comme ChatGPT font partie de l'écosystème : une organisation doit y apparaître, et y être bien présentée \cite{dufour2026}.
+
+\subsection{Les contraintes : données sensibles et fracture numérique}
+
+Les ONG traitent des données très sensibles (santé, statut migratoire).
+La loi fédérale sur la protection des données (LPD), révisée et en
+vigueur depuis le 1\textsuperscript{er} septembre 2023 \cite{lpd},
+impose d'informer clairement les personnes sur l'usage de leurs données.
+Autre limite : une partie des bénéficiaires, surtout les personnes
+âgées, n'utilise pas ou peu Internet : le digital ne peut donc pas remplacer complètement le courrier ou le contact direct.
+
+\aretenir{Le digital ne remplace pas la collecte classique, il s'y ajoute. Et comme toutes les ONG utilisent les mêmes plateformes et les mêmes moyens de paiement, la concurrence entre elles se voit davantage.}
+
+\newpage
+
+% =====================================================
+% 3. COMPOSANTS
+% =====================================================
+\begin{landscape}
+\section{Les composants de l'écosystème digital}
+
+\subsection{Tableau synthétique}
+
+Le tableau~\ref{tab:composants} liste les composants que j'ai trouvés. Tous
+les liens ont été testés le 19 novembre 2026. Le public indiqué est une estimation personnelle, faite d'après les contenus publiés.
+
+{\renewcommand{\arraystretch}{1.6}
+\zebra
+\begin{longtable}{P{3.0cm}P{4.4cm}P{9.4cm}P{5.6cm}}
+\caption{Composants de l'écosystème digital de la CRS}
+\label{tab:composants}\\
+\toprule
+\theadrow
+\thead{Catégorie} & \thead{Composant} & \thead{Rôle et public principal} & \thead{Lien} \\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\thead{Catégorie} & \thead{Composant} & \thead{Rôle et public principal} & \thead{Lien} \\
+\midrule
+\endhead
+\bottomrule
+\multicolumn{4}{l}{\footnotesize\textit{Source :} relevé de l'auteur sur \url{https://www.redcross.ch/fr} et les comptes liés en pied de page, 19 novembre 2026.}\\
+\endlastfoot
+
+Site central &
+Site institutionnel (FR, DE, IT, EN) &
+Point d'entrée de l'écosystème : missions, actualités, offre de
+services, appels aux dons. Tous publics. &
+\href{https://www.redcross.ch/fr}{redcross.ch/fr} \\
+
+Collecte &
+Formulaire de don en ligne &
+Dons ponctuels et réguliers, plus de dix moyens de paiement dont
+TWINT. Donateurs particuliers. &
+\href{https://www.redcross.ch/fr/aidez-nous/faire-un-don/faire-un-don-en-ligne-pour-la-croix-rouge-suisse}{Faire un don} \\
+
+Collecte &
+Legs et testament &
+Information et prise de contact pour les legs. Seniors, testateurs. &
+\href{https://www.redcross.ch/fr/aidez-nous/faire-un-don/heritages-legs}{Héritages et legs} \\
+
+E-commerce &
+Boutique en ligne &
+Vente d'articles : trousses de premiers secours, couteaux, gourdes,
+bijoux, cadeaux solidaires. Grand public. &
+\href{https://shop.redcross.ch/}{shop.redcross.ch} \\
+
+Services &
+Cours et formations &
+Portail de formation, cours de premiers secours et de sauvetage.
+Particuliers, entreprises. &
+\href{https://www.redcross.ch/fr/notre-offre/formations-et-perfectionnements}{Formations} \\
+
+Services &
+Transfusion CRS Suisse &
+Information sur le don du sang, recherche de collectes.
+Donneurs de sang. &
+\href{https://www.blutspende.ch/fr}{blutspende.ch/fr} \\
+
+Services / IA &
+Chatbot «~reconnaissance des diplômes~» &
+Assistant en ligne pour la reconnaissance des diplômes étrangers
+dans les professions de la santé. Personnes migrantes. &
+\href{https://www.redcross.ch/fr/notre-offre/professions-de-la-sante-reconnaissance-et-enregistrement}{Professions de la santé} \\
+
+Accessibilité &
+Langue facile à lire &
+Version simplifiée du site pour les personnes ayant des difficultés de
+lecture. &
+\href{https://www.redcross.ch/fr-simple/langue-facile-a-lire}{Langue facile à lire} \\
+
+Réseau &
+24 sites cantonaux &
+Prestations locales, bénévolat régional. Bénéficiaires et bénévoles
+locaux. Ex. : Genève, Vaud. &
+\href{https://www.croix-rouge-ge.ch}{croix-rouge-ge.ch},
+\href{https://www.croixrougevaudoise.ch}{croixrougevaudoise.ch} \\
+
+Réseaux sociaux &
+Facebook (FR et DE) &
+Actualités, campagnes, communauté. Adultes 35+. &
+\href{https://www.facebook.com/CroixRougeSuisse}{facebook.com/CroixRougeSuisse} \\
+
+Réseaux sociaux &
+Instagram (FR et DE) &
+Récits en images, carrousels explicatifs. 20--40 ans. &
+\href{https://www.instagram.com/croixrouge_ch/}{@croixrouge\_ch} \\
+
+Réseaux sociaux &
+TikTok (FR et DE) &
+Vidéos courtes, prévention. Jeunes de 16 à 25 ans. &
+\href{https://www.tiktok.com/@croixrouge_ch}{@croixrouge\_ch} \\
+
+Réseaux sociaux &
+LinkedIn (page unique) &
+Recrutement, partenariats, prises de position. Professionnels. &
+\href{https://www.linkedin.com/company/309737/}{linkedin.com/company/309737} \\
+
+Réseaux sociaux &
+YouTube (FR et DE) &
+Bibliothèque vidéo : campagnes, reportages. Grand public. &
+\href{https://www.youtube.com/@CroixRougeSuisse}{@CroixRougeSuisse} \\
+
+Réseaux sociaux &
+X (ex-Twitter) &
+Lien encore présent dans le pied de page. Médias, institutions. &
+\href{https://twitter.com/CroixRouge_CH}{@CroixRouge\_CH} \\
+
+Relation directe &
+Newsletter &
+Récits et actualités, à intervalles réguliers. Sympathisants, donateurs. &
+\href{https://www.redcross.ch/fr/newsletter}{redcross.ch/fr/newsletter} \\
+
+Phygital &
+Campagne «~2 x Noël~» &
+Colis de dons déposés à La Poste, avec SRG SSR et Coop ; relais en
+ligne. Grand public. &
+\href{https://www.redcross.ch/fr/service-medias/2-x-noel-au-secours-des-personnes-demunies}{Communiqué 2 x Noël} \\
+
+Visibilité externe &
+Moteurs de recherche, IA, Zewo, Chaîne du Bonheur &
+1\textsuperscript{er} résultat Google sur son nom, 3\textsuperscript{e} sur «~faire un don~» ; réponses de ChatGPT ; label Zewo. Grand public. &
+\href{https://zewo.ch/fr/}{zewo.ch} \\
+
+\end{longtable}}
+\end{landscape}
+
+\begin{landscape}
+\subsection{Cartographie de l'écosystème}
+\label{sec:schema}
+
+Le schéma ci-dessous résume l'écosystème digital de la CRS. Le site redcross.ch est au centre, entouré de six groupes de composants. Le nombre d'abonnés montre le poids de chaque réseau social. La barre du bas regroupe les outils techniques qui font tourner le tout, ce qu'on appelle la «~pile martech~» (voir section~\ref{sec:tech}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    font=\sffamily\footnotesize,
+    box/.style={draw=#1, fill=#1!6, rounded corners=6pt, line width=1pt,
+                text width=7.2cm, inner sep=6pt, align=left},
+    title/.style={font=\sffamily\bfseries\small, text=#1},
+    hub/.style={circle, draw=crsred, fill=white, line width=2pt,
+                minimum size=4.6cm, align=center},
+    link/.style={-{Latex[length=2.5mm]}, line width=0.9pt, draw=gray!70},
+    biglink/.style={{Latex[length=2.5mm]}-{Latex[length=2.5mm]}, line width=1.2pt, draw=crsred!80}
+]
+
+% ---------- HUB ----------
+\node[hub] (hub) at (0,0.4) {%
+    {\color{crsred}\Huge\bfseries +}\\[2pt]
+    {\large\bfseries redcross.ch}\\[2pt]
+    Site central\\ FR · DE · IT · EN\\[3pt]
+    {\scriptsize Next.js · Contentful · Vercel}};
+
+% ---------- CLUSTERS ----------
+\node[box=crsred, anchor=south] (collecte) at (-8.6,1.9) {%
+    {\bfseries\color{crsred}\small COLLECTE DE FONDS}\\[2pt]
+    • Don en ligne (RaiseNow), plus de 10 moyens de paiement\\
+    \phantom{• }dont TWINT, cartes, PayPal, eBill, LSV\\
+    • Dons réguliers et parrainages\\
+    • Legs et testament\\
+    • Boutique en ligne \texttt{shop.redcross.ch}};
+
+\node[box=teal, anchor=south] (services) at (0,2.9) {%
+    {\bfseries\color{teal}\small SERVICES ET PRESTATIONS}\\[2pt]
+    • Cours et formations (171\,000 participants/an)\\
+    • Transfusion CRS \texttt{blutspende.ch}\\
+    • Chatbot «~reconnaissance des diplômes~»\\
+    • Service de recherches, langue facile à lire};
+
+\node[box=orange!90!black, anchor=south] (reseau) at (8.6,1.9) {%
+    {\bfseries\color{orange!90!black}\small RÉSEAU CROIX-ROUGE}\\[2pt]
+    • 24 sites cantonaux (WordPress, Drupal 11…)\\
+    • 4 organisations de sauvetage :\\
+    \phantom{• }Samaritains, SSS, REDOG, SSTS\\
+    • Mouvement : CICR, FICR (liens croisés)};
+
+\node[box=blue!70!black, anchor=north] (social) at (-8.6,-1.1) {%
+    {\bfseries\color{blue!70!black}\small RÉSEAUX SOCIAUX}\\[2pt]
+    • LinkedIn \hfill 45\,000 abonnés\\
+    • Facebook FR \hfill 16\,000 abonnés\\
+    • Instagram FR \hfill 9\,442 abonnés\\
+    • TikTok FR / DE \hfill 5\,285 / 8\,226\\
+    • YouTube FR \hfill 2\,020 abonnés\\
+    • X \hfill lien en pied de page};
+
+\node[box=violet, anchor=north] (direct) at (0,-2.1) {%
+    {\bfseries\color{violet}\small RELATION DIRECTE ET PHYGITAL}\\[2pt]
+    • Newsletter (opt-in)\\
+    • E-mails et attestations de don\\
+    • «~2 x Noël~» (La Poste, SRG SSR, Coop)\\
+    • Collectes de sang mobiles (1\,040 localités)};
+
+\node[box=green!50!black, anchor=north] (visib) at (8.6,-1.1) {%
+    {\bfseries\color{green!50!black}\small VISIBILITÉ EXTERNE}\\[2pt]
+    • Google / Bing (SEO) et réponses des IA génératives\\
+    • Label Zewo (affiché dans le formulaire)\\
+    • Chaîne du Bonheur, entreprises partenaires\\
+    • Médias, espace presse};
+
+% ---------- FLÈCHES ----------
+\draw[biglink] (hub) -- (collecte.east);
+\draw[biglink] (hub) -- (services.south);
+\draw[biglink] (hub) -- (reseau.west);
+\draw[biglink] (hub) -- (social.east);
+\draw[link]    (hub) -- (direct.north);
+\draw[link]    (visib.west) -- (hub);
+
+% ---------- MARTECH ----------
+\node[draw=gray!70, fill=gray!10, rounded corners=4pt, line width=0.8pt,
+      text width=22.6cm, align=center, inner sep=6pt, anchor=north]
+      (martech) at (0,-5.9) {%
+    {\bfseries OUTILS TECHNIQUES (pile martech)}\quad
+    Vercel (hébergement) · Next.js (framework) · Contentful (CMS headless) ·
+    Frontify (DAM) · Mux (vidéo) · RaiseNow (paiement) ·
+    Google Tag Manager · GrowthBook (tests A/B) · Usercentrics (consentement) ·
+    Make (automatisation)};
+
+\draw[link, dashed] (martech.north) -- ++(0,0.35);
+
+\end{tikzpicture}
+\caption{Cartographie de l'écosystème digital de la Croix-Rouge suisse}
+\label{fig:schema}
+{\footnotesize\textit{Source :} réalisation de l'auteur. Abonnés relevés
+le 24 octobre 2026 (Facebook, Instagram, LinkedIn, fig.~\ref{fig:facebook}
+à~\ref{fig:linkedin}) et le 19 novembre 2026 (TikTok, YouTube) ; cours
+\cite{crs-apercu25} ; collectes de sang \cite{crs-orga24} ; technologies
+(section~\ref{sec:tech}).\par}
+\end{figure}
+\end{landscape}
+
+% =====================================================
+% 4. OBSERVATION
+% =====================================================
+\section{Observation détaillée des composants}
+
+\subsection{Le site central et le module de dons}
+
+\paragraph{Contenus et services}
+Le site \url{https://www.redcross.ch/fr} a un menu en quatre entrées : \emph{Notre offre},
+\emph{Aidez-nous}, \emph{Notre engagement}, \emph{À propos de nous}.
+Deux boutons restent toujours visibles : le bouton rouge «~Faire un
+don~» et le sélecteur «~La CRS dans votre région~», qui renvoie vers les
+24 associations cantonales (figure~\ref{fig:accueil}). La page
+d'accueil met en avant un sujet d'actualité (le Soudan lors de ma
+visite), puis l'offre de services en Suisse. J'ai aussi remarqué une
+entrée \textbf{«~Langue facile à lire~»}, qui mène à une version
+simplifiée du site \cite{crs-facile}. Je ne l'ai trouvée ni chez Caritas
+ni chez MSF.
+
+\paragraph{Style visuel et textuel}
+Le style est sobre : beaucoup de blanc, du rouge seulement pour les boutons importants, des carrés rouges en motif graphique qui rappellent la croix.
+Sur la page d'accueil, la photo principale montre une personne en
+situation (figure~\ref{fig:accueil}). Les textes sont courts et
+factuels. Le ton est chaleureux, sans tomber dans le dramatique.
+
+\capture{accueil.png}{Page d'accueil du site redcross.ch}{capture d'écran
+de l'auteur, \url{https://www.redcross.ch/fr}, 24 octobre 2026.}{fig:accueil}
+
+\paragraph{Le parcours de don}
+Le formulaire se déroule en étapes numérotées. La première étape, «~Montant~», s'ouvre sous le titre «~Offrez espoir et protection~» (figure~\ref{fig:don1}). On choisit d'abord la fréquence (unique, mensuel ou annuel), puis un montant parmi trois propositions (50, 150 ou 250 CHF) ou un montant libre. Deux détails m'ont paru intéressants. Le montant du milieu, 150 CHF, est présélectionné : c'est un effet d'ancrage classique, qui incite à donner plus que le don numérique moyen de 95 CHF \cite{zewo-stat24}. Ensuite, la phrase «~Un don unique aide beaucoup. Faire un don régulier aide encore plus~» encourage le don régulier, alors que l'option «~unique~» reste cochée par défaut.
+
+\capture[0.85\textwidth]{don1.png}{Étape 1 du formulaire de don : fréquence et montant}{capture
+d'écran de l'auteur, formulaire de don redcross.ch, 22 novembre 2026.}{fig:don1}
+
+D'après le code source de la page \cite{crs-don}, le formulaire utilise le module de paiement \textbf{RaiseNow}. Il mentionne plus de dix moyens de paiement :
+TWINT, PostFinance, cartes Visa, Mastercard et American Express, PayPal,
+Apple Pay, Google Pay, e-banking, eBill, LSV et QR-facture. À la troisième étape, celle des données personnelles (figure~\ref{fig:don}),
+quatre champs sont obligatoires (titre, prénom, nom, courriel).
+L'abonnement à la newsletter est une case \emph{non cochée} par défaut,
+ce qui respecte l'esprit de la LPD \cite{lpd}. Le label Zewo, placé juste sous le bouton
+final, rassure au moment de payer.
+
+\capture{don.png}{Étape 3 du formulaire de don : données personnelles}{capture
+d'écran de l'auteur, formulaire de don redcross.ch, 24 octobre 2026.}{fig:don}
+
+\paragraph{Publics cibles}
+Le site s'adresse à des publics très différents : un senior qui cherche
+un transport, une personne qui veut suivre un cours de premiers secours,
+un donateur, un journaliste. Le menu sépare bien ces publics : «~Notre offre~» pour ceux qui ont besoin d'aide, «~Aidez-nous~» pour ceux qui veulent aider.
+
+\paragraph{Indicateurs}
+J'ai testé la page d'accueil avec \textbf{Google Lighthouse} le 19 novembre 2026. Les résultats sont dans le tableau~\ref{tab:lighthouse}.
+
+\begin{table}[H]
+\centering
+\caption{Audit Lighthouse de \url{https://www.redcross.ch/fr} (scores sur 100)}
+\label{tab:lighthouse}
+\zebra
+\begin{tabular}{lccccc}
+\toprule
+\theadrow
+ & \thead{Performance} & \thead{Accessibilité} & \thead{Bonnes pratiques} & \thead{SEO} & \thead{Affichage (LCP)} \\
+\midrule
+Mobile     & {\color{crsred}\textbf{53}} & 94 & 100 & 92 & {\color{crsred}\textbf{4,3 s}} \\
+Ordinateur & 90 & 94 & 100 & 92 & 1,1 s \\
+\bottomrule
+\end{tabular}
+\tabsource{audit de l'auteur avec Google Lighthouse 12, 19 novembre 2026 \cite{lighthouse}.}
+\end{table}
+
+L'accessibilité et le référencement sont bons. Sur mobile, par contre, la page est lente : le plus grand élément visible n'apparaît qu'après \textbf{4,3 secondes}, contre 1,1 seconde sur
+ordinateur, et la page pèse plus de 5 Mo. Google considère qu'un
+affichage au-delà de 4 secondes est «~médiocre~» \cite{lcp}. Or TWINT, qui s'utilise sur le téléphone, est le moyen le plus utilisé pour donner \cite{zewo-stat24}. C'est donc, pour moi, le principal point faible technique du site.
+
+% -----------------------------------------------------
+\subsection{Facebook}
+
+\paragraph{Contenus et style}
+La page francophone affiche environ \textbf{16\,000 abonnés}
+(figure~\ref{fig:facebook}). Une page germanophone séparée
+(\emph{RotesKreuzCH}) est liée dans le pied de page du site. La
+bannière reprend la campagne des 160 ans («~Depuis 160 ans. Là. Par
+humanité.~») avec une photo de fête de famille chaleureuse. Les
+publications reprennent les actualités du site, les appels aux dons
+d'urgence et les portraits de bénévoles.
+
+\paragraph{Public}
+Les publications (appels aux dons, actualités) visent surtout des
+adultes déjà proches de l'organisation. À mon avis, c'est le réseau le plus tourné vers la collecte de dons.
+
+\capture{facebook.png}{Page Facebook francophone de la CRS}{capture
+d'écran de l'auteur, \url{https://www.facebook.com/CroixRougeSuisse},
+24 octobre 2026.}{fig:facebook}
+
+% -----------------------------------------------------
+\subsection{Instagram}
+
+\paragraph{Contenus et style}
+Le compte \texttt{@croixrouge\_ch} compte \textbf{9\,442 abonnés} et
+1\,811 publications (figure~\ref{fig:instagram}). Son équivalent
+alémanique \texttt{@roteskreuz\_ch} est lié dans le pied de page du
+site. C'est le compte le plus soigné. On y trouve des carrousels explicatifs sur fond pastel («~Petit lexique du droit international humanitaire~»),
+des portraits découpés avec un titre par-dessus, et des thèmes
+récurrents rangés en \emph{stories} à la une : santé mentale,
+\#NotATarget, «~2 x Noël~», climat.
+
+\paragraph{Public}
+Le ton, qui explique davantage, semble viser un public plus jeune, sensible aux questions de société (c'est mon estimation). On y voit aussi des appels à participation (Prix
+Croix-Rouge 2027, doté de 30\,000 francs).
+
+\capture{instagram.png}{Compte Instagram francophone de la CRS}{capture
+d'écran de l'auteur, \url{https://www.instagram.com/croixrouge_ch/},
+24 octobre 2026.}{fig:instagram}
+
+% -----------------------------------------------------
+\subsection{LinkedIn}
+
+\paragraph{Contenus et style}
+LinkedIn est le canal le plus suivi de la CRS : \textbf{45\,000 abonnés}
+sur une page unique (figure~\ref{fig:linkedin}). Le logo est trilingue,
+mais la bannière des 160 ans est en allemand («~Seit 160 Jahren. Hier.
+Für Menschlichkeit.~»), même pour un visiteur francophone. Les
+publications portent sur les projets internationaux (choléra au Togo,
+droit international humanitaire) et sur l'emploi. Le ton est plus officiel.
+
+\paragraph{Public}
+Professionnels du secteur, candidats, entreprises partenaires et
+décideurs. À titre de comparaison, la page de Caritas Suisse affichée
+dans la même capture compte 29\,440 abonnés et celle du CICR plus de
+1,5 million.
+
+\capture{linkedin.png}{Page LinkedIn de la CRS}{capture d'écran de
+l'auteur, \url{https://www.linkedin.com/company/309737/}, 24 octobre
+2026.}{fig:linkedin}
+
+% -----------------------------------------------------
+\subsection{YouTube et TikTok}
+
+\paragraph{YouTube}
+La chaîne \texttt{@CroixRougeSuisse}, active depuis 2013, compte
+\textbf{2\,020 abonnés} pour 642 vidéos et environ 981\,000 vues
+cumulées. La vidéo mise en avant («~Pour un monde plus humain~») n'a
+que 631 vues en deux ans (figure~\ref{fig:youtube}). YouTube sert donc surtout à stocker les spots et les reportages, pas à créer une communauté. Le site diffuse d'ailleurs ses
+propres vidéos avec le lecteur Mux (section~\ref{sec:tech}). Il envoie sans doute peu de visiteurs vers YouTube.
+
+\capture{youtube.png}{Chaîne YouTube francophone de la CRS}{capture
+d'écran de l'auteur, \url{https://www.youtube.com/@CroixRougeSuisse},
+24 octobre 2026.}{fig:youtube}
+
+\noindent\begin{minipage}[t]{0.66\textwidth}
+\vspace{0pt}
+\setlength{\parskip}{6pt}
+\textbf{TikTok}\quad
+La CRS a deux comptes TikTok : \texttt{@croixrouge\_ch} en français (5\,285 abonnés, 122 vidéos, 41\,600 «~j'aime~», figure~\ref{fig:tiktok}) et \texttt{@roteskreuz\_ch} en allemand (8\,226 abonnés, 293 vidéos, 117\,400 «~j'aime~»). Ces chiffres ont été relevés le 19 novembre 2026.
+
+Sur le compte francophone, la CRS tutoie son public : «~Amada est bénévole. Fais comme elle !~», «~Quel est l'engagement bénévole qui te convient ?~». Les vidéos parlent de bénévolat, de projets à l'étranger (Kirghizistan), de prévention des catastrophes et des dangers de la baignade, avec la Société Suisse de Sauvetage. La forme ne change presque pas : une personne face caméra, un titre en gros, les couleurs de la CRS.
+
+Les vues restent faibles : les six premières vidéos de la capture font entre 291 et 342 vues chacune. Le compte alémanique publie aussi plus de deux fois plus de vidéos. TikTok est pourtant le canal le mieux placé pour toucher les 9\,900 jeunes bénévoles \cite{crs-ra24} et leurs amis.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\textwidth}
+\vspace{0pt}\centering
+{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\fcolorbox{gray!50}{white}{\includegraphics[width=\linewidth]{tiktok.png}}}
+\captionof{figure}{Compte TikTok francophone de la CRS}\label{fig:tiktok}
+{\footnotesize\textit{Source :} capture d'écran de l'auteur, application TikTok, 19 novembre 2026.\par}
+\end{minipage}
+
+
+% -----------------------------------------------------
+\subsection{Newsletter et relation directe}
+
+\paragraph{Contenus et style}
+Le formulaire d'abonnement \cite{crs-newsletter} est très simple :
+un seul champ obligatoire, le courriel, et une information sur la
+protection des données (figure~\ref{fig:newsletter}). La promesse est
+claire («~récits inspirants de première main~», événements, possibilités
+d'engagement). La mise en page reprend la charte du site (bandeau rose
+pâle, carrés rouges).
+
+\paragraph{Indicateurs}
+Les taux d'ouverture, de clic et de conversion vers un don ne sont pas
+publics. Pour juger ce canal, il faudrait avoir accès aux outils d'envoi de la CRS. C'est la limite d'une analyse faite de l'extérieur.
+
+\capture{newsletter.png}{Formulaire d'abonnement à la newsletter}{capture
+d'écran de l'auteur, redcross.ch, 24 octobre 2026.}{fig:newsletter}
+
+% -----------------------------------------------------
+\subsection{Synthèse des audiences}
+
+\begin{table}[H]
+\centering
+\caption{Audiences publiques des réseaux sociaux de la CRS}
+\label{tab:audiences}
+\zebra
+\begin{tabular}{llrl}
+\toprule
+\theadrow
+\thead{Canal} & \thead{Compte} & \thead{Abonnés} & \thead{Rôle observé} \\
+\midrule
+LinkedIn & Croix-Rouge suisse & 45\,000 & Institutionnel, recrutement \\
+Facebook & CroixRougeSuisse (FR) & 16\,000 & Communauté de donateurs \\
+Instagram & @croixrouge\_ch & 9\,442 & Récits, explications \\
+TikTok & @roteskreuz\_ch (DE) & 8\,226 & Vidéos courtes, jeunes \\
+TikTok & @croixrouge\_ch (FR) & 5\,285 & Vidéos courtes, jeunes \\
+YouTube & @CroixRougeSuisse (FR) & 2\,020 & Bibliothèque vidéo \\
+\bottomrule
+\end{tabular}
+\tabsource{relevés de l'auteur sur les pages publiques, 24 octobre 2026 (LinkedIn, Facebook, Instagram : figures~\ref{fig:facebook} à~\ref{fig:linkedin}) et 19 novembre 2026 (TikTok : figure~\ref{fig:tiktok} ; YouTube).}
+\end{table}
+
+Au total, environ 86\,000 abonnés sur ces six comptes. C'est peu, comparé aux 473\,762 membres et 48\,381 bénévoles de l'organisation
+\cite{crs-apercu25} : la grande communauté que la CRS a réunie dans la vie réelle ne la suit pas encore en ligne.
+
+% -----------------------------------------------------
+\subsection{Google et les IA}
+\label{sec:google}
+
+Le cours rappelle qu'un écosystème digital ne s'arrête pas aux sites de l'organisation : Google et les IA comme ChatGPT en font aussi partie \cite{dufour2026}. J'ai donc fait trois tests le 19 novembre 2026, en navigation privée, depuis la Suisse.
+
+\paragraph{Recherche sur le nom}
+Pour «~Croix-Rouge suisse~», le site officiel sort en premier, avec cinq liens directs vers des pages internes : formations, emplois, attestation de diplôme, organisation et présentation de la CRS (figure~\ref{fig:google-marque}). À droite, Google affiche une fiche d'identité tirée de Wikipédia (date de création, fondateurs, président). Plus bas, on trouve une carte «~Lieux à proximité~». Les «~recherches associées~» proposent Caritas, l'EPER, Helvetas et l'Organisation suisse d'aide aux réfugiés : pour Google, ce sont les organisations les plus proches de la CRS.
+
+Un détail m'a surpris. La recherche est en français, mais le site apparaît sous le nom «~Schweizerisches Rotes Kreuz~». En lisant le code de la page d'accueil, j'ai trouvé pourquoi : les données structurées qui donnent à Google le nom du site déclarent «~Schweizerisches Rotes Kreuz~». Google indique que ces données sont l'élément le plus important pour choisir le nom affiché, et qu'il n'accepte qu'un seul nom par domaine \cite{google-sitename}. Le nom allemand s'applique donc aussi aux francophones et aux italophones. C'est le même problème que la bannière LinkedIn en allemand.
+
+\capture{google-marque.png}{Résultats Google pour la recherche «~Croix-Rouge suisse~»}{capture d'écran de l'auteur, \url{https://www.google.ch}, navigation privée, 19 novembre 2026.}{fig:google-marque}
+
+\paragraph{Recherche sans le nom}
+Pour «~faire un don association suisse~», la CRS arrive en troisième position, derrière la plateforme swissdonations.ch et la fondation Zewo (figure~\ref{fig:google-generique}). C'est la première organisation d'entraide de la liste : ni Caritas ni MSF n'apparaissent avant elle. Le lien mène directement à la page de don. Je n'ai vu aucune annonce payante («~Sponsorisé~») sur cette recherche.
+
+\capture{google-generique.png}{Résultats Google pour la recherche «~faire un don association suisse~»}{capture d'écran de l'auteur, \url{https://www.google.ch}, navigation privée, 19 novembre 2026.}{fig:google-generique}
+
+\paragraph{Réponse d'une IA}
+J'ai posé à ChatGPT, sans compte, la question «~Comment puis-je aider la Croix-Rouge suisse ?~» (figure~\ref{fig:ia}). La réponse est plutôt juste. Elle cite cinq façons d'aider (bénévolat, don, don du sang, compétences, actions locales) et renvoie vers la Croix-Rouge vaudoise, car elle a deviné que je me trouvais dans le Nord vaudois. L'IA a donc bien compris que la CRS fonctionne en réseau.
+
+J'ai quand même relevé deux limites. D'abord, la réponse ne parle ni des cours, ni des legs, ni de la boutique, alors qu'ils comptent beaucoup pour la CRS (section~\ref{sec:points}). Ensuite, elle donne pour la Croix-Rouge vaudoise le numéro 021 340 61 08. Je ne l'ai pas retrouvé sur le site officiel, qui affiche le 021 340 00 70 \cite{crv-contact}. Quelqu'un qui appelle risque donc de tomber au mauvais endroit. Cela montre bien qu'une organisation doit vérifier ce que les IA disent d'elle.
+
+\capture{ia-reponse.png}{Réponse de ChatGPT à la question «~Comment puis-je aider la Croix-Rouge suisse ?~»}{capture d'écran de l'auteur, \url{https://chatgpt.com}, sans compte, 19 novembre 2026.}{fig:ia}
+
+\newpage
+
+% =====================================================
+% 5. POINTS PARTICULIERS
+% =====================================================
+\section{Points particuliers}
+\label{sec:points}
+
+\subsection{Les mobinautes}
+
+Le site s'adapte bien au téléphone et le bouton de don reste toujours visible. En lisant le code, j'ai trouvé un détail intéressant : la CRS mène des
+\textbf{tests A/B} avec l'outil GrowthBook. Un cookie liste les
+expériences en cours, notamment \texttt{donationSmallScreenAmounts},
+c'est-à-dire l'affichage des montants de don sur petit écran. L'équipe cherche donc déjà, chiffres à l'appui, à faire donner plus de gens depuis leur téléphone.
+Les moyens de paiement mobiles (TWINT, Apple Pay, Google Pay) sont tous
+présents. Le point faible reste la vitesse d'affichage sur smartphone
+(score Lighthouse de 53, tableau~\ref{tab:lighthouse}).
+
+Le site ne met en avant aucune application mobile de la CRS. À mon
+avis, c'est un choix raisonnable : une application coûte cher à
+maintenir, alors qu'un site mobile rapide suffit pour donner ou
+s'inscrire à un cours.
+
+\subsection{La dimension internationale et multilingue}
+
+Ici, la question des langues se pose d'abord \textbf{à l'intérieur du pays}, qui a
+quatre langues officielles. Le site existe en français,
+allemand, italien et anglais (balises \texttt{hreflang} fr-CH, de-CH,
+it-CH et en-CH, relevées dans le plan du site). Sur les réseaux sociaux, la CRS a choisi des comptes
+séparés par langue pour Facebook, Instagram, TikTok et YouTube, mais une
+page unique sur LinkedIn, dont la bannière est en allemand. Le pied de
+page ne propose aucun compte en italien ; le Tessin est couvert par
+l'association cantonale Croce Rossa Ticino.
+
+Pour l'international au sens propre, le site présente la coopération
+internationale de la CRS (45 pays en 2025 \cite{crs-apercu25}) et
+consacre une rubrique au Mouvement international de la Croix-Rouge et
+du Croissant-Rouge. Ce lien avec le Mouvement mondial la rend plus crédible.
+
+\subsection{La dimension commerciale}
+
+La CRS a bien un côté commercial, car 44\,\% de ses
+produits proviennent de livraisons et de prestations \cite{crs-apercu25}. On la retrouve à
+trois niveaux :
+
+\begin{itemize}
+    \item \textbf{La collecte de dons}, très travaillée : plus de dix
+    moyens de paiement, don régulier, page dédiée aux legs (9 millions de
+    CHF en 2025 \cite{crs-finances25}), attestation de don sur demande
+    (figure~\ref{fig:don}).
+    \item \textbf{La vente de cours}, qui est le vrai «~e-commerce~» de
+    l'organisation (171\,119 participants en 2025). L'offre est
+    proposée avec les associations cantonales et les organisations de
+    sauvetage \cite{crs-formations}, donc souvent sur leurs propres
+    sites.
+    \item \textbf{La boutique en ligne} \url{https://shop.redcross.ch},
+    hébergée séparément. Elle vend des trousses de premiers secours, des
+    articles de loisir, des bijoux et des cadeaux solidaires
+    \cite{crs-shop}. Elle s'ouvre en allemand par défaut, même depuis la
+    version française du site.
+\end{itemize}
+
+\subsection{Autres faits marquants}
+
+\begin{itemize}
+    \item \textbf{Un écosystème éclaté.} Derrière un seul nom se cachent des dizaines de sites indépendants les uns des autres. Le site
+    national tourne sur Next.js, la Croix-Rouge vaudoise sur WordPress,
+    la Croix-Rouge genevoise sur Drupal~11, Transfusion CRS sur Drupal~10
+    avec Matomo, et la boutique sur un serveur Apache séparé
+    (tableau~\ref{tab:heterogene}). Le visiteur, lui, ne voit qu'une
+    seule «~Croix-Rouge~».
+    \item \textbf{Un chatbot à usage social.} Le code de la page
+    d'accueil contient un assistant conversationnel consacré à la
+    reconnaissance des diplômes étrangers («~Anerkennungschatbot für
+    ausländische Diplome~»). Il accompagne une prestation officielle de
+    la CRS \cite{crs-diplomes}. Ici, le chatbot aide des soignants formés à l'étranger ; il ne sert pas à vendre.
+    \item \textbf{Le phygital (physique + digital).} L'action «~2 x Noël~», organisée avec
+    SRG SSR, La Poste Suisse et Coop, relie un colis bien réel à une campagne dans les médias et sur Internet. Lors de la dernière édition,
+    50\,900 colis ont été offerts, dont 29\,000 acheminés gratuitement
+    par La Poste \cite{crs-noel}. Les collectes de sang mobiles ont lieu
+    dans 1\,040 localités \cite{crs-orga24} et se trouvent en ligne sur
+    \url{https://www.blutspende.ch/fr}.
+    \item \textbf{La confiance comme argument.} Le label Zewo apparaît
+    au moment du paiement (figure~\ref{fig:don}). Les graphiques du
+    rapport financier en ligne sont doublés d'un tableau de données
+    «~accessible et textuel~» \cite{crs-finances25}. La gestion des
+    cookies passe par une plateforme de consentement (Usercentrics).
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Hétérogénéité technique de l'écosystème CRS}
+\label{tab:heterogene}
+\zebra
+\begin{tabular}{P{5.0cm}P{4.0cm}P{6.0cm}}
+\toprule
+\theadrow
+\thead{Site} & \thead{Technologie} & \thead{Indice observé} \\
+\midrule
+\href{https://www.redcross.ch}{\texttt{redcross.ch}} & Next.js, Vercel & \texttt{server: Vercel} \\
+\href{https://www.blutspende.ch}{\texttt{blutspende.ch}} & Drupal~10, Matomo & \texttt{x-generator: Drupal 10} \\
+\href{https://www.croix-rouge-ge.ch}{\texttt{croix-rouge-ge.ch}} & Drupal~11, Fastly & balise \texttt{generator} \\
+\href{https://www.croixrougevaudoise.ch}{\texttt{croixrougevaudoise.ch}} & WordPress, Apache & dossiers \texttt{wp-content} \\
+\href{https://shop.redcross.ch}{\texttt{shop.redcross.ch}} & Application séparée, Apache & \texttt{server: Apache} \\
+\bottomrule
+\end{tabular}
+\tabsource{analyse de l'auteur des en-têtes HTTP et du code source, 19 novembre 2026.}
+\end{table}
+
+\newpage
+
+% =====================================================
+% 6. TECHNOLOGIES
+% =====================================================
+\section{Technologies utilisées}
+\label{sec:tech}
+
+\subsection{Ce que montre l'extension de détection}
+
+Ma première analyse avec une extension de détection («~What runs~»)
+indiquait Drupal~7, PHP~5.6, Nginx~1.10, Varnish, Google Analytics,
+New Relic, AppNexus et le pixel Facebook (figure~\ref{fig:tech}).
+
+\capture[0.45\textwidth]{tech.png}{Résultat de l'extension de détection
+technologique pour redcross.ch}{capture d'écran de l'auteur, extension
+«~What runs~», 24 octobre 2026.}{fig:tech}
+
+\subsection{Ce que montrent le code source et les en-têtes}
+
+Ces résultats m'ont surpris, car Drupal~7 n'est plus maintenu depuis
+le 5 janvier 2025 \cite{drupal7}. J'ai donc vérifié moi-même les en-têtes HTTP et le code
+source de la page. Ils montrent tout autre chose : le site a été refait avec une architecture moderne dite \emph{headless}, où les contenus sont gérés séparément de l'affichage.
+L'extension a sans doute affiché des données gardées en mémoire sur l'ancien site.
+
+\begin{table}[H]
+\centering
+\caption{Pile technique de redcross.ch d'après le code source}
+\label{tab:tech}
+\zebra
+\begin{tabular}{P{3.3cm}P{3.6cm}P{8.5cm}}
+\toprule
+\theadrow
+\thead{Fonction} & \thead{Outil} & \thead{Indice observé} \\
+\midrule
+Hébergement & Vercel & En-tête HTTP \texttt{server: Vercel} \\
+Framework & Next.js (React) & En-tête \texttt{x-powered-by: Next.js}, fichiers \texttt{/\_next/} \\
+CMS & Contentful (headless) & Contenus en format «~rich text~» Contentful, fichiers sur \texttt{ctfassets.net} \\
+Gestion des médias & Frontify (DAM) & Images servies par \texttt{cdn-assets-eu.frontify.com} \\
+Vidéo & Mux & Lecteur vidéo Mux dans le code \\
+Paiement des dons & RaiseNow & Widgets RaiseNow, TWINT, PostFinance, etc. \\
+Gestion des balises & Google Tag Manager & Conteneur \texttt{GTM-KHSGRL6} \\
+Tests A/B & GrowthBook & Cookies \texttt{gb\_anon\_id} et \texttt{gb\_features} \\
+Consentement & Usercentrics & Script \texttt{web.cmp.usercentrics.eu} \\
+Automatisation & Make (ex-Integromat) & Scénario lié à un formulaire («~Jeder Toner zählt~») \\
+CRM (indice) & Salesforce & Option \texttt{salesforceForms} présente mais désactivée \\
+\bottomrule
+\end{tabular}
+\tabsource{analyse de l'auteur des en-têtes HTTP et du code source de \url{https://www.redcross.ch/fr}, 19 novembre 2026.}
+\end{table}
+
+\subsection{Réponses aux questions posées}
+
+\begin{itemize}
+    \item \textbf{CMS :} Contentful, un CMS \emph{headless} : les contenus
+    sont gérés à part et affichés par le framework Next.js.
+    \item \textbf{Solution e-commerce :} RaiseNow pour les dons. La boutique
+    est une application distincte sur \texttt{shop.redcross.ch}, avec son
+    propre conteneur Google Tag Manager.
+    \item \textbf{Web analytics :} les outils de mesure sont chargés via
+    Google Tag Manager, après consentement. Ils ne figurent donc pas dans
+    le code initial et je ne peux pas les confirmer de l'extérieur. Pour
+    Transfusion CRS, c'est Matomo qui est visible.
+    \item \textbf{Autres outils marketing :} GrowthBook pour tester plusieurs versions des pages, Usercentrics pour le consentement,
+    Make pour l'automatisation, et un indice d'intégration Salesforce
+    (probablement le CRM des donateurs).
+\end{itemize}
+
+\aretenir{Parmi les trois sites comparés (CRS, Caritas, MSF), seule la CRS fait des tests A/B visibles et utilise une architecture headless avec une banque d'images (DAM). Cette partie montre aussi qu'il faut toujours vérifier un outil automatique : sans lire le code, j'aurais conclu à un site dépassé.}
+
+\newpage
+
+% =====================================================
+% 7. BENCHMARK
+% =====================================================
+\section{Concurrence et bonnes pratiques}
+\label{sec:benchmark}
+
+Le but d'un benchmark «~d'inspiration~» n'est pas de classer les organisations, mais de trouver des idées à reprendre
+\cite{dufour2026,durand2025}. J'ai comparé les parcours de don de Caritas Suisse et
+de MSF Suisse à celui de la CRS.
+
+\subsection{Médecins Sans Frontières Suisse}
+
+Le site de MSF tourne sur Drupal~10 et son formulaire utilise, comme
+celui de la CRS, le widget RaiseNow \cite{msf-don}. C'est l'exemple qui m'a le plus inspiré (figure~\ref{fig:msf}).
+Chaque montant proposé est \textbf{traduit en impact concret} :
+50 CHF financent le matériel pour suturer 10 plaies, 100 CHF des vaccins
+contre la rougeole pour 100 enfants, et 200 CHF dix jours d'alimentation
+thérapeutique pour 13 enfants malnutris. Le montant de 200 CHF, placé au
+centre, est mis en évidence.
+À côté, un graphique en anneau montre l'utilisation des dons
+(91,8\,\% pour les actions médicales sur le terrain, 5,8\,\% pour la
+recherche de fonds, 2,4\,\% pour l'administration). Le donateur voit à
+quoi sert son argent \emph{avant} de payer.
+
+\capture{msf.png}{Formulaire de don de MSF Suisse avec équivalences d'impact}{capture
+d'écran de l'auteur, \url{https://www.msf.ch/fr}, 24 octobre 2026.}{fig:msf}
+
+\subsection{Caritas Suisse}
+
+Le site de Caritas est construit avec Gatsby et hébergé sur Netlify ;
+les dons passent aussi par RaiseNow \cite{caritas-don}. Il mise sur la
+simplicité (figure~\ref{fig:caritas}). Une promesse courte («~Votre don
+a un impact. Aujourd'hui et demain.~») est reliée à l'anniversaire de
+l'organisation («~Depuis 125 ans~»). Viennent ensuite deux blocs
+numérotés et bien espacés : fréquence et montant (75, 125 ou 250 CHF,
+ou montant libre), puis le mode de paiement, avec TWINT en premier.
+Caritas utilise donc son anniversaire au moment du don, comme la CRS
+pourrait le faire avec ses 160 ans.
+
+\capture{caritas.png}{Formulaire de don de Caritas Suisse}{capture
+d'écran de l'auteur, \url{https://www.caritas.ch/fr}, 24 octobre
+2026.}{fig:caritas}
+
+\subsection{Tableau comparatif}
+
+\begin{table}[H]
+\centering
+\caption{Comparaison des parcours de don}
+\label{tab:benchmark}
+\zebra
+\begin{tabular}{P{4.1cm}P{3.6cm}P{3.6cm}P{3.6cm}}
+\toprule
+\theadrow
+\thead{Critère} & \thead{CRS} & \thead{Caritas Suisse} & \thead{MSF Suisse} \\
+\midrule
+Technologie du site & Next.js, Contentful, Vercel & Gatsby, Netlify & Drupal~10, Apache \\
+Outil de paiement & RaiseNow & RaiseNow & RaiseNow \\
+Fréquences proposées & Unique, mensuel, annuel & Une fois, mensuel, annuel & Unique, mensuel \\
+Anniversaire mis en avant au moment du don & Non observé & \textbf{Oui (125 ans)} & Non observé \\
+Impact affiché par montant & Non & Non & \textbf{Oui, chiffré} \\
+Utilisation des dons dans le formulaire & Label Zewo & Non visible & \textbf{Graphique et Zewo} \\
+Tests A/B visibles dans le code & \textbf{Oui (GrowthBook)} & Non observé & Non observé \\
+\bottomrule
+\end{tabular}
+\tabsource{observations de l'auteur sur les formulaires de don (figures~\ref{fig:don1}, \ref{fig:don}, \ref{fig:msf} et~\ref{fig:caritas}) et analyse du code source, 24 octobre et 19 novembre 2026 \cite{crs-don,caritas-don,msf-don}.}
+\end{table}
+
+Ce tableau montre que les trois organisations utilisent le même outil
+de paiement. La différence ne vient donc pas de la technique, mais de la manière dont chacune explique à quoi sert le don.
+
+\subsection{Idées à retenir pour la CRS}
+
+\begin{enumerate}
+    \item \textbf{Afficher l'impact de chaque montant} (MSF). Les
+    équivalences rendent le don concret. La CRS a des prestations
+    chiffrables (transports, cours, heures d'ergothérapie) qui s'y
+    prêtent \cite{crs-apercu25}.
+    \item \textbf{Montrer l'utilisation des fonds dans le formulaire}
+    (MSF). La CRS publie déjà ses chiffres, par exemple la répartition
+    entre la Suisse et l'étranger \cite{crs-finances25} ; il suffit de
+    les rapprocher du bouton de paiement.
+    \item \textbf{Relier la campagne des 160 ans au formulaire}
+    (Caritas). La CRS a déjà une campagne d'anniversaire visible sur ses
+    réseaux sociaux (figures~\ref{fig:facebook} et~\ref{fig:linkedin}).
+    Une phrase d'accroche dans le formulaire prolongerait ce message
+    jusqu'au moment du don.
+\end{enumerate}
+
+\newpage
+
+% =====================================================
+% 8. SYNTHÈSE
+% =====================================================
+\section{Synthèse et recommandations}
+
+\subsection{Bilan}
+
+Si je reprends le modèle des 5S vu en cours
+\cite{dufour-consignes,chaffey2013}, l'écosystème
+de la CRS est solide sur trois objectifs. Pour \emph{Sell}, la collecte
+en ligne est complète et testée. Pour \emph{Serve}, l'offre de services
+est claire, avec un chatbot et une version en langue facile. Pour
+\emph{Sizzle}, la campagne des 160 ans est cohérente sur tous les canaux.
+Il est plus faible sur \emph{Speak} : les audiences sociales sont
+modestes par rapport à la taille de l'organisation
+(tableau~\ref{tab:audiences}). Quant à \emph{Save}, le grand nombre de sites aux technologies différentes
+(tableau~\ref{tab:heterogene}) fait, selon moi, monter les coûts d'entretien.
+
+Je retiens trois constats :
+
+\begin{enumerate}
+    \item un site techniquement moderne, mais \textbf{lent sur mobile}
+    (Lighthouse 53/100) ;
+    \item une très grande communauté hors ligne (48\,381 bénévoles, 473\,762
+    membres \cite{crs-apercu25}) qui \textbf{ne se retrouve pas sur les réseaux sociaux} ;
+    \item une marque unique portée par \textbf{des dizaines de sites
+    hétérogènes}.
+\end{enumerate}
+
+\subsection{Trois recommandations pour la Direction}
+
+\subsubsection*{Recommandation 1 -- Rendre le don mobile plus rapide et plus concret}
+
+\textbf{Constat :} la page d'accueil met 4,3 secondes à s'afficher sur
+mobile et le formulaire ne montre pas ce que permet chaque montant.
+
+\textbf{Actions :}
+\begin{itemize}
+    \item alléger les pages des campagnes (images plus légères, vidéos chargées seulement quand on les lance) pour viser un score
+    Lighthouse mobile supérieur à 80 ;
+    \item ajouter des équivalences d'impact chiffrées aux montants
+    proposés, sur le modèle de MSF, et un petit graphique d'utilisation
+    des fonds ;
+    \item tester ces changements avec GrowthBook, déjà en place, avant
+    de les généraliser ;
+    \item préparer dès maintenant l'alternative au LSV+, qui disparaîtra
+    au plus tard le 30 septembre 2028 \cite{zewo-stat25}, pour les dons
+    réguliers.
+\end{itemize}
+
+\textbf{Indicateurs :} taux de conversion mobile du formulaire, taux
+d'abandon par étape, montant moyen du don, temps d'affichage (LCP).
+
+\subsubsection*{Recommandation 2 -- Faire des bénévoles les ambassadeurs de la CRS sur les réseaux}
+
+\textbf{Constat :} 9\,900 jeunes bénévoles \cite{crs-ra24}, mais
+seulement 5\,285 abonnés au compte TikTok francophone et environ 300 vues par vidéo (figure~\ref{fig:tiktok}). YouTube compte 642 vidéos pour
+2\,020 abonnés.
+
+\textbf{Actions :}
+\begin{itemize}
+    \item profiter de la tendance relevée par l'étude INKA, où les comptes propres des ONG comptent de plus en plus \cite{spendenreport25}, et lancer un programme d'ambassadeurs : des bénévoles formés
+    publient de courtes vidéos sur leur engagement (gestes de premiers
+    secours, coulisses d'une collecte de sang), relayées par les comptes
+    officiels ;
+    \item réutiliser chaque vidéo sur TikTok, Instagram Reels et YouTube
+    Shorts plutôt que de publier des vidéos longues sur YouTube ;
+    \item aligner le rythme du compte TikTok francophone sur celui du
+    compte alémanique (293 vidéos contre 122).
+\end{itemize}
+
+\textbf{Indicateurs :} croissance des abonnés 18--30 ans sur douze mois,
+taux d'engagement, nombre d'inscriptions au bénévolat venant des réseaux
+sociaux (suivi par liens tracés).
+
+\subsubsection*{Recommandation 3 -- Proposer une plateforme commune aux associations cantonales}
+
+\textbf{Constat :} le site national, Vaud, Genève et Transfusion CRS
+utilisent quatre technologies différentes (tableau~\ref{tab:heterogene}).
+Pour un cours ou une prestation, le visiteur passe d'un site à
+l'autre.
+
+\textbf{Actions :}
+\begin{itemize}
+    \item mettre à disposition des cantons la pile du site national
+    (Contentful et Next.js) sous forme de gabarits partagés, avec une charte graphique commune (\emph{design system}) ;
+    \item centraliser la recherche de cours et de prestations par code
+    postal sur \texttt{redcross.ch}, quel que soit le canton qui fournit
+    le service ;
+    \item choisir pour Google un nom de site qui convienne aux trois langues, au lieu de «~Schweizerisches Rotes Kreuz~» \cite{google-sitename}, et vérifier chaque trimestre ce que Google et les IA disent de la CRS et des associations cantonales (section~\ref{sec:google}) ;
+    \item utiliser partout le même outil de consentement et la même mesure d'audience
+    pour enfin voir le parcours complet des visiteurs.
+\end{itemize}
+
+\textbf{Indicateurs :} nombre d'associations cantonales migrées, taux
+de réussite de la recherche de cours, coût d'exploitation des sites,
+part des inscriptions faites en ligne.
+
+\subsection*{Conclusion}
+
+La CRS a déjà fait le plus difficile : un site central moderne, mesuré
+et respectueux des données personnelles. Ce qui reste à faire tient moins à la technique qu'à l'organisation. Elle doit
+transformer sa force hors ligne, ses bénévoles et son réseau cantonal,
+en force en ligne. Avec un accès aux statistiques internes et au fichier des donateurs, on pourrait chiffrer précisément ce que rapporteraient ces trois recommandations.
+
+\newpage
+
+% =====================================================
+% BIBLIOGRAPHIE (ISO 690)
+% =====================================================
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{Bibliographie}
+\small
+\setlength{\itemsep}{3pt}
+
+\subsection*{Croix-Rouge suisse : rapports et pages officielles}
+
+\bibitem{crs-apercu25}
+CROIX-ROUGE SUISSE, 2026. \textit{Aperçu financier 2025} [en ligne]. PDF. Berne : Croix-Rouge suisse. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://assets.ctfassets.net/rgef0i6166s9/5DJph63us40WI435Qzw1WX/91bd1c0abbf02a868f9ddd6ff07d1152/MK_KOM_pro_Finanzuebersicht_2025_f_1372_bar.pdf}
+
+\bibitem{crs-finances25}
+CROIX-ROUGE SUISSE, 2026. \textit{Rapport annuel 2025 : finances} [en ligne]. Berne : Croix-Rouge suisse. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://www.redcross.ch/fr/rapport-annuel-2025/finances}
+
+\bibitem{crs-finances24}
+CROIX-ROUGE SUISSE, 2025. \textit{Rapport annuel 2024 : finances} [en ligne]. Berne : Croix-Rouge suisse. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://www.redcross.ch/fr/rapport-annuel-2024/finances}
+
+\bibitem{crs-ra24}
+CROIX-ROUGE SUISSE, 2025. \textit{Rapport annuel 2024} [en ligne]. Berne : Croix-Rouge suisse. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://www.redcross.ch/fr/rapport-annuel-2024}
+
+\bibitem{crs-orga24}
+CROIX-ROUGE SUISSE, 2025. \textit{Rapport annuel 2024 : organisation} [en ligne]. Berne : Croix-Rouge suisse. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://www.redcross.ch/fr/rapport-annuel-2024/organisation}
+
+\bibitem{crs-histoire}
+CROIX-ROUGE SUISSE, s.d. \textit{Histoire de la Croix-Rouge suisse} [en ligne]. Berne : Croix-Rouge suisse. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://www.redcross.ch/fr/a-propos-de-nous/croix-rouge-suisse/la-croix-rouge-suisse-et-son-histoire}
+
+\bibitem{crs-offre}
+CROIX-ROUGE SUISSE, s.d. \textit{Notre offre : aide au quotidien} [en ligne]. Berne : Croix-Rouge suisse. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://www.redcross.ch/fr/notre-offre/aide-au-quotidien}
+
+\bibitem{crs-formations}
+CROIX-ROUGE SUISSE, s.d. \textit{Formations et perfectionnements} [en ligne]. Berne : Croix-Rouge suisse. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://www.redcross.ch/fr/notre-offre/formations-et-perfectionnements}
+
+\bibitem{crs-diplomes}
+CROIX-ROUGE SUISSE, s.d. \textit{Professions de la santé : reconnaissance et enregistrement} [en ligne]. Berne : Croix-Rouge suisse. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://www.redcross.ch/fr/notre-offre/professions-de-la-sante-reconnaissance-et-enregistrement}
+
+\bibitem{crs-don}
+CROIX-ROUGE SUISSE, s.d. \textit{Faire un don en ligne pour la Croix-Rouge suisse} [en ligne]. Berne : Croix-Rouge suisse. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://www.redcross.ch/fr/aidez-nous/faire-un-don/faire-un-don-en-ligne-pour-la-croix-rouge-suisse}
+
+\bibitem{crs-legs}
+CROIX-ROUGE SUISSE, s.d. \textit{Héritages et legs} [en ligne]. Berne : Croix-Rouge suisse. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://www.redcross.ch/fr/aidez-nous/faire-un-don/heritages-legs}
+
+\bibitem{crs-newsletter}
+CROIX-ROUGE SUISSE, s.d. \textit{Newsletter} [en ligne]. Berne : Croix-Rouge suisse. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://www.redcross.ch/fr/newsletter}
+
+\bibitem{crs-facile}
+CROIX-ROUGE SUISSE, s.d. \textit{Langue facile à lire} [en ligne]. Berne : Croix-Rouge suisse. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://www.redcross.ch/fr-simple/langue-facile-a-lire}
+
+\bibitem{crs-noel}
+CROIX-ROUGE SUISSE, s.d. \textit{«~2 x Noël~» au secours des personnes démunies} [en ligne]. Communiqué de presse. Berne : Croix-Rouge suisse. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://www.redcross.ch/fr/service-medias/2-x-noel-au-secours-des-personnes-demunies}
+
+\bibitem{crs-shop}
+CROIX-ROUGE SUISSE, s.d. \textit{Shop Schweizerisches Rotes Kreuz} [en ligne]. Boutique en ligne. Berne : Croix-Rouge suisse. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://shop.redcross.ch/}
+
+\bibitem{crv-contact}
+CROIX-ROUGE VAUDOISE, s.d. \textit{Croix-Rouge vaudoise} [en ligne]. Lausanne : Croix-Rouge vaudoise. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://www.croixrougevaudoise.ch/}
+
+\subsection*{Textes légaux}
+
+\bibitem{arrete1951}
+SUISSE, 1951. \textit{Arrêté fédéral du 13 juin 1951 concernant la Croix-Rouge suisse}. RS 513.51 [en ligne]. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://www.admin.ch/opc/fr/classified-compilation/19510101/index.html}
+
+\bibitem{lpd}
+SUISSE, 2020. \textit{Loi fédérale du 25 septembre 2020 sur la protection des données (LPD)}. RS 235.1 [en ligne]. En vigueur depuis le 1\textsuperscript{er} septembre 2023. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://www.fedlex.admin.ch/eli/cc/2022/491/fr}
+
+\subsection*{Secteur des dons et Mouvement Croix-Rouge}
+
+\bibitem{zewo-stat24}
+ZEWO, 2025. \textit{Statistiques des dons 2024} [en ligne]. Zurich : Fondation Zewo. 18 septembre 2025. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://zewo.ch/fr/news-statistiques-des-dons-2024/}
+
+\bibitem{zewo-stat25}
+ZEWO, 2026. \textit{Statistiques des dons 2025} [en ligne]. Zurich : Fondation Zewo. 14 octobre 2026. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://zewo.ch/fr/news-statistiques-des-dons-2025/}
+
+\bibitem{spendenreport25}
+SWISSFUNDRAISING et ZEWO, 2025. \textit{Rapport sur les dons Suisse 2025} [en ligne]. N\textsuperscript{o} 7. Saint-Gall, Zurich : Swissfundraising et Fondation Zewo. Novembre 2025. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://zewo.ch/wp-content/uploads/2025/12/Spendenreport_2025_FR.pdf}
+
+\bibitem{ifrc-strategy}
+FÉDÉRATION INTERNATIONALE DES SOCIÉTÉS DE LA CROIX-ROUGE ET DU CROISSANT-ROUGE (FICR), 2020. \textit{IFRC Digital Transformation Strategy} [en ligne]. Version 2. Genève : IFRC. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://digital.ifrc.org/sites/default/files/media/document/2023-04/ifrc_digital_transformation_strategy_v2_102220_english.pdf}
+
+\subsection*{Organisations comparées}
+
+\bibitem{msf-don}
+MÉDECINS SANS FRONTIÈRES SUISSE, s.d. \textit{Faire un don} [en ligne]. Genève : MSF Suisse. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://www.msf.ch/nous-soutenir/faire-don}
+
+\bibitem{caritas-don}
+CARITAS SUISSE, s.d. \textit{Faire un don} [en ligne]. Lucerne : Caritas Suisse. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://www.caritas.ch/fr}
+
+\subsection*{Cours, ouvrages et outils}
+
+\bibitem{dufour2026}
+DUFOUR, Arnaud, 2026. \textit{Marketing et écosystème digital} [support de cours]. Yverdon-les-Bains : HEIG-VD, cours M55 Marketing digital~1.
+
+\bibitem{dufour-consignes}
+DUFOUR, Arnaud, 2026. \textit{Marketing digital 1 : analyser un écosystème digital} [consignes de travail]. Yverdon-les-Bains : HEIG-VD.
+
+\bibitem{chaffey2013}
+CHAFFEY, Dave et ELLIS-CHADWICK, Fiona, 2013. \textit{Digital Marketing: Strategy, Implementation and Practice}. 5\textsuperscript{e} éd. Harlow : Pearson.
+
+\bibitem{durand2025}
+DURAND-MÉGRET, Béatrice et VAN LAETHEM, Nathalie, 2025. \textit{La boîte à outils du marketing}. 5\textsuperscript{e} éd. Malakoff : Dunod.
+
+\bibitem{lighthouse}
+GOOGLE, s.d. \textit{Présentation de Lighthouse} [en ligne]. Chrome for Developers. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://developer.chrome.com/docs/lighthouse?hl=fr}
+
+\bibitem{google-sitename}
+GOOGLE, s.d. \textit{Noms de sites dans la recherche Google} [en ligne]. Google Search Central. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://developers.google.com/search/docs/appearance/site-names?hl=fr}
+
+\bibitem{lcp}
+WALTON, Philip, s.d. \textit{Largest Contentful Paint (LCP)} [en ligne]. web.dev, Google. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://web.dev/articles/lcp}
+
+\bibitem{drupal7}
+DRUPAL ASSOCIATION, s.d. \textit{Drupal 7 End of Life} [en ligne]. [Consulté le 19 novembre 2026]. Disponible à l'adresse :
+\url{https://www.drupal.org/about/drupal-7/d7eol}
+
+\end{thebibliography}
+
+\end{document}

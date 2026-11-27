@@ -1,0 +1,131 @@
+\documentclass[11pt,a4paper]{article}
+
+% -----------------------------------------------------
+% ENCODAGE ET LANGUE
+% -----------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+% -----------------------------------------------------
+% MISE EN PAGE
+% -----------------------------------------------------
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\usetikzlibrary{calc,arrows}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+% -----------------------------------------------------
+% DOCUMENT
+% -----------------------------------------------------
+\begin{document}
+\pagestyle{empty}
+
+% =====================================================
+% EN-TÊTE
+% =====================================================
+
+\colorbox{white}{
+    \begin{minipage}[c]{0.16\textwidth}
+        \begin{flushright}
+            \includegraphics[width=3.2cm]{Heig-MEI.png}
+        \end{flushright}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.62\textwidth}
+        \begin{center}
+
+            {\LARGE \textbf{Projet Web}}\\[0.15cm]
+
+            {\large \textbf{Initialisation du projet}}
+
+            \vspace{0.3cm}
+
+            \textbf{Étudiant :} Cédrick Vanel TCHINDA FEZE
+
+        \end{center}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.16\textwidth}
+        \begin{flushleft}
+            \includegraphics[width=3.2cm]{HES_SO_logo.png}
+        \end{flushleft}
+    \end{minipage}
+}
+
+\vspace{0.2cm}
+
+\noindent\begin{tikzpicture}
+    \path[use as bounding box] (0,0)--(\linewidth,0);
+    \draw[thick] (0,0)--(\linewidth,0);
+\end{tikzpicture}
+
+\vspace{0.5cm}
+
+
+% =====================================================
+% CONTENU DU PROJET
+% =====================================================
+
+\section*{Présentation du projet}
+
+\textbf{Nom du projet :} Afro table
+
+\textbf{Nom de domaine envisagé :} afrotable.ch
+
+\vspace{0.3cm}
+
+\subsection*{Thème choisi}
+
+Afro table sera un site consacré à la découverte et à la mise en valeur de la cuisine africaine. L'idée est de faire découvrir la richesse des différentes cuisines du continent à travers leurs plats, leurs ingrédients, leurs traditions et les histoires qui les accompagnent.
+
+Le site ne se limitera donc pas uniquement aux recettes. Il permettra aussi de découvrir les habitudes culinaires de différents pays et régions d'Afrique, ainsi que la place que certains plats occupent dans leur culture.
+
+J'ai choisi ce thème parce que la cuisine est une véritable passion pour moi. J'aime cuisiner, découvrir de nouvelles saveurs et comprendre ce qui se cache derrière un plat.
+
+
+Ce thème me plaît également parce qu’il me permettra d’enrichir progressivement le site avec de nouvelles recettes, des photos, des vidéos, des découvertes culinaires et même des rencontres avec des personnes liées à la cuisine africaine.
+
+\vspace{0.3cm}
+
+\subsection*{Cibles visées}
+
+Le site s'adressera principalement :
+
+\begin{itemize}[leftmargin=0.8cm]
+    \item aux personnes qui aiment cuisiner et découvrir de nouvelles recettes ;
+    \item aux Africains vivant à l'étranger qui souhaitent retrouver ou redécouvrir certains plats ;
+    \item aux personnes qui connaissent peu la cuisine africaine et souhaitent la découvrir ;
+    \item aux passionnés de gastronomie et de découvertes culinaires.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\subsection*{Premiers contenus envisagés}
+
+Les premiers contenus pourraient être organisés autour de plusieurs catégories :
+
+\begin{itemize}[label=\textbullet, noitemsep, topsep=0pt]
+    \item \textbf{Recettes africaines :} présentation des ingrédients, préparation et étapes de réalisation.
+    \item \textbf{Boissons et desserts : }boissons traditionnelles, pâtisseries et desserts .
+    \item \textbf{Histoires et traditions :} origine de certains plats et occasions pendant lesquelles ils sont consommés.
+\end{itemize}
+
+
+
+\vfill
+
+\begin{center}
+    \small
+    HEIG-VD -- Projet Web -- Afro table
+\end{center}
+
+\end{document}

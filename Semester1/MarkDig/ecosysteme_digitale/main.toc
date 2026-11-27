@@ -1,0 +1,62 @@
+\babel@toc {french}{}\relax 
+\contentsline {section}{Note méthodologique}{2}{section*.2}%
+\contentsline {section}{\numberline {1}L'organisation de référence : la Croix-Rouge suisse}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Histoire et statut}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Une organisation en réseau}{3}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Activités, produits et services}{3}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}Chiffres clés}{3}{subsection.1.4}%
+\contentsline {subsection}{\numberline {1.5}Publics cibles}{4}{subsection.1.5}%
+\contentsline {subsection}{\numberline {1.6}Concurrents et homologues}{5}{subsection.1.6}%
+\contentsline {section}{\numberline {2}La transformation digitale du secteur humanitaire}{6}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Le don devient numérique et mobile}{6}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}La communication passe par l'image et la vidéo courte}{6}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Les services aux bénéficiaires se numérisent}{6}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}La donnée et l'IA au service de la relation}{6}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Les contraintes : données sensibles et fracture numérique}{6}{subsection.2.5}%
+\contentsline {section}{\numberline {3}Les composants de l'écosystème digital}{7}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Tableau synthétique}{7}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Cartographie de l'écosystème}{9}{subsection.3.2}%
+\contentsline {section}{\numberline {4}Observation détaillée des composants}{10}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Le site central et le module de dons}{10}{subsection.4.1}%
+\contentsline {paragraph}{Contenus et services}{10}{section*.5}%
+\contentsline {paragraph}{Style visuel et textuel}{10}{section*.6}%
+\contentsline {paragraph}{Le parcours de don}{10}{section*.8}%
+\contentsline {paragraph}{Publics cibles}{12}{section*.11}%
+\contentsline {paragraph}{Indicateurs}{12}{section*.12}%
+\contentsline {subsection}{\numberline {4.2}Facebook}{12}{subsection.4.2}%
+\contentsline {paragraph}{Contenus et style}{12}{section*.14}%
+\contentsline {paragraph}{Public}{12}{section*.15}%
+\contentsline {subsection}{\numberline {4.3}Instagram}{13}{subsection.4.3}%
+\contentsline {paragraph}{Contenus et style}{13}{section*.17}%
+\contentsline {paragraph}{Public}{13}{section*.18}%
+\contentsline {subsection}{\numberline {4.4}LinkedIn}{14}{subsection.4.4}%
+\contentsline {paragraph}{Contenus et style}{14}{section*.20}%
+\contentsline {paragraph}{Public}{14}{section*.21}%
+\contentsline {subsection}{\numberline {4.5}YouTube et TikTok}{15}{subsection.4.5}%
+\contentsline {paragraph}{YouTube}{15}{section*.23}%
+\contentsline {subsection}{\numberline {4.6}Newsletter et relation directe}{17}{subsection.4.6}%
+\contentsline {paragraph}{Contenus et style}{17}{section*.25}%
+\contentsline {paragraph}{Indicateurs}{17}{section*.26}%
+\contentsline {subsection}{\numberline {4.7}Synthèse des audiences}{17}{subsection.4.7}%
+\contentsline {subsection}{\numberline {4.8}Google et les IA}{18}{subsection.4.8}%
+\contentsline {paragraph}{Recherche sur le nom}{18}{section*.29}%
+\contentsline {paragraph}{Recherche sans le nom}{18}{section*.31}%
+\contentsline {paragraph}{Réponse d'une IA}{19}{section*.33}%
+\contentsline {section}{\numberline {5}Points particuliers}{21}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Les mobinautes}{21}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}La dimension internationale et multilingue}{21}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}La dimension commerciale}{21}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Autres faits marquants}{21}{subsection.5.4}%
+\contentsline {section}{\numberline {6}Technologies utilisées}{23}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Ce que montre l'extension de détection}{23}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Ce que montrent le code source et les en-têtes}{23}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Réponses aux questions posées}{24}{subsection.6.3}%
+\contentsline {section}{\numberline {7}Concurrence et bonnes pratiques}{25}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Médecins Sans Frontières Suisse}{25}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Caritas Suisse}{25}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Tableau comparatif}{26}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Idées à retenir pour la CRS}{27}{subsection.7.4}%
+\contentsline {section}{\numberline {8}Synthèse et recommandations}{28}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Bilan}{28}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Trois recommandations pour la Direction}{28}{subsection.8.2}%
+\contentsline {section}{Bibliographie}{30}{section*.45}%
