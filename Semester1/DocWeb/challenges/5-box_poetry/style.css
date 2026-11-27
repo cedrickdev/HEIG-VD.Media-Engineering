@@ -1,0 +1,77 @@
+html {
+  font-size: 24px;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f72585;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+  color: white;
+  width: 80%;
+  margin: 0 auto;
+  background-color: #7209b7;
+  text-align: center;
+  font-size: 2rem;
+  padding: 2rem;
+}
+
+#overflow {
+  background-color: #ffffff;
+  color: #7209b7;
+  height: 2rem;
+  overflow: scroll;
+}
+
+#image {
+  width: 100%;
+  height: 30vh;
+}
+
+#image > img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+#boxes {
+  font-size: min(3vw, 2rem);
+  color: #ffffff;
+}
+
+section div:first-child {
+  background-color: #7209b7;
+  width: 300px;
+  padding: 1rem;
+  text-align: center;
+}
+
+section div:nth-child(2) {
+  background-color: #3a0ca3;
+  width: 300px;
+  padding: 1rem;
+  text-align: center;
+  transform: translateX(300px); /* ou margin-left : 25 %  ensuite 50% ... pourrait marcher */
+}
+
+section div:nth-child(3) {
+  background-color: #4361ee;
+  border: 0.25rem solid black;
+  width: 300px;
+  padding: 1rem;
+  text-align: center;
+  transform: translateX(600px);
+}
+
+section div:nth-child(4) {
+  width: 300px;
+  padding: 1rem;
+  text-align: center;
+  transform: translateX(900px);
+}

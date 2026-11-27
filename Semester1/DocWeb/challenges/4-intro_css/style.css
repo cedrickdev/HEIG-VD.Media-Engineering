@@ -1,0 +1,65 @@
+/* regle pour supprimer les marges et espaces générés automatiquement par votre navigateur. */
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* règle qui applique une typo sans-serif à tous les éléments */
+body {
+  font-family: sans-serif;
+}
+
+/* règle qui modifie la taille de police et la marge de l'élément h1 contenant le texte "Pratique des Sélecteurs CSS" */
+
+h1.title {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+}
+
+/* bordure inférieure pointillée, brune et de 1px d’épaisseur . appliquer qu’aux enfant h2 directs d’article. */
+
+article > h2 {
+  border-bottom: 1px dotted brown;
+}
+
+/* Trouvez quel élément représente sémantiquement le contenu principal de la page. Créez une règle CSS qui ajoute 1rem d’espace interne (padding) de chaque côté de cet élément.  */
+
+main {
+  padding: 0 1rem;
+}
+
+/* une règle CSS qui sélectionne tous les éléments h1, h2, etc... en une seule fois, et définissez leur couleur de texte de telle sorte à ce que cette dernière soit violette. */
+
+h1, h2, h3, h4, h5, h5 {
+    color: hsl(270, 100%, 50%);
+}
+
+/* Ajoutez une marge inférieure au dernier élément article.  */
+
+article:last-of-type{
+  margin-bottom: 2rem;
+}
+
+
+/* Mettez la navigation sur une seule ligne */
+
+nav ul {
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+    margin: 1rem 0;
+    padding: 0 2rem;
+}
+
+/* Ajoutez automatiquement un ✉️ aux liens pointant vers un mail . ps : le ^ n'est pas une regex */
+
+a[href^="mailto:"]::before {
+  content: "✉️";
+} 
+
+
+aside li:nth-of-type(2n +1) {
+    background-color: purple;
+    color: white;
+}

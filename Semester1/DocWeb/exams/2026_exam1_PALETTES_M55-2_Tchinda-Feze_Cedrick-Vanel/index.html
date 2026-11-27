@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Palettes — nuit autogérée à la Friche</title>
+</head>
+
+<body>
+
+    <header>
+        <img src="images/logo.svg" alt="Logo de Palettes">
+        <nav>
+            <a href="#">Line-up</a>
+            <a href="#">Ateliers</a>
+            <a href="#">Bénévoles</a>
+        </nav>
+    </header>
+
+    <section id="main">
+        <div class="left">
+            <img src="images/prix-libre.svg" id="prix" alt="Autocollant « Prix libre »">
+            <img src="images/affiche.jpg" id="affiche" alt="Affiche de la soirée : une étoile chromée et des bulles irisées">
+        </div>
+
+        <div class="right">
+            <p id="title">
+                Le collectif Palettes présente
+            </p>
+            <H1>
+                palettes
+            </H1>
+            <p id="datetime">
+                Samedi 13 mars 2027 · La Friche, Yverdon-les-Bains
+            </p>
+
+            <ul>
+                <li>18h — Ouverture, cantine végane</li>
+                <li>19h — Röstigraben Sound System</li>
+                <li>21h — Lac de Joux (live)</li>
+                <li>23h — Bise Noire b2b Foehn</li>
+                <li>01h — DJ Gratin</li>
+            </ul>
+
+
+        </div>
+    </section>
+
+    <section id="MANIFESTE">
+        <p>
+            Pas de sponsors, pas de videurs, pas de tarif. L’entrée, la cantine et la bière PG sont à prix libre :
+            tu donnes ce que tu peux. Ici, on prend soin les un·e·s des autres. Le harcèlement, c’est la porte.
+        </p>
+    </section>
+
+    <section id="ATELIERS">
+
+
+        <article>
+            <h2>
+                ateliers de l’aprèm
+            </h2>
+            <img src="images/son.jpg" alt="Onde sonore chromée sur fond rose et bleu">
+            <h3>
+                initiation dj
+            </h3>
+            <p>Deux platines, un ampli et des gens patients. Viens passer tes premiers disques, aucune expérience
+                requise. De 14h à 17h.</p>
+        </article>
+
+        <article>
+            <img src="images/encre.jpg" alt="Trames de points roses et bleus superposées">
+            <h3>
+                sérigraphie
+            </h3>
+            <p>Ramène un t-shirt ou un tote bag : on y imprime l’affiche de la soirée en rose fluo. De 14h à 18h.</p>
+        </article>
+
+        <article>
+            <img src="images/tissu.jpg" alt="Plis de satin holographique">
+            <h3>
+                troc de fringues
+            </h3>
+            <p>Dépose ce que tu ne portes plus, repars avec ce qui te plaît. Ce qui reste part à la ressourcerie. De 15h
+                à 18h.</p>
+        </article>
+    </section>
+
+    <section id="BENEVOLES">
+        <h1>
+            viens filer un coup de main
+        </h1>
+        <p>
+            La Friche tourne grâce aux bénévoles. Choisis un créneau, on t’écrit la semaine d’avant.
+        </p>
+
+        <form action="#" method="post" class="form">
+            <div class="form">
+                <label for="prenom">Prénom&nbsp; </label>
+                <input type="text" name="prenom" id="prenom" required />
+            </div>
+            <div class="form">
+                <label for="email">E-mail&nbsp; </label>
+                <input type="email" name="email" id="email" required />
+            </div>
+
+            <label for="time-slots">Créneau&nbsp;</label>
+
+            <select name="time" id="time-slots">
+
+                <option value="montage">Montage — samedi 10h</option>
+                <option value="bar">Bar — samedi 18h</option>
+                <option value="cantine">Cantine — samedi 18h</option>
+                <option value="demontage">Démontage - dimanche 11h</option>
+            </select>
+            <div>
+                <button class="button" type="button">Je m’inscris</button>
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <footer>
+
+        <p>
+            Collectif Palettes · La Friche, Yverdon-les-Bains · Autogéré depuis 2011
+
+        </p>
+    </footer>
+
+</body>
+
+</html>

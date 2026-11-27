@@ -1,0 +1,109 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-size: 24px;
+}
+
+body {
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+header, #album-presentation, #store {
+    width: 80%;
+    margin: 3rem auto;
+}
+
+header > img {
+    width: 123px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+header > nav {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+nav > ul > li {
+    display: inline;
+    margin-left: 2.5rem;
+}
+
+nav > ul > li > a:hover {
+    text-decoration: underline;
+}
+
+figure {
+    display: inline;
+    position: relative;
+}
+
+#album-cover {
+    width: 40%;
+}
+
+#sticker {
+    position: absolute;
+    width: 35%;
+    top: -25.5rem;
+    right: -3.5rem;
+}
+
+#album-tracklist {
+    display: inline-block;
+    vertical-align: top;
+    margin-left: 4rem;
+    width: 40%;
+}
+
+h1 {
+    font-size: 6vw;
+}
+
+#album-description {
+    color: white;
+    background-color: black;
+    padding: 4rem;
+}
+
+article > ul {
+    display: inline-block;
+    vertical-align: middle;
+    width: 80%;
+    margin: 1rem 0;
+}
+
+article > button {
+    display: inline-block;
+    vertical-align: middle;
+    padding: 0.3rem 1.4rem;
+    background-color: transparent;
+    border: 1.5px solid black;
+    border-radius: 0;
+}
+
+article > button:hover {
+    background-color: black;
+    color: white;
+}
+
+hr {
+    border: 1px solid black;
+}
+
+footer {
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: 0.5rem;
+}
+

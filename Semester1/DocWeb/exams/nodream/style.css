@@ -1,0 +1,96 @@
+*{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html{
+  font-size: 24px;
+}
+body {
+    font-family: Charter, serif;
+}
+
+img {
+  max-width: 100%;
+}
+#logo {
+  width: 123px;
+  margin-bottom: 3rem;
+  vertical-align: middle;
+}
+
+
+
+header > nav {
+  display: inline;
+}
+
+header > nav  > a{
+  margin-left: 2.5rem;
+  text-decoration: none;
+  color: black;
+}
+
+section#introduction > * {
+    display: inline-block;
+    width: 40%;
+    vertical-align: top;
+    position: relative;
+    margin-right: 4rem;
+}
+
+#sticker {
+  width: 35%;
+  position: absolute;
+  top: -15%;
+  right: -15%;
+}
+
+h1{
+  width: 6vw;
+}
+
+#second{
+  background-color: black;
+  color: white;
+  padding: 4rem ;
+  width: 100% ;
+  margin : 0 auto ;
+}
+
+section {
+   
+    padding: 1rem 0; 
+    width: 80%;
+}
+
+section > article {
+   border-bottom: 1px solid #000;
+}
+
+ol {
+  list-style: none;
+}
+
+article > p {
+  display: inline-block;
+  width: 80%;
+  vertical-align: middle;
+}
+
+article:last-child {
+    border-bottom: none;
+}
+
+article > button {
+  font-family: inherit;
+    font-size: 1rem;
+    background: #fff;
+    padding: 0.3rem 1.5rem;
+}
+
+footer {
+    text-align: center;
+    font-size: 0.5rem;
+}

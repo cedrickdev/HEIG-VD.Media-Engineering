@@ -1,0 +1,190 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 20px;
+}
+
+body {
+    font-family: system-ui, sans-serif;
+    background-color: #ffe4f5;
+    color: #2a0a4a;
+}
+
+img {
+    max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+    font-family: "Arial Black", Arial, sans-serif;
+}
+
+header,
+#main,
+#ATELIERS,
+#BENEVOLES,
+footer {
+    width: 80%;
+    margin: 0 auto;
+}
+
+header {
+    display: flex;
+    vertical-align: middle;
+    padding: 1.5rem;
+
+}
+
+header>img {
+    display: inline-block;
+    width: 10rem;
+    margin: 0 3.5rem 0 0;
+}
+
+header>nav {
+    display: flex;
+}
+
+header>nav>a {
+    margin: 0 1.5rem 0 0;
+    color: #2a0a4a;
+    text-decoration: none;
+}
+
+header>nav>a:hover {
+    color: #ff2bd6;
+    cursor: pointer;
+}
+
+section#main>* {
+    display: inline-block;
+    width: 48%;
+    vertical-align: top;
+    position: relative;
+}
+
+img#prix {
+    position: absolute;
+    top: -1.5rem;
+    right: -1.5rem;
+    width: 7rem;
+    rotate: 12deg;
+}
+
+section#main>.right {
+    padding-left: 1rem;
+
+}
+
+section#main>.right>#title {
+    color: #2b5bff;
+}
+
+section#main>.right>h1 {
+    color: #ff2bd6;
+    width: 8vw;
+    font-size: 4rem;
+}
+
+section#main>.right>ul {
+    list-style: none;
+    margin-top: 1.5rem;
+}
+
+section#main>.right>ul>li {
+    padding: 0.5rem 0;
+    border-bottom: 2px solid #c9b6ff;
+}
+
+section#MANIFESTE {
+    margin: 4rem 0;
+    width: 100%;
+    padding: 4rem 10%;
+    background-color: #2b5bff;
+    color: #ffffff;
+    font-size: 1.5rem;
+}
+
+section#ATELIERS>article {
+    margin: 0 0 3rem 0;
+}
+
+section#ATELIERS>article>h2 {
+    color: #2b5bff;
+    font-size: 2.5rem;
+}
+
+section#ATELIERS>article>img {
+    margin: 1.5rem 0 0 0;
+    object-fit: cover;
+    height: 14rem;
+    width: 100%;
+}
+
+section#ATELIERS>article>h3 {
+    margin: 1rem 0 0 0;
+    font-size: 1.5rem;
+}
+
+section#ATELIERS>article>p {
+    margin: 0.5rem 0 0 0;
+}
+
+section#BENEVOLES>h1 {
+    color: #2b5bff;
+    margin-bottom: 2rem;
+}
+
+section#BENEVOLES>form>label {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+section#BENEVOLES>form>.form>input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 2px solid #2a0a4a;
+    background-color: #ffffff;
+    font-size: 1rem;
+    margin: 0.25rem 0 0 0;
+}
+
+section#BENEVOLES>form>.form {
+    margin: 1.25rem 0 0 0;
+}
+
+section#BENEVOLES>form>select {
+    width: 100%;
+    padding: 0.5rem;
+    border: 2px solid #2a0a4a;
+    background-color: #ffffff;
+    font-size: 1rem;
+    margin: 1.25rem 0 0 0;
+}
+
+section#BENEVOLES>.form>div>button {
+    padding: 0.75rem 2rem;
+    border: none;
+    background-color: #ff2bd6;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 1rem;
+    font-family: system-ui, sans-serif;
+    margin: 2rem 4rem 0 0;
+}
+
+section#BENEVOLES>.form>div>button:hover {
+    background-color: #2b5bff;
+    cursor: pointer;
+}
+
+footer>p {
+    padding: 2rem 0;
+    text-align: center;
+    font-size: 0.7rem;
+}
