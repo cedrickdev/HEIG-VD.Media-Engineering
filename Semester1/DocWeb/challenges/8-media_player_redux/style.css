@@ -38,6 +38,7 @@ main {
     grid-template-areas:
         "sidebar navbar"
         "sidebar main";
+
 }
 
 /* Sidebar (nav) */
