@@ -1,0 +1,90 @@
+\babel@toc {french}{}\relax 
+\contentsline {section}{\numberline {1}Introduction}{3}{section.1}%
+\contentsline {section}{\numberline {2}Cadrage stratégique}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Objectifs}{3}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Analyse de la concurrence}{3}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}Cocotier Market -- Recettes du Cameroun}{4}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}Afrik.com -- rubrique Recette}{4}{subsubsection.2.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.3}196 flavors}{5}{subsubsection.2.2.3}%
+\contentsline {subsubsection}{\numberline {2.2.4}Marmiton}{5}{subsubsection.2.2.4}%
+\contentsline {subsubsection}{\numberline {2.2.5}Synthèse et positionnement}{6}{subsubsection.2.2.5}%
+\contentsline {subsection}{\numberline {2.3}Cibles}{6}{subsection.2.3}%
+\contentsline {subsubsection}{\numberline {2.3.1}Cibles principales}{6}{subsubsection.2.3.1}%
+\contentsline {subsubsection}{\numberline {2.3.2}Cibles secondaires}{6}{subsubsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.4}Proto-personas}{7}{subsection.2.4}%
+\contentsline {subsubsection}{\numberline {2.4.1}Avant : premier brouillon}{7}{subsubsection.2.4.1}%
+\contentsline {subsubsection}{\numberline {2.4.2}Prompts utilisés}{7}{subsubsection.2.4.2}%
+\contentsline {subsubsection}{\numberline {2.4.3}Après : personas finaux}{8}{subsubsection.2.4.3}%
+\contentsline {subsection}{\numberline {2.5}Services proposés}{9}{subsection.2.5}%
+\contentsline {section}{\numberline {3}Plan de projet}{12}{section.3}%
+\contentsline {section}{\numberline {4}Préparation du projet}{13}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Dimension contenu}{13}{subsection.4.1}%
+\contentsline {subsubsection}{\numberline {4.1.1}Arborescence}{13}{subsubsection.4.1.1}%
+\contentsline {subsubsection}{\numberline {4.1.2}Types de contenus}{13}{subsubsection.4.1.2}%
+\contentsline {subsubsection}{\numberline {4.1.3}Contenus au lancement}{13}{subsubsection.4.1.3}%
+\contentsline {subsection}{\numberline {4.2}Dimension design : brief créatif}{14}{subsection.4.2}%
+\contentsline {subsubsection}{\numberline {4.2.1}Palette}{14}{subsubsection.4.2.1}%
+\contentsline {subsubsection}{\numberline {4.2.2}Typographie et images}{14}{subsubsection.4.2.2}%
+\contentsline {subsubsection}{\numberline {4.2.3}Origine des images}{14}{subsubsection.4.2.3}%
+\contentsline {subsubsection}{\numberline {4.2.4}Moodboard}{15}{subsubsection.4.2.4}%
+\contentsline {subsubsection}{\numberline {4.2.5}Wireframes de la page d'accueil}{16}{subsubsection.4.2.5}%
+\contentsline {paragraph}{Choix de conception}{17}{paragraph*.12}%
+\contentsline {subsection}{\numberline {4.3}Dimension technique}{17}{subsection.4.3}%
+\contentsline {subsubsection}{\numberline {4.3.1}Environnement}{17}{subsubsection.4.3.1}%
+\contentsline {subsubsection}{\numberline {4.3.2}Pourquoi une extension sur mesure ?}{20}{subsubsection.4.3.2}%
+\contentsline {section}{\numberline {5}Réalisation}{20}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Accueil}{20}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Fiche recette}{21}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Mobile, carnet et préférences}{23}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Qualité : accessibilité, performance et référencement}{23}{subsection.5.4}%
+\contentsline {section}{\numberline {6}Stratégie SEO}{24}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Cibles du référencement}{24}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Mots-clés visés}{24}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Concurrents à battre}{25}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Modifications de contenus}{26}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}Socle technique}{27}{subsection.6.5}%
+\contentsline {subsection}{\numberline {6.6}Google Search Console avec Site Kit}{27}{subsection.6.6}%
+\contentsline {subsection}{\numberline {6.7}Choix de l'extension SEO}{28}{subsection.6.7}%
+\contentsline {subsubsection}{\numberline {6.7.1}Installation et réglages}{30}{subsubsection.6.7.1}%
+\contentsline {subsection}{\numberline {6.8}Optimisations mises en œuvre}{30}{subsection.6.8}%
+\contentsline {subsubsection}{\numberline {6.8.1}Dans la page}{30}{subsubsection.6.8.1}%
+\contentsline {subsubsection}{\numberline {6.8.2}Au niveau du site}{31}{subsubsection.6.8.2}%
+\contentsline {subsubsection}{\numberline {6.8.3}Hors de la page}{31}{subsubsection.6.8.3}%
+\contentsline {subsection}{\numberline {6.9}Partage sur les réseaux sociaux : balises Open Graph}{32}{subsection.6.9}%
+\contentsline {subsubsection}{\numberline {6.9.1}Les balises sont-elles générées ?}{32}{subsubsection.6.9.1}%
+\contentsline {subsubsection}{\numberline {6.9.2}Problèmes trouvés et corrections}{32}{subsubsection.6.9.2}%
+\contentsline {subsubsection}{\numberline {6.9.3}Test du partage}{33}{subsubsection.6.9.3}%
+\contentsline {subsubsection}{\numberline {6.9.4}Partage des recettes}{34}{subsubsection.6.9.4}%
+\contentsline {subsection}{\numberline {6.10}Fiche d'établissement Google}{34}{subsection.6.10}%
+\contentsline {subsubsection}{\numberline {6.10.1}Une contrainte d'éligibilité}{34}{subsubsection.6.10.1}%
+\contentsline {subsubsection}{\numberline {6.10.2}Contenu de la fiche}{35}{subsubsection.6.10.2}%
+\contentsline {subsubsection}{\numberline {6.10.3}Étapes de création}{35}{subsubsection.6.10.3}%
+\contentsline {subsubsection}{\numberline {6.10.4}Résultat}{36}{subsubsection.6.10.4}%
+\contentsline {subsubsection}{\numberline {6.10.5}Contribution au référencement}{37}{subsubsection.6.10.5}%
+\contentsline {subsection}{\numberline {6.11}Logo dans le Knowledge Graph}{38}{subsection.6.11}%
+\contentsline {subsubsection}{\numberline {6.11.1}Vérification}{38}{subsubsection.6.11.1}%
+\contentsline {subsection}{\numberline {6.12}Page de questions-réponses}{39}{subsection.6.12}%
+\contentsline {subsubsection}{\numberline {6.12.1}Le choix du balisage}{39}{subsubsection.6.12.1}%
+\contentsline {subsubsection}{\numberline {6.12.2}Extension ou développement ?}{40}{subsubsection.6.12.2}%
+\contentsline {subsubsection}{\numberline {6.12.3}Test}{41}{subsubsection.6.12.3}%
+\contentsline {subsection}{\numberline {6.13}Core Web Vitals et performance de la page d'accueil}{43}{subsection.6.13}%
+\contentsline {subsubsection}{\numberline {6.13.1}Données de terrain et données de laboratoire}{43}{subsubsection.6.13.1}%
+\contentsline {subsubsection}{\numberline {6.13.2}Résultats avant optimisation}{44}{subsubsection.6.13.2}%
+\contentsline {subsubsection}{\numberline {6.13.3}Ce qui explique ces bons résultats}{44}{subsubsection.6.13.3}%
+\contentsline {subsubsection}{\numberline {6.13.4}Modifications réalisées}{45}{subsubsection.6.13.4}%
+\contentsline {subsubsection}{\numberline {6.13.5}Résultats après optimisation}{45}{subsubsection.6.13.5}%
+\contentsline {subsubsection}{\numberline {6.13.6}Un incident révélé par la mesure : le contenu mixte}{47}{subsubsection.6.13.6}%
+\contentsline {subsection}{\numberline {6.14}Référencement par les moteurs de recherche IA}{47}{subsection.6.14}%
+\contentsline {subsection}{\numberline {6.15}Résultats}{48}{subsection.6.15}%
+\contentsline {section}{\numberline {7}Questions du projet}{49}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Aurais-je pu réaliser AfroTable avec Joomla ou Drupal ?}{49}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Jetpack Boost améliore-t-il la performance d'AfroTable ?}{50}{subsection.7.2}%
+\contentsline {subsubsection}{\numberline {7.2.1}Ce que fait Jetpack Boost}{50}{subsubsection.7.2.1}%
+\contentsline {subsubsection}{\numberline {7.2.2}Précaution : la sauvegarde}{50}{subsubsection.7.2.2}%
+\contentsline {subsubsection}{\numberline {7.2.3}Installation et réglages}{50}{subsubsection.7.2.3}%
+\contentsline {subsubsection}{\numberline {7.2.4}Protocole de mesure}{51}{subsubsection.7.2.4}%
+\contentsline {subsubsection}{\numberline {7.2.5}Résultats}{52}{subsubsection.7.2.5}%
+\contentsline {subsubsection}{\numberline {7.2.6}Analyse}{52}{subsubsection.7.2.6}%
+\contentsline {subsubsection}{\numberline {7.2.7}Conclusion : je garde Jetpack Boost}{52}{subsubsection.7.2.7}%
+\contentsline {section}{\numberline {8}Bilan et perspectives}{53}{section.8}%
+\contentsline {section}{Sources}{54}{section.8}%

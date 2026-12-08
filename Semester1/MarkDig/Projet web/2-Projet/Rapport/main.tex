@@ -1,0 +1,2156 @@
+\documentclass[11pt,a4paper]{article}
+
+% =====================================================
+% ENCODAGE ET LANGUE
+% =====================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+% =====================================================
+% POLICE : sans-serif sobre, proche de celle du site
+% =====================================================
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+
+% =====================================================
+% MISE EN PAGE
+% =====================================================
+\usepackage[a4paper,margin=2.3cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage[skins]{tcolorbox}
+\usepackage{caption}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.15}
+\graphicspath{{img/}}
+\urlstyle{same}
+\setcounter{tocdepth}{2}
+
+% =====================================================
+% COULEURS (reprises du site AfroTable)
+% =====================================================
+\definecolor{creme}{HTML}{FAF7F2}      % fond du site
+\definecolor{cremefonce}{HTML}{F1EBE1} % surfaces
+\definecolor{cafe}{HTML}{4A2C21}       % grandes lignes (titres)
+\definecolor{texte}{HTML}{1D1D1F}      % texte
+\definecolor{gris}{HTML}{6B6B6B}       % informations secondaires
+\definecolor{terre}{HTML}{A4472D}      % accent terre cuite
+\definecolor{vert}{HTML}{355C45}       % accent vert profond
+\definecolor{safran}{HTML}{D9A441}     % accent safran
+
+\pagecolor{creme}
+\color{texte}
+
+% =====================================================
+% TITRES EN COULEUR CAFÉ
+% =====================================================
+\titleformat{\section}
+    {\color{cafe}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}
+    {\color{cafe}\large\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}
+    {\color{cafe}\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.4em}
+\titlespacing*{\subsubsection}{0pt}{1em}{0.3em}
+
+\setlist[itemize]{leftmargin=1.2em, label={\color{cafe}\textbullet}, itemsep=2pt}
+\setlist[enumerate]{leftmargin=1.5em, label={\color{cafe}\arabic*.}, itemsep=2pt}
+
+% Légendes
+\captionsetup{font={small}, labelfont={bf,color=cafe}, justification=centering}
+\captionsetup[table]{position=top}
+
+% Tableaux
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+% Encadrés
+\newtcolorbox{encadre}[1][]{enhanced, colback=cremefonce, colframe=cremefonce,
+    boxrule=0pt, arc=3mm, left=4mm, right=4mm, top=3mm, bottom=3mm,
+    fonttitle=\bfseries, coltitle=cafe, title={#1},
+    attach title to upper={\par\smallskip}}
+\newtcolorbox{acompleter}{enhanced, colback=safran!12, colframe=safran,
+    boxrule=0.6pt, arc=3mm, left=4mm, right=4mm, top=2mm, bottom=2mm}
+
+% Capture d'écran avec sa source
+\newcommand{\capture}[4][0.74]{%
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=#1\linewidth]{#2}
+        \caption{#3\\{\color{gris}\footnotesize Source : \url{#4}.}}
+    \end{figure}}
+
+% Concurrent : capture à gauche, analyse à droite
+\newcommand{\concurrent}[5]{%
+    \par\noindent
+    \begin{minipage}[t]{0.5\linewidth}\vspace{0pt}
+        \includegraphics[width=\linewidth]{#1}
+        \captionof{figure}{#2\\{\color{gris}\footnotesize Source : \url{#3}.}}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.46\linewidth}\vspace{0pt}
+        \setlength{\parskip}{5pt}\small #4
+
+        #5
+    \end{minipage}\par\medskip}
+
+% =====================================================
+% EN-TÊTE ET PIED DE PAGE (pages de contenu)
+% =====================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{gris}HEIG-VD -- Projet Web -- AfroTable}
+\fancyfoot[R]{\small\color{cafe}\thepage}
+
+\addto\captionsfrench{\renewcommand{\contentsname}{\color{cafe}Table des matières}}
+
+% =====================================================
+% DOCUMENT
+% =====================================================
+\usepackage{pdflscape}
+\begin{document}
+
+% =====================================================
+% COUVERTURE
+% =====================================================
+\begin{titlepage}
+\thispagestyle{empty}
+
+% Bande terre cuite en pied de page
+\begin{tikzpicture}[remember picture, overlay]
+    \fill[terre] (current page.south west) rectangle
+        ([yshift=1.1cm]current page.south east);
+    \fill[safran] ([yshift=1.1cm]current page.south west) rectangle
+        ([yshift=1.25cm]current page.south east);
+\end{tikzpicture}
+
+% Logos des écoles
+\noindent
+\includegraphics[height=1.5cm]{Heig-MEI-transparent.png}
+\hfill
+\raisebox{0.45cm}{\includegraphics[height=0.65cm]{hes-so-trim.png}}
+
+\vspace{0.3cm}
+{\color{cafe}\hrule height 0.6pt}
+
+\vfill
+
+% Titre
+\begin{center}
+    \includegraphics[width=3.6cm]{logo-afrotable-transparent.png}
+
+    \vspace{0.4cm}
+
+    {\fontsize{54}{58}\selectfont\bfseries\color{cafe} AfroTable}
+
+    \vspace{0.5cm}
+    {\color{safran}\rule{2.5cm}{2pt}}
+    \vspace{0.5cm}
+
+    {\Large L’Afrique se raconte aussi dans l’assiette.}
+
+    \vspace{0.25cm}
+
+    {\large\color{gris} Des saveurs, des histoires et des traditions à découvrir.}
+\end{center}
+
+\vfill
+
+% Informations
+\noindent
+\begin{minipage}[b]{0.55\textwidth}
+    {\color{cafe}\Large\bfseries Rapport de projet}\\[0.15cm]
+    {\large Projet Web -- Marketing Digital}\\[0.15cm]
+    {\color{gris}Ingénierie des médias, HEIG-VD}
+\end{minipage}%
+\hfill
+\begin{minipage}[b]{0.4\textwidth}
+    \raggedleft
+    {\color{gris}\small Étudiant}\\
+    \textbf{Cédrick Vanel Tchinda Feze}\\[0.25cm]
+    {\color{gris}\small Enseignant}\\
+    \textbf{Arnaud Dufour}\\[0.25cm]
+    {\color{gris}\small Site}\\
+    \textbf{\href{https://afrotable.ch}{afrotable.ch}}
+\end{minipage}
+
+\vspace{1.2cm}
+
+\end{titlepage}
+
+% =====================================================
+% CONTENU DU RAPPORT
+% =====================================================
+\tableofcontents
+\newpage
+
+% -----------------------------------------------------
+\section{Introduction}
+% -----------------------------------------------------
+
+AfroTable est un site de recettes consacré aux cuisines africaines. Il présente des plats,
+des desserts et des boissons du continent, avec leurs ingrédients, leur préparation et le
+contexte culturel qui les accompagne. Le site est réalisé avec WordPress, hébergé chez
+Infomaniak et en ligne à l'adresse \url{https://afrotable.ch}. Le projet part de
+la Suisse romande, où je vis, mais il s'adresse à toute la diaspora africaine
+francophone.
+
+Ce rapport documente la démarche comme pour un projet réel mené pour un client : cadrage
+stratégique (concurrence, cibles, services), plan de projet, préparation des contenus, du
+design et de la technique, puis réalisation et choix techniques. Il se termine par les
+réponses aux questions posées dans le cadre du cours.
+
+\begin{encadre}[Le projet en une phrase]
+Aider la diaspora africaine, où qu'elle vive, à retrouver les plats de chez elle, et
+faire découvrir ces cuisines à ceux qui ne les connaissent pas encore, avec des recettes
+complètes et un site agréable à utiliser, y compris sur téléphone.
+\end{encadre}
+
+% -----------------------------------------------------
+\section{Cadrage stratégique}
+% -----------------------------------------------------
+
+\subsection{Objectifs}
+
+\begin{itemize}
+    \item \textbf{Faire découvrir} la diversité des cuisines africaines, au-delà de quelques
+          plats connus, en reliant chaque recette à son pays et à son histoire.
+    \item \textbf{Rendre la recette faisable} : quantités ajustables, étapes courtes,
+          ingrédients expliqués et lieux où les trouver.
+    \item \textbf{Fidéliser} grâce à des outils utiles au quotidien : favoris, liste de
+          courses, planning de la semaine, avis de la communauté.
+    \item \textbf{Constituer une référence de portfolio} démontrant des compétences en
+          conception, en design d'interface et en développement WordPress.
+\end{itemize}
+
+\subsection{Analyse de la concurrence}
+
+J'ai étudié quatre sites qui occupent tout ou partie de la place visée par AfroTable : deux
+sites spécialisés dans la cuisine africaine, un blog de cuisine du monde et le leader
+généraliste francophone. Pour chacun, je relève ce qui fonctionne bien et ce qui laisse une
+place à AfroTable.
+
+\subsubsection{Cocotier Market -- Recettes du Cameroun}
+
+\concurrent{concurrent-cocotier.jpg}{Cocotier Market : blog de recettes intégré à une épicerie en ligne.}{https://www.cocotier-market.fr/blogs/recettes-du-cameroun}
+{Cocotier Market est une épicerie en ligne de produits camerounais qui publie un blog de
+recettes. Son point fort est la \textbf{classification par étiquettes} (ingrédients, régions,
+peuples, régimes : « sans gluten », « plat vegan ») affichée en nuage au-dessus des
+articles. C'est cette idée que j'ai reprise pour le nuage d'étiquettes et de noms de recettes
+d'AfroTable.}
+{\textbf{Limites} : le blog sert d'abord la boutique (bandeaux promotionnels, inscription à
+la newsletter, liens vers les produits), l'offre se limite au Cameroun et les recettes ne
+proposent ni ajustement des portions ni liste de courses.}
+
+\subsubsection{Afrik.com -- rubrique Recette}
+
+\concurrent{concurrent-afrik.jpg}{Afrik.com : la rubrique recettes d'un portail d'actualité, ouverte avec sa fenêtre de consentement.}{https://www.afrik.com/recette}
+{Afrik.com est un portail d'actualité africaine qui propose une rubrique cuisine avec de
+nombreuses recettes et des articles sur les cuisines régionales. Son atout est
+\textbf{l'étendue du contenu} et l'approche culturelle.}
+{\textbf{Limites} : l'expérience est celle d'un site média. Dès l'arrivée, une fenêtre de
+consentement évoque 106 partenaires publicitaires (capture ci-contre), la page est
+sombre et dense, et la recette n'est pas structurée comme un outil de cuisine (pas
+d'ingrédients à cocher, pas de mode cuisine).}
+
+\subsubsection{196 flavors}
+
+\concurrent{concurrent-196flavors.jpg}{196 flavors : cuisine du monde classée par type de plat, régime et pays.}{https://www.196flavors.com/}
+{196 flavors est un blog de cuisine du monde qui couvre l'ensemble des pays, Afrique comprise,
+avec une \textbf{carte des saveurs}, des classements par type de plat (entrée, dessert, plat
+principal) et par régime, et un contenu culturel soigné. C'est la référence la plus proche
+de l'ambition d'AfroTable sur le plan culturel, et elle a inspiré la carte interactive de
+l'Afrique et le volet « Plats, Desserts, Boissons ».}
+{\textbf{Limites} : l'Afrique n'y est qu'un continent parmi d'autres, le design est daté et
+chargé, et le site est surtout pensé pour l'anglais et l'espagnol.}
+
+\subsubsection{Marmiton}
+
+\concurrent{concurrent-marmiton.jpg}{Marmiton : recherche « africaine », avec la fenêtre de consentement affichée à l'arrivée.}{https://www.marmiton.org/recettes/recherche.aspx?aqt=africaine}
+{Marmiton est le leader francophone des recettes. Ses \textbf{fonctionnalités} servent de
+référence : avis et notes des utilisateurs, ajustement des portions, liste de courses,
+filtres par type de plat. Une recherche « africaine » renvoie une centaine de recettes.}
+{\textbf{Limites} : les recettes africaines sont noyées dans un catalogue généraliste, sans
+contexte culturel ni information sur les ingrédients spécifiques. Le consentement mentionne
+plus d'un millier de partenaires, et la page est dominée par la publicité.}
+
+\subsubsection{Synthèse et positionnement}
+
+\begin{table}[H]
+\centering
+\caption{Comparaison des concurrents et positionnement d'AfroTable.}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.8cm}CCCCC}
+\toprule
+\rowcolor{cremefonce}
+\textbf{Critère} & \textbf{Cocotier} & \textbf{Afrik.com} & \textbf{196 flavors} & \textbf{Marmiton} & \textbf{AfroTable} \\
+\midrule
+Spécialisé Afrique            & Cameroun & Oui & Non & Non & Oui \\
+Contexte culturel             & Faible   & Fort & Fort & Absent & Fort \\
+Portions ajustables           & Non & Non & Non & Oui & Oui \\
+Liste de courses              & Non & Non & Non & Oui & Oui \\
+Avis des utilisateurs         & Non & Non & Comment. & Oui & Oui \\
+Ingrédients expliqués         & Partiel & Non & Partiel & Non & Oui \\
+Sans publicité intrusive      & Promos & Non & Partiel & Non & Oui \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{encadre}[Positionnement retenu]
+AfroTable combine la \textbf{profondeur culturelle} des sites spécialisés (Afrik.com,
+196 flavors) avec les \textbf{outils pratiques} des grands sites de recettes (Marmiton),
+dans une interface \textbf{sobre, rapide et sans publicité}. Aucun des quatre sites
+étudiés ne réunit ces trois points.
+\end{encadre}
+
+\subsection{Cibles}\label{sec:cibles}
+
+\subsubsection{Cibles principales}
+
+\begin{itemize}
+    \item \textbf{La diaspora africaine francophone} (25--45 ans), où qu'elle vive (Suisse,
+          France, Belgique, Canada\ldots) : veut retrouver
+          les plats de son enfance, souvent sans la recette familiale exacte, et doit savoir
+          où trouver les ingrédients (feuilles de ndolé, gombo, huile de palme).
+    \item \textbf{Les curieux de cuisine} (20--40 ans), habitués de Marmiton ou d'Instagram :
+          cuisinent régulièrement et cherchent de nouvelles saveurs, mais ne connaissent pas
+          les ingrédients ni les techniques.
+\end{itemize}
+
+\subsubsection{Cibles secondaires}
+
+\begin{itemize}
+    \item \textbf{Les familles et couples mixtes}, dont un membre est d'origine africaine et
+          qui veulent transmettre ou partager une culture culinaire.
+    \item \textbf{Les passionnés de gastronomie et de voyage}, intéressés par l'histoire des
+          plats et par la carte des cuisines du continent.
+    \item \textbf{Les personnes avec des contraintes alimentaires} (halal, casher,
+          végétarien, allergies), qui doivent savoir rapidement si une recette leur convient.
+\end{itemize}
+
+\subsection{Proto-personas}\label{sec:personas}
+
+Un \emph{proto-persona} est un portrait fictif mais réaliste d'un utilisateur type. Il
+repose sur des hypothèses (le cadrage, mon expérience de la diaspora camerounaise, les
+recherches Google observées) et non sur une étude : il sert à prendre des décisions de
+conception, puis doit être vérifié par des entretiens.
+
+\textbf{Outils.} J'ai préparé et amélioré les personas avec une IA générative,
+\textbf{Claude} (Anthropic). Les portraits sont des visages fictifs générés avec
+\textbf{Google Gemini} : ils ne représentent aucune personne réelle, ce qui évite les
+questions de droit à l'image. J'ai ensuite mis les fiches en page en HTML et CSS aux
+couleurs du site et je les ai exportées en image avec \textbf{Google Chrome}, comme le
+moodboard.
+
+\subsubsection{Avant : premier brouillon}
+
+Le premier jet, écrit à partir du cadrage, tenait en quelques lignes :
+
+\begin{encadre}
+\textbf{Femme camerounaise, 30--40 ans, vit en Suisse.} Aime cuisiner les plats de son
+pays. Veut des recettes africaines. Utilise son téléphone. Frustration : ne trouve pas
+de bonnes recettes en ligne.
+\end{encadre}
+
+Ce brouillon reste trop général. Il ne dit ni \emph{quand} ni \emph{comment} elle
+cuisine, ni ce qui l'empêche de réussir, et il ne m'aide à prendre aucune décision pour
+le site.
+
+\subsubsection{Prompts utilisés}
+
+\begin{encadre}[Prompt 1 : préparer le persona]
+« Voici le cadrage de mon site de recettes africaines AfroTable : [objectifs, cibles,
+services]. À partir de la cible principale (diaspora africaine en Suisse, 25--45 ans),
+crée un proto-persona réaliste : identité, situation familiale et professionnelle, une
+citation, une courte biographie, objectifs, frustrations, outils et réseaux utilisés.
+Reste crédible pour la Suisse romande et évite les clichés. »
+\end{encadre}
+
+\begin{encadre}[Prompt 2 : l'améliorer]
+« Améliore ce persona pour qu'il serve à concevoir le site : 1) relie chaque frustration
+à une fonctionnalité d'AfroTable ; 2) ajoute un scénario d'usage concret en étapes,
+de la recherche Google au repas ; 3) ajoute les recherches qu'elle taperait dans
+Google ; 4) ajoute des jauges (aisance en cuisine, temps disponible, attachement à la
+tradition, aisance numérique) ; 5) liste les hypothèses à vérifier par des entretiens.
+Propose aussi un second persona pour la cible « curieux de cuisine ». »
+\end{encadre}
+
+\begin{encadre}[Prompts 3 et 4 : les portraits (Google Gemini)]
+« Portrait photo réaliste d'une femme camerounaise de 34 ans, infirmière, vivant à
+Lausanne. Cadrage buste, de face, léger sourire chaleureux, regard vers l'objectif.
+Tenue simple et soignée de tous les jours (pull uni), cheveux naturels attachés. Fond
+uni beige clair (\#F1EBE1), lumière naturelle douce venant d'une fenêtre. Style photo
+éditoriale, format carré, aucun texte, aucun filigrane. »
+
+\smallskip
+« Portrait photo réaliste d'un homme suisse de 29 ans, enseignant, vivant à
+Yverdon-les-Bains. Cadrage buste, de face, sourire détendu, regard vers l'objectif.
+Chemise en lin ou t-shirt uni, barbe courte. Fond uni beige clair (\#F1EBE1), lumière
+naturelle douce. Style photo éditoriale, format carré, aucun texte, aucun filigrane. »
+\end{encadre}
+
+Le fond beige reprend la couleur des surfaces du site, pour que les portraits
+s'intègrent aux fiches. J'ai ensuite relu et corrigé les propositions : lieux et métiers vraisemblables pour le
+canton de Vaud, plats réellement présents sur le site, suppression des détails inutiles.
+
+\subsubsection{Après : personas finaux}
+
+Les deux personas finaux sont présentés en pleine page à la fin de la
+section~\ref{sec:services} (figures~\ref{fig:carine} et~\ref{fig:julien}). Le tableau ci-dessous montre ce qui a changé entre le brouillon et la version finale du persona principal.
+
+
+
+\begin{table}[H]
+\centering
+\caption{Ce que l'IA et la relecture ont apporté au persona principal.}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.6cm}LL}
+\toprule
+\rowcolor{cremefonce}
+& \textbf{Brouillon} & \textbf{Version finale} \\
+\midrule
+Identité & « Femme camerounaise, 30--40 ans », sans visage & Carine, 34 ans, infirmière à Lausanne, deux enfants, avec un portrait \\
+Motivation & « Aime cuisiner » & Transmettre la culture camerounaise à ses enfants \\
+Frustrations & « Ne trouve pas de bonnes recettes » & Pas de quantités, publicités, ingrédients introuvables, peu de temps \\
+Lien avec le site & Aucun & Chaque besoin relié à une fonction : portions, liste de courses, mode cuisine, histoire du plat \\
+Usage & « Utilise son téléphone » & Scénario en 6 étapes, de Google au repas \\
+Référencement & Aucun & Recherches tapées dans Google (« recette ndolé »\ldots) \\
+Validation & Aucune & Trois hypothèses à vérifier en entretien \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Pourquoi un second persona ?} Carine connaît déjà les plats ; Julien, lui,
+les découvre. Ses besoins sont différents (photos, niveau de difficulté, dictionnaire des
+ingrédients) et justifient d'autres fonctions du site. Avec les deux personas, je
+vérifie que le site reste utile aux connaisseurs comme aux débutants.
+
+\textbf{Influence sur le site.} Les personas ont guidé plusieurs choix : la liste de
+courses et les portions ajustables (Carine), le filtre par difficulté et le dictionnaire
+des ingrédients (Julien), l'histoire de chaque plat (les deux) et les mots-clés visés
+par la stratégie SEO (section~\ref{sec:seo}).
+
+\textbf{Prochaine étape.} Vérifier les hypothèses par cinq courts entretiens avec des
+personnes de la diaspora et des amateurs de cuisine, puis transformer ces proto-personas
+en personas fondés sur des données.
+
+\subsection{Services proposés}\label{sec:services}
+
+Ce que les cibles peuvent faire sur AfroTable :
+
+\begin{table}[H]
+\centering
+\caption{Services du site.}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.2cm}L}
+\toprule
+\rowcolor{cremefonce}
+\textbf{Service} & \textbf{Ce que l'utilisateur peut faire} \\
+\midrule
+Recettes détaillées       & Suivre une recette pas à pas, ajuster le nombre de portions, cocher les ingrédients, passer en mode cuisine (écran allumé, grandes étapes) et imprimer. \\
+Explorer                  & Filtrer par type (plats, desserts, boissons), par pays ou région via la carte de l'Afrique, par étiquette, ou chercher une recette, un ingrédient, un pays. \\
+Comprendre                & Lire l'origine d'un plat, ses variantes régionales, et consulter le dictionnaire des ingrédients (« Où le trouver »). \\
+Cuisiner avec ce que l'on a & Indiquer deux ou trois ingrédients disponibles et obtenir les recettes réalisables. \\
+Mon carnet                & Enregistrer des favoris, construire une liste de courses par rayon (ajouter, modifier, supprimer un article), planifier la semaine. \\
+Goûts et régimes          & Déclarer un régime (halal, casher, végétarien…) ou des allergies : les recettes incompatibles sont signalées. \\
+Communauté                & Créer un compte, laisser un avis avec note et photo, poser une question sur une recette. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{landscape}
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\linewidth]{persona-carine.jpg}
+    \caption{Persona principal : Carine Mbarga, diaspora camerounaise.\label{fig:carine}\\{\color{gris}\footnotesize
+    Réalisation personnelle : contenu préparé avec Claude, portrait fictif généré avec Google Gemini, mise en page HTML/CSS, export Google Chrome.}}
+\end{figure}
+\end{landscape}
+
+\begin{landscape}
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\linewidth]{persona-julien.jpg}
+    \caption{Persona secondaire : Julien Rochat, curieux de cuisine.\label{fig:julien}\\{\color{gris}\footnotesize
+    Réalisation personnelle : contenu préparé avec Claude, portrait fictif généré avec Google Gemini, mise en page HTML/CSS, export Google Chrome.}}
+\end{figure}
+\end{landscape}
+
+% -----------------------------------------------------
+\section{Plan de projet}
+% -----------------------------------------------------
+
+Le projet est découpé en tâches ordonnancées. L'effort est estimé en heures de travail
+personnel ; les ressources sont celles dont chaque tâche dépend.
+
+\begin{table}[H]
+\centering
+\caption{Liste ordonnancée des tâches, effort estimé et ressources.}
+\small
+\begin{tabularx}{\linewidth}{c>{\raggedright\arraybackslash}p{6cm}cL}
+\toprule
+\rowcolor{cremefonce}
+\textbf{N°} & \textbf{Tâche} & \textbf{Effort} & \textbf{Ressources} \\
+\midrule
+1  & Cadrage : thème, objectifs, analyse de la concurrence, cibles & 6 h & Navigateur, sites concurrents \\
+2  & Arborescence et types de contenus (recette, ingrédient, histoire, accompagnement) & 4 h & Papier, tableur \\
+3  & Brief créatif : palette, typographie, style photo, ton & 4 h & Références visuelles \\
+4  & Installation locale de WordPress & 2 h & Local, WordPress \\
+5  & Thème enfant (bloc) : gabarits, en-tête, pied de page, styles & 20 h & Éditeur de code, thème Twenty Twenty-Five \\
+6  & Extension métier : types de contenus, champs, taxonomies & 16 h & PHP, documentation WordPress \\
+7  & Fiche recette : ingrédients, étapes, portions, mode cuisine, impression & 14 h & JavaScript, CSS \\
+8  & Recherche, filtres, nuage d'étiquettes, carte de l'Afrique & 14 h & Données Natural Earth \\
+9  & Carnet : favoris, liste de courses, semaine, goûts et régimes & 14 h & JavaScript (stockage local) \\
+10 & Comptes membres, avis et questions & 10 h & Commentaires WordPress \\
+11 & Traductions de l'interface (FR, EN, DE, IT) & 4 h & Polylang \\
+12 & Rédaction et images des premières recettes & 12 h & Google Images, Google Gemini \\
+13 & SEO (Site Kit, The SEO Framework), performance, accessibilité, mode sombre & 10 h & Site Kit, The SEO Framework, Lighthouse \\
+14 & Tests (mobile, clavier, lecteur d'écran) et corrections & 6 h & Smartphone, VoiceOver \\
+15 & Mise en ligne chez Infomaniak & 3 h & Hébergement Web Infomaniak, domaine \\
+16 & Rapport et relecture & 8 h & LaTeX, relecteur externe \\
+\midrule
+   & \textbf{Total estimé} & \textbf{147 h} & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Les tâches 5 à 10 ont été menées de manière itérative : chaque fonctionnalité a été testée
+dans le navigateur puis ajustée, par petites étapes, plutôt que de tout concevoir avant
+de commencer à développer.
+
+% -----------------------------------------------------
+\section{Préparation du projet}
+% -----------------------------------------------------
+
+\subsection{Dimension contenu}
+
+\subsubsection{Arborescence}
+
+\begin{encadre}[Arborescence du site]
+\begin{itemize}[label={\color{cafe}--}]
+    \item \textbf{Accueil} : accroche, volet Tout / Plats / Desserts / Boissons, recettes.
+    \item \textbf{Recettes} : liste filtrable (pays, type, difficulté, étiquettes), nuage de
+          noms, « Cuisiner avec ce que j'ai ».
+          \begin{itemize}[label={\color{cafe}--}]
+              \item \textbf{Fiche recette} : description, infos, ingrédients, étapes,
+                    conseils, accompagnements, avis et questions.
+          \end{itemize}
+    \item \textbf{Pays et régions} : carte interactive de l'Afrique.
+    \item \textbf{Ingrédients} : dictionnaire (description, où le trouver).
+    \item \textbf{À propos}, \textbf{Contact}, \textbf{Mon compte}.
+\end{itemize}
+\end{encadre}
+
+\subsubsection{Types de contenus}
+
+Plutôt que de tout publier sous forme d'articles, j'ai défini des types de contenus
+structurés. Chaque information s'affiche ainsi au bon endroit et peut être réutilisée :
+
+\begin{itemize}
+    \item \textbf{Recette} : titre, description, photo, temps, portions, difficulté, coût,
+          ingrédients (groupés), étapes, conseils, origine et variantes ;
+    \item \textbf{Ingrédient} : nom, description, où le trouver, rayon du magasin ;
+    \item \textbf{Histoire} : article culturel lié à un pays ou à un plat ;
+    \item \textbf{Accompagnement} : plantain, bâton de manioc, riz… liés aux recettes ;
+    \item \textbf{Taxonomies} (classements) : pays (par région), catégorie (plat, dessert, boisson,
+          entrée, sauce…) et étiquettes.
+\end{itemize}
+
+\subsubsection{Contenus au lancement}
+
+\begin{itemize}
+    \item \textbf{Recettes} : surtout camerounaises (ndolé, poulet DG, eru,
+          koki, ekwang\ldots), avec des desserts (beignets, chin chin) et des boissons
+          d'Afrique de l'Ouest (bissap, jus de bouye, dakhar) ; d'autres recettes seront
+          ajoutées progressivement.
+    \item \textbf{Pays} : cinq régions et leurs pays (Afrique de l'Ouest, centrale, de l'Est,
+          australe, du Nord).
+    \item \textbf{Pages} : À propos (pourquoi AfroTable), Contact, mon compte.
+    \item \textbf{Photos} : plats vus de dessus, sur assiette, pour un rendu homogène dans
+          le cadre rond (origine : section~\ref{sec:images}).
+\end{itemize}
+
+\subsection{Dimension design : brief créatif}
+
+\begin{encadre}[Brief créatif]
+\textbf{Intention} : une cuisine chaleureuse présentée avec la clarté d'une interface
+Apple. Les photos des plats sont mises en avant et l'interface reste discrète.
+
+\textbf{Ton} : simple, chaleureux et précis, en vouvoyant le lecteur.
+Accroche : « L'Afrique se raconte aussi dans l'assiette. »
+
+\textbf{Mots-clés} : sobre, généreux, terre, partage, lisible.
+
+\textbf{À éviter} : clichés visuels (motifs « tribaux », typographies dites
+« africaines »), surcharge, publicités.
+\end{encadre}
+
+\subsubsection{Palette}
+
+Les couleurs évoquent la terre cuite, le safran et les feuilles, sur un fond crème
+proche du papier. Le café est réservé aux titres de ce rapport.
+
+\begin{center}
+\begin{tikzpicture}
+    \foreach \c/\n/\h [count=\i] in {creme/Crème/FAF7F2, cremefonce/Crème foncé/F1EBE1, texte/Noir doux/1D1D1F, terre/Terre cuite/A4472D, vert/Vert profond/355C45, safran/Safran/D9A441, cafe/Café/4A2C21} {
+        \fill[\c, draw=gris!40, rounded corners=2pt] (\i*2.2,0) rectangle ++(1.8,1.2);
+        \node[font=\scriptsize\bfseries, anchor=north] at (\i*2.2+0.9,-0.1) {\n};
+        \node[font=\scriptsize, text=gris, anchor=north] at (\i*2.2+0.9,-0.5) {\#\h};
+    }
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Typographie et images}
+
+\begin{itemize}
+    \item \textbf{Police système} (San Francisco sur Apple, Segoe UI sur Windows, Roboto sur
+          Android) : aucune police à télécharger, rendu net et rapide.
+    \item \textbf{Hiérarchie} : grands titres serrés, texte aéré (interligne 1,6),
+          informations secondaires en gris.
+    \item \textbf{Photos} : plats vus de dessus présentés dans un cadre rond, comme une
+          assiette posée sur la table. Le même cadre est utilisé partout (accueil, liste,
+          fiche recette, visionneuse) pour une identité forte.
+    \item \textbf{Mode sombre} : disponible via un interrupteur, en respectant les
+          réglages du système.
+\end{itemize}
+
+\subsubsection{Origine des images}\label{sec:images}
+
+\textbf{Photos de plats.} Je n'ai pas photographié les plats moi-même. Pour chaque
+recette, je pars d'une photo du plat trouvée sur Google Images, qui sert de
+\emph{référence}, puis je demande à \textbf{Google Gemini} d'en produire une nouvelle
+version : le même plat, vu exactement du dessus, dans une assiette ronde identique, sur
+un fond blanc uni. Ce traitement donne à toutes les recettes le même cadrage et la même
+lumière, ce qu'aucune banque d'images ne me fournissait pour des plats comme le ndolé
+ou le koki, et il permet de détourer l'assiette pour le cadre rond du site. Le prompt,
+toujours le même, est le suivant :
+
+\begin{encadre}[Prompt utilisé pour les photos de plats]
+\small\ttfamily
+A 90-degree top-down flat lay photograph of [this image], generously served in a
+circular, matte off-white ceramic plate with subtle natural dark speckles. The plate is
+viewed as a perfect circle, completely centered and isolated on a solid, seamless white
+background. Natural, soft overhead lighting with a gentle, realistic drop shadow cast
+directly onto the white surface beneath the plate. High-detail food photography, natural
+textures, capturing only the filled dish with no table, no cutlery, no hands, and no
+other objects in the frame. Completely remove the wooden table surface, uniform pure
+solid \#FFFFFF white background across the entire frame from top edge to bottom edge,
+clean cutout edges around the entire plate, no gradient, no wood grain.
+\end{encadre}
+
+\textbf{Limite.} Les photos de référence restent protégées par le droit d'auteur de
+leurs auteurs, et une image générée à partir d'elles peut en reprendre la composition.
+Cette méthode convient à un projet de cours ; pour une publication réelle, je
+remplacerai ces images par mes propres photos ou par des photos sous licence libre, et
+j'indiquerai sur le site qu'elles sont générées par IA.
+
+\begin{table}[H]
+\centering
+\caption{Origine des images du site et du rapport.}
+\small
+\begin{tabularx}{\linewidth}{@{}p{3.6cm}LL@{}}
+\toprule
+\rowcolor{cremefonce}
+\textbf{Image} & \textbf{Origine} & \textbf{Outils} \\
+\midrule
+Photos de plats & Photo de référence (Google Images), transformée par IA & Google Gemini, prompt ci-dessus \\
+Logo AfroTable & Illustration vectorielle de Vecteezy (n° 25437698), recolorée aux couleurs du site & Vecteezy.com, Adobe Illustrator \\
+Portraits des personas & Visages fictifs générés par IA (section~\ref{sec:personas}) & Google Gemini \\
+Moodboard, image de partage & Réalisation personnelle à partir des photos de plats & HTML/CSS, Google Chrome \\
+Wireframes & Réalisation personnelle & IA générative (SVG), Figma \\
+Captures d'écran & Sites concurrents et AfroTable, avec l'adresse et la date dans la légende & Navigateur \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Moodboard}
+
+Le moodboard rassemble sur une seule planche l'univers graphique du site : les photos
+de plats dans leur assiette ronde, la palette avec ses codes hexadécimaux, la police
+et son échelle, les icônes et les principaux composants (filtres, boutons, fiche
+recette). Je l'ai assemblé en HTML et CSS, avec les vraies valeurs du thème
+(\texttt{theme.json}), puis exporté en image avec \textbf{Google Chrome}. Ainsi, la
+planche montre exactement les couleurs, les tailles et les icônes du site, et elle
+se met à jour facilement si le thème change.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{moodboard.jpg}
+    \caption{Moodboard d'AfroTable : photographie, couleurs, typographie, iconographie
+    et composants.\\{\color{gris}\footnotesize Réalisation personnelle (HTML/CSS, export
+    Google Chrome) ; photos des plats : générées avec Google Gemini (section~\ref{sec:images}).}}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Codes de l'univers graphique.}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.4cm}L}
+\toprule
+\rowcolor{cremefonce}
+\textbf{Élément} & \textbf{Valeur} \\
+\midrule
+Couleurs & Crème \#FAF7F2 (fond), crème foncé \#F1EBE1 (surfaces), noir doux \#1D1D1F
+(texte), terre cuite \#A4472D (liens, boutons), vert profond \#355C45 (badges),
+safran \#D9A441 (étoiles), gris \#6B6B6B (métadonnées), café \#4A2C21 \\
+Typographie & Police système ; H1 56 px gras, H2 40 px gras, H3 26 px semi-gras,
+texte 18 px (interligne 1,6), méta 14 px ; titres resserrés de $-0{,}02$\,em \\
+Iconographie & Icônes au trait, 1,75 px, bouts arrondis, grille de 24 px, couleur du texte \\
+Formes & Photos rondes (50\,\%), boutons aux bords entièrement arrondis (999 px), cartes arrondies à 12 px \\
+Photographie & Plat vu du dessus, fond blanc, assiette entière dans le cadre \\
+Contrastes & Texte sur fond 15,7:1 ; terre cuite sur crème 5,6:1 (niveau AA du WCAG) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Wireframes de la page d'accueil}\label{sec:wireframes}
+
+Avant de construire les gabarits, j'ai dessiné deux wireframes de moyenne fidélité de
+la page d'accueil, l'un pour ordinateur (1440~px de large) et l'un pour téléphone
+(390~px). \textbf{Outil : Figma.} Les planches ont été préparées en SVG avec l'aide
+d'une IA générative, puis importées dans Figma, où chaque zone (en-tête, haut de page,
+recettes, pied de page) reste un groupe de calques modifiable.
+
+\textbf{Moyenne fidélité} veut dire ici : des niveaux de gris seulement, des croix à la
+place des photos, mais les vrais textes, la vraie hiérarchie des titres et des tailles
+proches du site. On juge ainsi l'organisation de la page et la place de chaque
+élément, sans être distrait par les couleurs et les images, qui sont définies dans le
+moodboard. Les pastilles numérotées des figures~\ref{fig:wireframes} et~\ref{fig:wireframe-mobile} renvoient aux explications ci-dessous.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\linewidth,height=0.86\textheight,keepaspectratio]{img/wireframe-accueil-desktop.png}
+    \caption{Wireframe de la page d'accueil sur ordinateur (1440~px).\\
+    {\color{gris}\footnotesize Réalisation personnelle, Figma.}}
+    \label{fig:wireframes}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[height=0.86\textheight,keepaspectratio]{img/wireframe-accueil-mobile.png}
+    \caption{Wireframe de la page d'accueil sur téléphone (390~px).\\
+    {\color{gris}\footnotesize Réalisation personnelle, Figma.}}
+    \label{fig:wireframe-mobile}
+\end{figure}
+
+\paragraph{Choix de conception}
+
+\begin{enumerate}
+    \item \textbf{En-tête court et fixe.} Logo à gauche, quatre liens principaux tirés
+          de l'arborescence, et une recherche toujours visible, car c'est le premier
+          réflexe de Carine qui sait déjà quel plat elle veut cuisiner
+          (section~\ref{sec:personas}). Sur téléphone, les liens passent dans un menu,
+          mais l'icône de recherche reste à côté.
+    \item \textbf{Haut de page (\emph{hero}) centré sur la promesse.} Le titre « L'Afrique se raconte aussi
+          dans l'assiette » dit en une phrase de quoi parle le site. Deux actions
+          seulement : un bouton principal vers les recettes, et un second pour
+          « cuisiner avec mon frigo », pensé pour Julien, qui part de ce qu'il a chez lui.
+    \item \textbf{Une composition d'assiettes plutôt qu'une grande photo.} Le ndolé,
+          plat emblématique, est entouré de ses accompagnements (plantain, riz, miondo),
+          comme sur une table camerounaise. Cette image donne l'identité du site, et
+          l'assiette principale est un lien vers la recette. Sur téléphone, elle passe
+          au-dessus du titre pour que l'écran d'arrivée reste visuel.
+    \item \textbf{Filtres en pastilles.} Les catégories (plats, desserts, boissons)
+          s'affichent avec leur nombre de recettes ; « Plats » est choisi par défaut, car
+          c'est ce que la plupart des visiteurs cherchent. Sur téléphone, les pastilles
+          défilent à l'horizontale et font 44~px de haut, la taille minimale d'une cible
+          au doigt.
+    \item \textbf{Cartes de recettes.} Photo, pays, nom et une ligne d'informations
+          (temps total et difficulté), assez pour choisir sans ouvrir la fiche. La grille
+          passe de trois colonnes sur ordinateur à une seule sur téléphone, et le bouton
+          « Voir plus de recettes » charge la suite sans changer de page.
+    \item \textbf{Pied de page complet.} Il reprend l'arborescence (recettes, pays,
+          questions, à propos), les langues et le mode sombre. Il sert de plan du site,
+          pour les visiteurs comme pour les moteurs de recherche.
+\end{enumerate}
+
+Le site final suit ces wireframes, à deux différences près : le champ « cuisiner avec
+ce que j'ai » a été placé sur la page des recettes, à côté des filtres, et le haut de
+page n'a finalement pas de bouton. Pour garder une page simple, c'est l'assiette de
+ndolé qui sert de lien, et la liste des recettes commence juste en dessous.
+
+\subsection{Dimension technique}
+
+\subsubsection{Environnement}
+
+\begin{itemize}
+    \item \textbf{Développement local} avec Local, puis \textbf{mise en ligne chez
+          Infomaniak} : WordPress installé avec l'installateur Infomaniak, puis migration
+          du site avec l'extension All-in-One WP Migration.
+    \item \textbf{WordPress} avec un \textbf{thème bloc enfant} de Twenty Twenty-Five
+          (\texttt{afrotable-theme}) pour la présentation.
+    \item Une \textbf{extension sur mesure} (\texttt{afrotable-core}) pour toute la logique
+          métier : le contenu et les fonctionnalités ne dépendent ainsi pas du thème.
+    \item \textbf{Polylang} pour traduire l'interface (FR par défaut, EN, DE, IT) ; les
+          recettes restent visibles dans toutes les langues.
+\end{itemize}
+
+\subsubsection{Pourquoi une extension sur mesure ?}
+
+Les extensions de recettes du marché imposent leur propre présentation, ajoutent souvent
+du code inutile et poussent vers une version payante. Développer une extension légère m'a
+permis de maîtriser la structure des données (types de contenus, champs, taxonomies), la
+performance et l'accessibilité, et de montrer ces compétences dans mon portfolio.
+
+% -----------------------------------------------------
+\section{Réalisation}
+% -----------------------------------------------------
+
+\subsection{Accueil}
+
+\capture{afrotable-accueil.jpg}{Accueil d'AfroTable : accroche et volet des catégories.}{https://afrotable.ch/}
+
+L'accueil affiche l'accroche, puis directement les recettes. Le volet « Tout, Plats,
+Desserts, Boissons » filtre la liste sur place, sans recharger la page, et chaque filtre a
+sa propre adresse (\texttt{?plat=desserts}) que l'on peut partager.
+
+\capture{afrotable-cartes.jpg}{Les recettes présentées comme des assiettes posées sur la table.}{https://afrotable.ch/}
+
+\subsection{Fiche recette}
+
+\capture{afrotable-recette.jpg}{Fiche recette : nom, description et photo dans le cadre rond, puis les informations clés.}{https://afrotable.ch/recettes/ndole/}
+
+\capture{afrotable-ingredients.jpg}{Ingrédients à cocher, portions ajustables et étapes numérotées.}{https://afrotable.ch/recettes/ndole/}
+
+La fiche recette réunit tout ce qu'il faut pour cuisiner :
+\begin{itemize}
+    \item les \textbf{informations clés} (difficulté, temps, portions) en un coup d'œil ;
+    \item des \textbf{ingrédients à cocher} et des \textbf{quantités recalculées} selon le
+          nombre de portions ;
+    \item des \textbf{étapes numérotées}, un \textbf{mode cuisine} qui garde l'écran allumé
+          et une version \textbf{imprimable} ;
+    \item les \textbf{accompagnements}, les \textbf{variantes régionales}, les \textbf{avis}
+          et les \textbf{questions} de la communauté.
+\end{itemize}
+
+\subsection{Mobile, carnet et préférences}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.31\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{afrotable-mobile.jpg}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.31\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{afrotable-menu-mobile.jpg}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.31\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{afrotable-gouts.jpg}
+    \end{minipage}
+    \caption{Sur mobile : accueil, menu complet (recherche, navigation, carnet, compte,
+    langues, mode sombre) et préférences alimentaires du carnet.\\{\color{gris}\footnotesize
+    Source : \url{https://afrotable.ch/}.}}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Menu mobile} : logo à gauche, menu à droite ; le menu contient tout,
+          y compris la recherche, le compte, la langue et le mode sombre.
+    \item \textbf{Mon carnet} fonctionne sans compte (données gardées sur l'appareil) :
+          favoris et collections, liste de courses regroupée par rayon et modifiable,
+          planning de la semaine.
+    \item \textbf{Goûts et régimes} : halal (porc et dérivés, alcool, sang), casher
+          (fruits de mer, poissons sans écailles, viande avec produit laitier), végétarien,
+          sans gluten, sans sel ajouté, allergies et ingrédients à éviter. Les ingrédients
+          de chaque recette sont analysés pour signaler les incompatibilités.
+\end{itemize}
+
+\subsection{Qualité : accessibilité, performance et référencement}
+
+\begin{itemize}
+    \item \textbf{Accessibilité (WCAG)} : navigation complète au clavier, focus visible,
+          libellés pour les lecteurs d'écran, zones tactiles d'au moins 44~px, contrastes
+          vérifiés, animations désactivées si l'utilisateur le demande.
+    \item \textbf{Performance} : images converties en WebP, image principale chargée en
+          priorité, autres images en chargement différé, mise en cache des listes et de
+          l'index de recherche, aucune bibliothèque JavaScript externe.
+    \item \textbf{Référencement} : données structurées \emph{Recipe} (schema.org) pour les
+          résultats enrichis de Google, adresses lisibles, pages filtrées exclues de
+          l'indexation pour éviter le contenu dupliqué. Le reste (titres, descriptions,
+          partage, plan du site) est confié à The SEO Framework (section suivante).
+\end{itemize}
+
+% -----------------------------------------------------
+\section{Stratégie SEO}\label{sec:seo}
+% -----------------------------------------------------
+
+Le référencement naturel (SEO) doit amener sur AfroTable des personnes qui cherchent
+une recette précise dans Google. Un petit site récent n'a aucune chance de passer
+devant Marmiton sur une recherche aussi large que « recette ». Je vise donc des
+recherches précises, comme « recette ndolé » ou « jus de bissap », où les pages en tête
+sont aujourd'hui courtes, anciennes ou centrées sur la vente de produits.
+
+\subsection{Cibles du référencement}
+
+Je reprends les cibles du cadrage (section~\ref{sec:cibles}) en me demandant
+\emph{ce qu'elles tapent dans Google} :
+
+\begin{table}[H]
+\centering
+\caption{Cibles et recherches typiques.}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.2cm}LL}
+\toprule
+\rowcolor{cremefonce}
+\textbf{Cible} & \textbf{Ce qu'elle cherche} & \textbf{Exemples de recherches} \\
+\midrule
+Diaspora africaine francophone & La recette exacte d'un plat connu, en
+français & « recette ndolé », « poulet DG camerounais », « eru water fufu » \\
+Curieux de cuisine & Une idée de plat, puis une recette fiable et simple & « recettes
+africaines faciles », « recettes camerounaises », « dessert africain » \\
+Familles et couples mixtes & Un plat à faire découvrir, avec son histoire & « plat
+traditionnel camerounais », « cuisine camerounaise » \\
+Contraintes alimentaires & Une recette compatible avec leur régime & « recette
+africaine sans gluten », « plat africain végane » \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Ces personnes cherchent surtout sur téléphone, souvent juste avant de cuisiner ou de
+faire les courses : la vitesse sur mobile et un aperçu clair dans Google (photo, temps,
+note) comptent autant que le texte.
+
+\subsection{Mots-clés visés}
+
+Je n'ai pas d'outil payant pour mesurer le volume de chaque recherche. J'ai donc classé
+les mots-clés selon deux critères observables : l'intention (la personne veut-elle
+cuisiner ?) et la concurrence (qui occupe la première page de Google le 4 décembre
+2026). Maintenant que le site est en ligne, la Search Console donnera les volumes réels
+au fil des semaines.
+
+\begin{table}[H]
+\centering
+\caption{Mots-clés visés et page qui doit se positionner.}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{2.3cm}L}
+\toprule
+\rowcolor{cremefonce}
+\textbf{Mot-clé} & \textbf{Priorité} & \textbf{Page visée} \\
+\midrule
+recette ndolé, ndolé camerounais & 1 (longue traîne) & \texttt{/recettes/ndole/} \\
+recette poulet DG & 1 (longue traîne) & \texttt{/recettes/poulet-dg/} \\
+recette eru, eru water fufu & 1 (longue traîne) & \texttt{/recettes/eru/} \\
+recette koki, ekwang, mbongo tchobi & 1 (longue traîne) & une fiche par plat \\
+jus de bissap, jus de gingembre, jus de baobab & 1 (longue traîne) & une fiche par boisson \\
+beignets soufflés, chin chin, thiakry & 1 (longue traîne) & une fiche par dessert \\
+recettes camerounaises, cuisine camerounaise & 2 (secondaire) & \texttt{/pays/afrique-centrale/cameroun/} \\
+desserts africains, boissons africaines & 2 (secondaire) & \texttt{/type-de-plat/desserts/}, \texttt{/boissons/} \\
+recette africaine sans gluten, plat africain végane & 2 (secondaire) & pages d'étiquettes \\
+recettes africaines & 3 (générique, à long terme) & accueil, \texttt{/recettes/} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La priorité 1 va à la \emph{longue traîne} : chaque recherche est moins fréquente, mais
+la personne sait ce qu'elle veut cuisiner, la concurrence est plus faible et chaque
+fiche recette peut viser son propre mot-clé. Les noms alternatifs sont repris dans les
+titres, car les gens cherchent sous plusieurs noms : « Croquettes (chin chin) »,
+« Jus de bouye (baobab) », « Jus de tamarin (dakhar) ».
+
+\subsection{Concurrents à battre}
+
+En tapant ces recherches dans Google, on trouve surtout en tête des sites généralistes,
+des blogs de boutiques et des journaux en ligne, plutôt que les grands sites de cuisine :
+
+\begin{table}[H]
+\centering
+\caption{Pages en tête de Google (recherche du 4 décembre 2026) et point faible exploitable.}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{4.2cm}L}
+\toprule
+\rowcolor{cremefonce}
+\textbf{Recherche} & \textbf{Concurrents en tête} & \textbf{Ce qu'AfroTable fait mieux} \\
+\midrule
+recette ndolé & Afrik.com, blog de NKOSI (épicerie en ligne), Cameroun24 &
+Afrik.com publie une fiche très courte reprise d'un autre site ; Cameroun24 est un
+article ancien aux accents cassés. AfroTable : étapes détaillées, temps, accompagnements,
+histoire. \\
+recette poulet DG & Île aux épices (vendeur d'épices), Afrik.com, Camer.be & Recettes
+conçues pour vendre des épices ou noyées dans un portail d'actualité. \\
+jus de bissap & consoGlobe, blog de NKOSI, Du bocal à l'assiette & Articles surtout
+centrés sur les « bienfaits santé », la recette passe au second plan. \\
+recette eru & blog de NKOSI, Camer.be, Wikipédia & Peu de recettes en français pas à
+pas ; Camer.be parle du plat sans le cuisiner. \\
+recettes camerounaises & PDF, portails d'actualité, listes « top 4 » & Aucun site de
+recettes camerounaises de référence. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Les deux concurrents à « battre » en priorité sont donc \textbf{Afrik.com}, présent sur
+presque toutes les recherches, et le \textbf{blog de NKOSI}, le plus complet (temps,
+note, valeurs nutritionnelles), mais rédigé pour vendre ses produits. AfroTable se
+distingue par des fiches complètes \emph{et} neutres, l'histoire de chaque plat et des
+outils (liste de courses, mode cuisine, régimes alimentaires).
+
+\subsection{Modifications de contenus}
+
+\begin{itemize}
+    \item \textbf{Titres :} chaque recette porte le nom recherché suivi de son origine,
+          par exemple « Ndolé royale, recette camerounaise ». Les listes ont des titres
+          descriptifs : « Recettes camerounaises », « Desserts africains »,
+          « Recettes d'Afrique centrale », au lieu de « Cameroun » ou « Desserts ».
+    \item \textbf{Descriptions :} chaque recette a un extrait de 150 à 200 caractères,
+          qui sert de description dans Google et commence par ce qui rend le plat unique
+          (« Le plat emblématique du Cameroun… »). Les listes reçoivent une description qui
+          annonce le nombre de recettes.
+    \item \textbf{Textes alternatifs :} toutes les photos de plats portent le nom
+          du plat, pour Google Images. L'image provisoire « photo à venir » n'est jamais
+          présentée comme la photo d'un plat.
+    \item \textbf{Structure des pages :} un seul titre H1 par page, puis des intertitres
+          clairs (Ingrédients, Préparation, Conseils, Accompagnements), des étapes
+          numérotées avec une ancre chacune (\texttt{\#etape-1}…).
+    \item \textbf{Liens internes :} chaque recette renvoie vers ses accompagnements, des
+          recettes associées, son pays et ses étiquettes ; chaque liste renvoie vers ses
+          recettes. Google découvre ainsi toutes les pages, et le visiteur reste sur le site.
+    \item \textbf{Contenus retirés de l'index :} pages de résultats filtrés, recherches,
+          listes vides, page « Mon compte » et versions anglaise, allemande et italienne,
+          qui ne traduisent que l'interface et répéteraient le contenu français.
+\end{itemize}
+
+\subsection{Socle technique}
+
+\begin{table}[H]
+\centering
+\caption{Outils utilisés pour le référencement.}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4cm}L}
+\toprule
+\rowcolor{cremefonce}
+\textbf{Outil} & \textbf{Rôle} \\
+\midrule
+The SEO Framework & Titres, descriptions, adresses canoniques, balises robots, partage
+(Open Graph), plan du site XML, fil d'Ariane \\
+Site Kit by Google & Connexion à la Search Console (après la mise en ligne) \\
+Google Search Console & Indexation, requêtes, positions, erreurs ; envoi du plan du site \\
+Extension \texttt{afrotable-core} & Données structurées \emph{Recipe}, règles propres à
+AfroTable (titres et descriptions des listes, pages exclues de l'index, textes
+alternatifs) \\
+Jetpack Boost & Vitesse : CSS critique, cache de pages, JavaScript différé
+(section~\ref{sec:jetpack}) \\
+Polylang & Langues de l'interface ; réglé pour ne pas créer de contenu en double \\
+Navigateur et script d'audit & Contrôle de chaque page du plan du site : code de
+réponse, titre, description, H1, robots, canonique, images, données structurées \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Google Search Console avec Site Kit}
+
+La Search Console de Google indique comment le site apparaît dans les résultats de
+recherche : pages indexées, requêtes qui amènent des visiteurs, erreurs d'exploration.
+Plutôt que de vérifier le site à la main, j'utilise \textbf{Site Kit}, l'extension
+officielle de Google pour WordPress.
+
+\begin{enumerate}
+    \item \textbf{Installer Site Kit} : \emph{Extensions → Ajouter}, recherche
+          « Site Kit by Google », puis \emph{Installer} et \emph{Activer}.
+    \item \textbf{Lancer la configuration} : \emph{Site Kit → Configurer}, puis
+          \emph{Se connecter avec Google} avec le compte Google du propriétaire du site.
+    \item \textbf{Autoriser Site Kit} : accepter les autorisations demandées par Google.
+          Site Kit vérifie alors automatiquement que je suis le propriétaire du site et
+          crée la propriété dans la Search Console.
+    \item \textbf{Activer la Search Console} : à la fin de l'assistant, la Search Console
+          est connectée ; ses données apparaissent dans le tableau de bord Site Kit après
+          quelques jours.
+    \item \textbf{Envoyer le plan du site} : dans la Search Console, rubrique
+          \emph{Sitemaps}, ajouter l'adresse \texttt{/sitemap.xml} générée par l'extension
+          SEO, pour que Google découvre toutes les recettes.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\linewidth]{sitekit-configuration.jpg}
+    \caption{Site Kit installé : l'assistant détecte que le site n'est pas encore public.\\
+    {\color{gris}\footnotesize Source : administration WordPress d'AfroTable, extension Site Kit.}}
+\end{figure}
+
+\begin{encadre}[Point d'attention]
+La vérification de propriété exige que Google puisse atteindre le site. Au moment de
+l'installation, le site tournait encore en local, et Site Kit affichait « Votre site
+n'est peut-être pas prêt pour Site Kit » (capture ci-dessus). La connexion à la Search
+Console s'est faite après la mise en ligne chez Infomaniak, avec l'adresse définitive,
+puis le plan du site a été envoyé (section~\ref{sec:geo}).
+\end{encadre}
+
+\subsection{Choix de l'extension SEO}
+
+Le cours proposait plusieurs extensions gratuites. J'ai comparé les quatre :
+
+\begin{table}[H]
+\centering
+\caption{Comparaison des extensions SEO gratuites.}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.3cm}LLLL}
+\toprule
+\rowcolor{cremefonce}
+& \textbf{Yoast SEO} & \textbf{AIOSEO} & \textbf{Slim SEO} & \textbf{The SEO Framework} \\
+\midrule
+Publicités, offres premium & Nombreuses & Nombreuses & Discrètes & Aucune \\
+Réglages                   & Très nombreux & Très nombreux & Presque aucun & Simples, avec valeurs par défaut \\
+Description automatique    & Non (à écrire) & Partielle & Oui & Oui, depuis l'extrait \\
+Plan du site XML           & Oui & Oui & Oui & Oui \\
+Réglages par recette       & Oui & Oui & Limités & Oui \\
+Poids, rapidité            & Lourd & Lourd & Léger & Léger \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Yoast, testé puis désactivé.} Yoast était installé au début du projet. Il
+remplaçait les balises de mon extension, mais sans écrire de description pour les
+recettes : les pages n'avaient plus de meta description, et le titre affichait
+« afrotable » en minuscules. Son interface est aussi chargée de publicités pour la
+version premium.
+
+\textbf{Choix : The SEO Framework.} Elle est gratuite et sans publicité, légère, et
+produit automatiquement de bonnes balises à partir de ce qui existe déjà : le titre, et
+l'extrait de la recette comme description. Elle ajoute un plan du site XML, les balises
+de partage (Open Graph), l'adresse canonique et des données structurées. Pour chaque
+recette, une boîte « Réglages SEO » permet de corriger le titre ou la description, avec
+un indicateur de longueur.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\linewidth]{seo-framework-recette.jpg}
+    \caption{The SEO Framework dans l'éditeur d'une recette : titre et description remplis
+    automatiquement depuis l'extrait.\\{\color{gris}\footnotesize Source :
+    administration WordPress d'AfroTable, éditeur de recette.}}
+\end{figure}
+
+\subsubsection{Installation et réglages}
+
+\begin{enumerate}
+    \item \emph{Extensions → Ajouter}, recherche « The SEO Framework », \emph{Installer}
+          puis \emph{Activer}.
+    \item \emph{Réglages SEO} : séparateur de titre « – », suppression du préfixe
+          « Archives : », description de la page d'accueil, titres et descriptions des
+          pages \emph{Recettes} et \emph{Ingrédients}, nom de l'organisation « AfroTable ».
+    \item Vérification du code des pages : un seul titre, une seule description, une
+          seule balise robots, et le plan du site disponible à \texttt{/sitemap.xml}.
+\end{enumerate}
+
+Pour éviter les doublons, mon extension \texttt{afrotable-core} détecte la présence
+d'une extension SEO et lui laisse les balises générales. Elle conserve uniquement ce
+qu'une extension générique ne sait pas faire : les données structurées \emph{Recipe}
+(temps, ingrédients, étapes, note des avis) et l'exclusion des pages filtrées de
+l'indexation, qu'elle transmet à The SEO Framework.
+
+\subsection{Optimisations mises en œuvre}
+
+\subsubsection{Dans la page}
+
+\begin{itemize}
+    \item Titre et description uniques pour chaque page, de longueur adaptée à Google
+          (titres de 56 caractères au plus).
+    \item Un seul H1, des intertitres hiérarchisés, des listes d'ingrédients et d'étapes
+          lisibles par les moteurs.
+    \item Données structurées \emph{Recipe} sur toutes les recettes : nom, description, photo,
+          temps de préparation et de cuisson, portions, ingrédients, étapes, cuisine
+          (« Cuisine camerounaise »), mots-clés tirés des étiquettes, dates de publication et
+          de modification, note des avis quand il y en a. Ces données permettent à Google
+          d'afficher un résultat enrichi (photo, temps, étoiles).
+    \item Image de partage (Open Graph) sur l'accueil et les listes, choisie parmi les
+          photos de plats.
+\end{itemize}
+
+\subsubsection{Au niveau du site}
+
+\begin{itemize}
+    \item \textbf{Plan du site complet :} les recettes, les pages, la liste des recettes et
+          les 30 listes (pays, catégories, étiquettes) qui contiennent des recettes ;
+          annoncé dans \texttt{robots.txt}.
+    \item \textbf{Liens cassés corrigés :} les liens du menu « À propos », « Contact » et
+          « Pays \& régions » menaient à une erreur 404, à cause d'une ancienne langue
+          Polylang restée sur ces pages. Les pages ont été nettoyées.
+    \item \textbf{Vraies erreurs 404 :} une adresse inexistante qui affichait l'accueil, et
+          la page auteur qui exposait l'identifiant administrateur, renvoient désormais une
+          erreur 404 (pas de contenu en double, pas d'indice pour un pirate).
+    \item \textbf{Contenu en double évité :} adresse canonique (l'adresse officielle
+          d'une page, à indexer quand plusieurs adresses montrent le même contenu) sur
+          chaque page indexée ;
+          pages filtrées, recherches et versions traduites exclues de l'index ; balises
+          \texttt{hreflang} retirées tant que les recettes ne sont pas traduites.
+    \item \textbf{Vitesse et mobile :} Jetpack Boost (temps de réponse du serveur divisé
+          par dix), images WebP, chargement différé, mise en page adaptée au téléphone.
+    \item \textbf{Adresses lisibles :} \texttt{/recettes/ndole/},
+          \texttt{/pays/afrique-centrale/cameroun/}.
+    \item \textbf{Reste à faire :} supprimer l'article et la page
+          d'exemple de WordPress, toujours présents dans le plan du site.
+\end{itemize}
+
+\subsubsection{Hors de la page}
+
+Ces actions se font en dehors du site, depuis sa mise en ligne :
+
+\begin{itemize}
+    \item \textbf{Fait} : site validé dans la Search Console, \texttt{/sitemap.xml}
+          envoyé et indexation de l'accueil et des recettes principales demandée.
+    \item \textbf{Prévu} : obtenir des liens depuis des sites proches du sujet : associations africaines et
+          camerounaises de Suisse romande, épiceries africaines (Yverdon, Lausanne) pour
+          une rubrique « où trouver les ingrédients », mon portfolio de la HEIG-VD.
+    \item \textbf{Prévu} : partager chaque recette sur Pinterest et Instagram ; les cartes de partage
+          (photo, titre, description) sont déjà prêtes grâce aux balises Open Graph.
+\end{itemize}
+
+\subsection{Partage sur les réseaux sociaux : balises Open Graph}\label{sec:og}
+
+Quand on colle l'adresse d'AfroTable dans Facebook ou LinkedIn, ces réseaux
+construisent un aperçu (image, titre, description) à partir des balises
+\emph{Open Graph} placées dans le code de la page. Si l'aperçu est incomplet (pas
+d'image, image coupée, titre vague), le lien attire beaucoup moins de clics.
+
+\subsubsection{Les balises sont-elles générées ?}
+
+Oui : The SEO Framework les génère automatiquement. J'ai vérifié le code source de la
+page d'accueil : \texttt{og:type}, \texttt{og:locale}, \texttt{og:site\_name},
+\texttt{og:title}, \texttt{og:description}, \texttt{og:url}, \texttt{og:image} avec
+ses dimensions et son texte alternatif, ainsi que les balises \texttt{twitter:}
+(carte \emph{summary\_large\_image}). Les balises existent, mais leur contenu posait
+trois problèmes.
+
+\subsubsection{Problèmes trouvés et corrections}
+
+\begin{table}[H]
+\centering
+\caption{Balises Open Graph de l'accueil : problèmes et corrections.}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.2cm}LL}
+\toprule
+\rowcolor{cremefonce}
+\textbf{Balise} & \textbf{Avant} & \textbf{Correction} \\
+\midrule
+\texttt{og:title} & « AfroTable » : le nom seul ne dit pas ce qu'est le site & « AfroTable – L'Afrique se raconte aussi dans l'assiette. » \\
+\texttt{og:image} & Photo de la dernière recette publiée (un jus de tamarin) : non représentative, et elle change à chaque nouvelle recette & Image dédiée : logo, accroche et quatre plats (figure~\ref{fig:og-image}) \\
+Format & WebP, 954 × 887 pixels (presque carrée), donc recadrée dans l'aperçu & JPEG, 1200 × 630 pixels (ratio 1,91:1), 94 Ko \\
+\texttt{og:image:alt} & « jus de tamarin » & Description de l'image et de l'accroche \\
+\texttt{og:image:type} & absente & \texttt{image/jpeg} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Ces choix suivent les consignes des deux réseaux. LinkedIn demande une image d'au
+moins 1200 × 627 pixels, au ratio 1,91:1 et de 5 Mo au plus ; Facebook recommande au
+moins 1200 × 630 pixels et 8 Mo au plus. Le format WebP n'est pas accepté partout :
+LinkedIn cite le JPEG, le PNG et le GIF, d'où le choix du JPEG.
+
+\textbf{Mise en œuvre.} L'image a été composée en HTML et CSS avec les photos de plats du
+site, puis exportée avec Google Chrome. Elle est livrée avec l'extension
+\texttt{afrotable-core}. Deux filtres de The SEO Framework l'utilisent : le premier
+choisit l'image de partage de l'accueil (et des pages sans photo, comme « Contact »), le
+second remplace le titre de partage de l'accueil et ajoute le type de l'image. Les
+réglages de l'extension SEO restent ainsi intacts.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{partage-accueil.jpg}
+    \caption{Image de partage de l'accueil (1200 × 630 pixels).\label{fig:og-image}\\{\color{gris}\footnotesize
+    Réalisation personnelle : photos des plats du site, mise en page HTML/CSS, export Google Chrome.}}
+\end{figure}
+
+\subsubsection{Test du partage}
+
+Les outils officiels, le \emph{Sharing Debugger} de Facebook et le \emph{Post
+Inspector} de LinkedIn, vont chercher la page sur Internet. Au moment de ces
+corrections, le site n'était pas encore en ligne et ces outils ne
+pouvaient pas le lire. J'ai donc vérifié le résultat de deux façons :
+
+\begin{enumerate}
+    \item en lisant les balises réellement produites par la page d'accueil et en
+          ouvrant l'image : elle répond correctement, au format \texttt{image/jpeg} ;
+    \item en reconstituant l'aperçu tel que l'affiche un fil d'actualité, à partir de
+          ces balises (figure~\ref{fig:og-avant-apres}).
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{opengraph-avant-apres.jpg}
+    \caption{Aperçu de partage de l'accueil, avant et après correction (reconstitution
+    à partir des balises réelles).\label{fig:og-avant-apres}\\{\color{gris}\footnotesize
+    Réalisation personnelle, 4 décembre 2026.}}
+\end{figure}
+
+\begin{encadre}[À faire maintenant que le site est en ligne]
+\begin{enumerate}
+    \item Coller l'adresse du site dans le Sharing Debugger de Facebook
+          (\url{https://developers.facebook.com/tools/debug/}) et cliquer sur
+          \emph{Scrape Again} : vérifier l'image, le titre et l'absence d'avertissement.
+    \item Faire de même dans le Post Inspector de LinkedIn
+          (\url{https://www.linkedin.com/post-inspector/}).
+    \item Publier un vrai partage sur chaque réseau et ajouter les captures au rapport.
+\end{enumerate}
+\end{encadre}
+
+\subsubsection{Partage des recettes}
+
+Les recettes posaient le même problème : leurs photos sont en WebP et presque carrées.
+L'extension crée donc, pour chaque recette, une image de partage en JPEG de
+1200 × 630 pixels : la photo du plat, posée dans une assiette ronde sur le fond crème du
+site. L'image est fabriquée une seule fois, à la première visite, puis réutilisée ; elle
+est recréée automatiquement si la photo change. Les recettes qui n'ont pas encore de
+photo utilisent l'image générale d'AfroTable, plutôt que la photo d'un autre plat. Le
+titre de partage reprend celui de la page (« Ndolé royale, recette camerounaise ») et la
+description reprend l'extrait de la recette.
+
+Vérification sur toutes les recettes : chacune a un titre, une description, une adresse et
+une image JPEG de 1200 × 630 pixels qui répond correctement (de 39 à 93 Ko).
+
+\subsection{Fiche d'établissement Google}\label{sec:gbp}
+
+Une fiche d'établissement (\emph{Google Business Profile}) est la carte d'identité
+d'une entreprise dans Google : c'est elle qui remplit le panneau affiché à droite des
+résultats quand on cherche « AfroTable », et qui place une entreprise dans Google Maps
+et dans le bloc des trois résultats locaux. J'ai créé celle d'AfroTable comme si le
+projet était une entreprise, à partir de mon adresse privée.
+
+\subsubsection{Une contrainte d'éligibilité}
+
+Google réserve ces fiches aux activités qui rencontrent leurs clients en personne
+pendant leurs heures d'ouverture, et cite explicitement les marques et les entreprises
+« uniquement en ligne » parmi les cas non éligibles. AfroTable est un blog de recettes :
+il n'a ni local ni contact physique avec ses lecteurs. J'ai donc fait deux choix pour
+rester au plus près des règles :
+
+\begin{itemize}
+    \item \textbf{adresse masquée} : l'adresse privée sert uniquement à la vérification
+          et n'est jamais affichée ; la fiche montre seulement une zone (nord vaudois) ;
+    \item \textbf{aucune information inventée} : pas d'horaires d'ouverture, pas de faux
+          avis, et le nom est le nom réel du projet, sans mots-clés ajoutés
+          (« AfroTable » et non « AfroTable recettes africaines Yverdon »), ce que les
+          règles de Google interdisent aussi.
+\end{itemize}
+
+Cette fiche reste un exercice : dans la réalité, Google pourrait refuser la
+vérification ou suspendre la fiche. Pour la rendre légitime, AfroTable devrait proposer
+une activité en présentiel, par exemple des ateliers de cuisine africaine.
+
+\subsubsection{Contenu de la fiche}
+
+\begin{table}[H]
+\centering
+\caption{Informations saisies dans la fiche d'établissement.}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.2cm}L}
+\toprule
+\rowcolor{cremefonce}
+\textbf{Champ} & \textbf{Valeur} \\
+\midrule
+Nom & AfroTable \\
+Catégorie principale & Cours de cuisine (la liste des catégories est imposée par Google ; aucune ne correspond à un site de recettes) \\
+Adresse & Adresse privée à Yverdon-les-Bains, masquée au public \\
+Zone desservie & Yverdon-les-Bains, Lausanne, Neuchâtel \\
+Site web & \url{https://afrotable.ch} \\
+Horaires & Aucun : le site est accessible en permanence \\
+Logo et couverture & Logo AfroTable et image de partage de l'accueil (figure~\ref{fig:og-image}) \\
+Photos & Photos des plats (ndolé, poulet DG, eru, jus de bissap…) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La description (736 caractères, pour un maximum de 750) reprend le positionnement du site et ses
+mots-clés principaux, écrits pour un lecteur plutôt que pour un moteur :
+
+\begin{encadre}[Description de la fiche]
+AfroTable est un site de recettes africaines en français, créé en Suisse romande. La cuisine camerounaise y tient la première place : ndolé, poulet DG, eru, ekwang, koki, mbongo tchobi, beignets et miondo. On y trouve aussi des boissons d'Afrique de l'Ouest, comme le bissap, le jus de bouye (baobab) ou le dakhar au tamarin. Chaque recette donne les ingrédients avec leurs quantités, des étapes numérotées, le temps de préparation et le nombre de portions, avec un mode cuisine pas à pas et des minuteurs. Le site explique aussi l'histoire de chaque plat et par quoi remplacer les ingrédients difficiles à trouver en Europe. Notre but : faire découvrir les saveurs et les traditions africaines, et aider chacun à les cuisiner chez soi.
+\end{encadre}
+
+\subsubsection{Étapes de création}
+
+\begin{enumerate}
+    \item Connexion à \url{https://business.google.com/fr/business-profile/} avec un
+          compte Google, puis « Gérer maintenant ».
+    \item Saisie du nom et de la catégorie principale.
+    \item Réponse « non » à la question d'un lieu que les clients peuvent visiter,
+          puis saisie de la zone desservie : l'adresse privée reste ainsi masquée.
+    \item Ajout du site web, puis de la description, du logo, de la couverture et des photos.
+    \item Vérification de la propriété, imposée par Google, confirmée le jour même
+          (6 décembre 2026).
+\end{enumerate}
+
+\subsubsection{Résultat}
+
+La fiche a été créée le 6 décembre 2026 et vérifiée : Google affiche « Vous gérez cette
+fiche d'établissement ». La catégorie retenue est \textbf{« Cours de cuisine »} : Google
+ne propose pas de catégorie « site de recettes » ou « blog », et c'est la plus proche du
+contenu d'AfroTable, qui apprend à cuisiner des plats africains. Elle est aussi
+cohérente avec l'idée d'ateliers en présentiel évoquée plus haut.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{img/gbp-fiche-recherche.jpg}
+    \caption{Recherche « Afrotable » sur Google : la fiche apparaît dans le panneau de
+    droite et le tableau de gestion s'affiche au-dessus des résultats (visible seulement
+    par le propriétaire).\\
+    {\color{gris}\footnotesize Source : capture personnelle, Google Search, 6 décembre 2026.}}
+    \label{fig:gbp-recherche}
+\end{figure}
+
+Deux constats ressortent de cette capture. D'abord, la fiche occupe tout de suite le
+panneau de droite, avec le bouton « Site Web » vers \url{https://afrotable.ch} : c'est
+l'apport attendu pour la recherche de marque. Ensuite, le premier résultat organique
+n'est pas encore le site, mais une newsletter américaine au nom proche, « The AFRO
+Table ». AfroTable, en ligne depuis peu, doit encore être indexé et gagner en
+notoriété ; la fiche, le logo dans les données structurées et les demandes
+d'indexation dans Search Console vont dans ce sens.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{img/gbp-offre-ads.jpg}
+    \caption{Pendant la création, Google propose un crédit publicitaire Google Ads, que
+    j'ai ignoré : la fiche elle-même est gratuite.\\
+    {\color{gris}\footnotesize Source : capture personnelle, Google Business Profile, 6 décembre 2026.}}
+\end{figure}
+
+\subsubsection{Contribution au référencement}
+
+Pour un blog de recettes, la fiche n'apporte pas la visibilité locale dont profite un
+restaurant, car personne ne cherche « recette de ndolé près de moi ». Elle aide plutôt
+de cinq façons :
+
+\begin{itemize}
+    \item \textbf{Recherche de marque.} Quand quelqu'un tape « AfroTable » (après un
+          partage sur LinkedIn ou un bouche-à-oreille), la fiche occupe le panneau de
+          droite avec le logo, la description, les photos et un lien vers le site. Le
+          résultat est plus visible et plus crédible, sans concurrent à côté.
+    \item \textbf{Entité reconnue.} La fiche relie le nom « AfroTable » au domaine
+          afrotable.ch dans les données de Google. Avec les données structurées
+          \emph{Organization} et \emph{WebSite} déjà présentes sur le site, Google
+          comprend que le site, le nom et le logo désignent la même organisation. C'est
+          un signal de confiance, l'un des critères que Google utilise pour juger la
+          fiabilité d'un site (expérience, expertise, autorité et confiance, abrégés
+          E-E-A-T).
+    \item \textbf{Un lien et une citation supplémentaires} sur une propriété de
+          Google, cohérents avec le nom et l'adresse du site.
+    \item \textbf{Avis et publications.} Les avis de vrais lecteurs et les publications
+          (nouvelle recette de la semaine, par exemple) gardent la fiche active et
+          apportent des visites directes.
+    \item \textbf{Statistiques.} Le tableau de bord indique combien de personnes ont vu
+          la fiche et cliqué vers le site, en complément de la Search Console.
+\end{itemize}
+
+L'effet sur le classement des recettes elles-mêmes restera indirect : ce sont le
+contenu, les données \emph{Recipe} et les liens entrants qui comptent le plus. La fiche
+renforce surtout la marque, ce qui complète la stratégie de recherches précises décrite
+au début de cette section.
+
+\subsection{Logo dans le Knowledge Graph}\label{sec:logo}
+
+Google affiche le logo d'une organisation dans ses résultats et dans le panneau de
+connaissances (\emph{Knowledge Graph}) à partir d'un balisage \emph{Organization} placé
+sur la page d'accueil. The SEO Framework produit déjà ce balisage, mais sans logo : le
+logo du site est un fichier SVG, et l'extension n'en avait reçu aucun.
+
+Les consignes de Google demandent une image d'au moins 112 × 112 pixels, accessible aux
+robots, dans un format lu par Google Images, et lisible sur fond blanc. J'ai donc créé
+une version PNG carrée du logo, de 512 × 512 pixels sur fond blanc
+(figure~\ref{fig:logo-png}), puis ajouté dans l'extension AfroTable un filtre qui
+complète le balisage \emph{Organization} de The SEO Framework : le logo (son adresse et
+ses dimensions), une description, et un emplacement prévu pour les liens \texttt{sameAs},
+c'est-à-dire les autres pages officielles qui décrivent AfroTable, comme la fiche
+d'établissement Google (section~\ref{sec:gbp}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.22\linewidth]{img/logo-afrotable.png}
+    \caption{Logo fourni à Google : PNG de 512 × 512 pixels sur fond blanc.\label{fig:logo-png}}
+\end{figure}
+
+\begin{encadre}[Balisage Organization de la page d'accueil (extrait)]
+\footnotesize
+\begin{verbatim}
+{
+  "@type": "Organization",
+  "name": "AfroTable",
+  "url": "https://afrotable.ch/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://afrotable.ch/wp-content/plugins/
+            afrotable-core/assets/logo-afrotable.png",
+    "width": 512,
+    "height": 512
+  },
+  "description": "Blog de recettes africaines expliquées
+                  pas à pas, avec l'histoire de chaque plat."
+}
+\end{verbatim}
+\end{encadre}
+
+Le logo n'apparaît pas immédiatement : Google l'utilise après avoir exploré à nouveau la
+page d'accueil, et reste libre de l'afficher ou non.
+
+\subsubsection{Vérification}
+
+Après la mise en ligne, j'ai testé \url{https://afrotable.ch} avec deux outils :
+
+\begin{itemize}
+    \item le \textbf{test des résultats enrichis} de Google explore la page sans erreur,
+          mais ne liste que le fil d'Ariane : il ne présente pas le logo comme un résultat
+          enrichi. Dans le code exploré par Google (« Afficher la page testée »), le
+          balisage \emph{Organization} et son logo sont pourtant bien présents ;
+    \item le \textbf{validateur Schema.org}, qui affiche tout le balisage de la page,
+          reconnaît l'organisation et son logo avec 0 erreur et 0 avertissement
+          (figure~\ref{fig:validateur-logo}).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{img/validateur-schema-logo.jpg}
+    \caption{Validateur Schema.org sur la page d'accueil en ligne : organisation AfroTable
+    avec son logo.\label{fig:validateur-logo}\\
+    {\color{gris}\footnotesize Source : \url{https://validator.schema.org/}, test du 5 décembre 2026.}}
+\end{figure}
+
+La mise en ligne a d'abord fait réapparaître Yoast SEO, resté actif sur le site local et
+copié avec lui : la page avait deux balises canoniques et deux blocs de données
+structurées, dont un sans logo. J'ai supprimé Yoast et vidé le cache avant les tests.
+Prochaine étape : demander l'indexation de l'accueil dans la Search Console pour que
+Google relise le logo plus vite.
+
+\subsection{Page de questions-réponses}\label{sec:qa}
+
+\subsubsection{Le choix du balisage}
+
+Google propose deux balisages proches, et le choix compte :
+
+\begin{itemize}
+    \item \textbf{FAQPage} s'applique à une page de plusieurs questions dont les réponses
+          sont écrites par le site ;
+    \item \textbf{QAPage} s'applique à une page centrée sur \emph{une seule} question, à
+          laquelle les visiteurs peuvent répondre (forum, page d'aide).
+\end{itemize}
+
+La documentation demandée pour ce travail est celle de QAPage, qui exclut explicitement
+les pages de type FAQ et les pages qui regroupent plusieurs questions. Une page
+unique avec trois questions balisée en QAPage aurait donc enfreint les règles. J'ai
+plutôt créé une rubrique \textbf{Questions} : une page qui les liste
+(\url{https://afrotable.ch/questions/}), et une page par question, chacune balisée en
+QAPage. La rubrique compte quatre questions, liées aux recettes du site :
+
+\begin{enumerate}
+    \item Par quoi remplacer les feuilles de ndolé ?
+    \item Quelle différence entre la banane plantain et la banane dessert ?
+    \item Qu'est-ce que le miondo et comment le conserver ?
+    \item Avec quelle fleur prépare-t-on le jus de bissap ?
+\end{enumerate}
+
+\subsubsection{Extension ou développement ?}
+
+Des extensions gratuites savent produire ce balisage, par exemple \emph{Schema \&
+Structured Data for WP \& AMP} (qui propose un type « Q\&A ») ou des extensions de forum
+comme \emph{AnsPress}. Je ne les ai pas retenues :
+
+\begin{itemize}
+    \item The SEO Framework produit déjà un bloc de données structurées pour chaque
+          page ; une deuxième extension en aurait ajouté un second, qui aurait décrit deux
+          fois la même page et le même fil d'Ariane ;
+    \item AfroTable possède déjà un système de questions et de réponses sous les recettes,
+          avec comptes, validation par l'administrateur et réactions « Utile » ; une
+          extension de forum aurait créé un second système, avec ses propres comptes et
+          son propre style ;
+    \item le site suit le même principe depuis le début : un seul thème enfant et une
+          seule extension maison, plutôt qu'une extension par fonction.
+\end{itemize}
+
+J'ai donc ajouté un type de contenu « Question » à l'extension AfroTable :
+
+\begin{table}[H]
+\centering
+\caption{Correspondance entre le contenu et le balisage QAPage.}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.2cm}L}
+\toprule
+\rowcolor{cremefonce}
+\textbf{Dans WordPress} & \textbf{Dans le balisage} \\
+\midrule
+Titre & \texttt{Question.name} (la question courte) \\
+Extrait & \texttt{Question.text} (la question détaillée) \\
+Contenu & \texttt{acceptedAnswer} : la réponse d'AfroTable \\
+Réponses des membres validées & \texttt{suggestedAnswer}, avec auteur, date, adresse et nombre de votes « Utile » \\
+Nombre de réponses & \texttt{answerCount} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Les visiteurs connectés peuvent ajouter leur réponse sous celle d'AfroTable, avec le même
+formulaire et la même modération que les questions des recettes : c'est cette possibilité
+de répondre qui rend la page éligible. Le balisage est ajouté au bloc de données de The SEO
+Framework (la page y passe du type \emph{WebPage} au type \emph{QAPage}), sans second bloc
+de données structurées. Chaque nouvelle question créée dans l'administration est balisée
+automatiquement.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{img/page-question.jpg}
+    \caption{Une page de la rubrique Questions : la question, la réponse d'AfroTable,
+    puis les réponses de la communauté.}
+\end{figure}
+
+\subsubsection{Test}
+
+Le site n'étant pas encore en ligne lors de ce premier test, j'ai collé le code de la page dans le test
+des résultats enrichis (mode « Code »). Résultat : deux éléments valides, le fil
+d'Ariane et les questions-réponses (figure~\ref{fig:test-qa}). Le seul avertissement
+porte sur le champ facultatif \texttt{upvoteCount} de la réponse d'AfroTable : la
+réponse de l'équipe ne reçoit pas de votes, et je n'ai pas voulu inventer un chiffre.
+Les réponses des membres, elles, transmettent leur nombre de votes « Utile ».
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{img/test-resultats-enrichis-qa.jpg}
+    \caption{Test des résultats enrichis : la page question est valide.\label{fig:test-qa}\\
+    {\color{gris}\footnotesize Source : \url{https://search.google.com/test/rich-results}, test du 5 décembre 2026.}}
+\end{figure}
+
+Après la mise en ligne, j'ai refait le test avec l'adresse réelle
+\url{https://afrotable.ch/questions/remplacer-feuilles-de-ndole/} : Google explore la page
+et détecte trois éléments valides, les questions-réponses et deux fils d'Ariane
+(figure~\ref{fig:test-qa-ligne}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{img/test-resultats-enrichis-qa-en-ligne.jpg}
+    \caption{Test des résultats enrichis sur la page en ligne.\label{fig:test-qa-ligne}\\
+    {\color{gris}\footnotesize Source : \url{https://search.google.com/test/rich-results}, test du 5 décembre 2026.}}
+\end{figure}
+
+\subsection{Core Web Vitals et performance de la page d'accueil}\label{sec:cwv}
+
+Les \emph{Core Web Vitals} sont trois mesures de l'expérience de chargement que Google
+utilise parmi ses signaux de classement : le LCP (affichage du plus grand élément visible,
+bon sous 2,5~s), l'INP (réactivité aux interactions, bon sous 200~ms) et le CLS
+(stabilité de la mise en page, bon sous 0,1). J'ai analysé la page d'accueil
+\url{https://afrotable.ch} avec PageSpeed Insights, en version mobile et ordinateur.
+
+\subsubsection{Données de terrain et données de laboratoire}
+
+PageSpeed Insights affiche deux types de résultats. Les \textbf{données de terrain}
+viennent des vrais visiteurs utilisant Chrome (rapport CrUX, 28 derniers jours) : pour
+AfroTable, l'outil indique « Aucune donnée », car le site, en ligne depuis peu, n'a pas
+encore assez de visites. L'analyse repose donc sur les \textbf{données de laboratoire},
+mesurées par Lighthouse sur un téléphone simulé (Moto G Power, 4G lente) et un ordinateur.
+L'INP ne se mesure qu'avec de vrais visiteurs ; en laboratoire, le TBT (temps de blocage
+par les scripts) en donne une estimation. Les tableaux donnent aussi le FCP (moment où
+le premier contenu apparaît) et le Speed Index (vitesse à laquelle la page se remplit à
+l'écran).
+
+\subsubsection{Résultats avant optimisation}
+
+\begin{table}[H]
+\centering
+\caption{PageSpeed Insights, page d'accueil, 5 décembre 2026.}
+\small
+\begin{tabularx}{\linewidth}{L>{\centering\arraybackslash}p{2.4cm}>{\centering\arraybackslash}p{2.4cm}>{\centering\arraybackslash}p{2.4cm}}
+\toprule
+\rowcolor{cremefonce}
+\textbf{Mesure} & \textbf{Mobile 21:01} & \textbf{Mobile 21:10} & \textbf{Ordinateur 21:10} \\
+\midrule
+Score Performance & 97 & 100 & 100 \\
+Accessibilité / Bonnes pratiques / SEO & 100 / 100 / 100 & 100 / 100 / 100 & 100 / 100 / 100 \\
+First Contentful Paint & 0,9 s & 0,9 s & 0,3 s \\
+Largest Contentful Paint & \textbf{2,6 s} & 1,0 s & 0,6 s \\
+Total Blocking Time & 0 ms & 0 ms & 0 ms \\
+Cumulative Layout Shift & 0,002 & 0,002 & 0,007 \\
+Navigation par agents IA & 3/3 & 3/3 & 3/3 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Les deux mesures mobiles du même soir montrent que les résultats de laboratoire varient
+d'un test à l'autre (2,6~s puis 1,0~s pour le LCP). Le premier test reste utile : sur
+téléphone, le plus grand élément visible est la photo de la première recette, et l'outil
+signalait qu'elle était en chargement différé
+(\texttt{loading="lazy"}) et sans priorité. C'est ce qui faisait passer le LCP au-dessus
+de 2,5~s.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.48\linewidth]{img/psi-mobile-metriques.jpg}\hfill
+    \includegraphics[width=0.48\linewidth]{img/psi-bureau-metriques.jpg}
+    \caption{PageSpeed Insights avant optimisation : mobile (à gauche) et ordinateur (à droite).\\
+    {\color{gris}\footnotesize Source : \url{https://pagespeed.web.dev}, analyse du 5 décembre 2026, 21:10.}}
+\end{figure}
+
+\subsubsection{Ce qui explique ces bons résultats}
+
+Les choix techniques faits pendant le développement expliquent des scores déjà élevés :
+
+\begin{itemize}
+    \item \textbf{aucun script bloquant} : tous les scripts du thème et de l'extension sont
+          chargés en différé (\texttt{defer}), d'où un TBT de 0~ms ;
+    \item \textbf{CSS critique intégré} dans la page par Jetpack Boost, le reste chargé ensuite ;
+    \item \textbf{police système} : pas de police web à télécharger avant d'afficher le texte ;
+    \item \textbf{dimensions sur toutes les images} : le navigateur réserve leur place, d'où
+          un CLS quasi nul ;
+    \item \textbf{images WebP} servies par le réseau d'images de Jetpack, et cache de pages.
+\end{itemize}
+
+\subsubsection{Modifications réalisées}
+
+\begin{enumerate}
+    \item \textbf{Image LCP prioritaire.} La première carte de chaque liste est chargée tout
+          de suite, en priorité haute (\texttt{loading="eager"},
+          \texttt{fetchpriority="high"}) ; les suivantes restent en chargement différé.
+    \item \textbf{Taille des images.} L'attribut \texttt{sizes} des cartes correspond
+          désormais à leur largeur réelle sur téléphone, pour que le navigateur choisisse
+          un fichier moins lourd.
+    \item \textbf{Cache navigateur d'un an} pour les CSS, scripts, images et polices, dont
+          l'adresse change à chaque mise à jour (signalé par l'outil : 63~Ko sans cache
+          efficace).
+    \item \textbf{Animations plus légères} : plus de fondu de couleur sur les liens du menu
+          et du pied de page (« animations non composées » signalées par l'outil), apparitions
+          au défilement ramenées de 600 à 300~ms.
+    \item \textbf{Confort mobile} : champs de la recherche en 16~px (sinon iOS zoome sur la
+          page) et liens du pied de page portés à 44~px de hauteur, la taille minimale
+          d'une cible tactile.
+\end{enumerate}
+
+\subsubsection{Résultats après optimisation}
+
+Après la mise en ligne des modifications (et le vidage du cache de pages), j'ai relancé
+l'analyse de la page d'accueil, une première fois le 5 décembre 2026 à 22:30 (mobile), puis
+le 6 décembre 2026 à 13:16 sur mobile et sur ordinateur.
+
+\begin{table}[H]
+\centering
+\caption{Page d'accueil : avant (5 décembre) et après optimisation (6 décembre, 13:16).}
+\small
+\begin{tabularx}{\linewidth}{L>{\centering\arraybackslash}p{1.75cm}>{\centering\arraybackslash}p{1.75cm}>{\centering\arraybackslash}p{1.75cm}>{\centering\arraybackslash}p{1.75cm}}
+\toprule
+\rowcolor{cremefonce}
+ & \multicolumn{2}{c}{\textbf{Mobile}} & \multicolumn{2}{c}{\textbf{Ordinateur}} \\
+\rowcolor{cremefonce}
+\textbf{Mesure} & \textbf{Avant} & \textbf{Après} & \textbf{Avant} & \textbf{Après} \\
+\midrule
+Score Performance & 97 & \textbf{99} & 100 & 100 \\
+Accessibilité, Bonnes pratiques, SEO & 100 (×3) & 100 (×3) & 100 (×3) & 100 (×3) \\
+First Contentful Paint & 0,9 s & 0,9 s & 0,3 s & 0,3 s \\
+Largest Contentful Paint & 2,6 s & \textbf{2,1 s} & 0,6 s & \textbf{0,5 s} \\
+Total Blocking Time & 0 ms & 0 ms & 0 ms & 0 ms \\
+Cumulative Layout Shift & 0,002 & 0,002 & 0,007 & 0,007 \\
+Speed Index & 0,9 s & 0,9 s & 0,3 s & 0,3 s \\
+Alerte cache navigateur & 63 Ko & \textbf{résolue} & signalée & \textbf{résolue} \\
+Alerte animations non composées & 15 élém. & \textbf{résolue} & signalée & \textbf{résolue} \\
+Navigation par agents IA & 3/3 & 3/3 & 3/3 & 3/3 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Sur mobile, le LCP passe sous le seuil de 2,5~s qui définit un « bon » LCP, grâce au
+chargement prioritaire de la première photo de recette (la mesure de 22:30 donnait
+2,0~s, celle de 13:16 2,1~s : la variation d'un test à l'autre reste de cet ordre). Sur
+ordinateur, la page atteignait déjà 100 ; le LCP gagne encore 0,1~s. Les alertes sur le
+cache et sur les animations ont disparu dans les deux cas. PageSpeed signale encore une
+économie possible sur la taille des images de cartes (135~Ko sur mobile) : le réseau
+d'images de Jetpack ne propose pas de format intermédiaire entre 300 et 768~pixels, ce
+qu'il faudrait ajouter pour aller plus loin.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.48\linewidth]{img/psi-mobile-apres-scores.jpg}\hfill
+    \includegraphics[width=0.48\linewidth]{img/psi-bureau-apres-scores.jpg}\\[0.6em]
+    \includegraphics[width=0.48\linewidth]{img/psi-mobile-apres-metriques.jpg}\hfill
+    \includegraphics[width=0.48\linewidth]{img/psi-bureau-apres-metriques.jpg}
+    \caption{PageSpeed Insights après optimisation : mobile (à gauche) et ordinateur (à droite).\\
+    {\color{gris}\footnotesize Source : \url{https://pagespeed.web.dev}, analyse du 6 décembre 2026, 13:16.}}
+\end{figure}
+
+\subsubsection{Un incident révélé par la mesure : le contenu mixte}
+
+Une mesure faite le 6 décembre à 12:50, avant celle ci-dessus, donnait sur ordinateur un
+score Performance de 76, des « Bonnes pratiques » à 73 et un CLS de 0,887. PageSpeed
+signalait 12 requêtes non sécurisées : la page d'accueil gardée en cache appelait sa
+feuille de style et ses scripts en \texttt{http://} alors qu'elle était servie en
+\texttt{https://}. Le navigateur bloque ce « contenu mixte » ; la page s'affichait donc
+sans mise en forme, d'où le grand décalage de mise en page.
+
+La cause : WordPress construit l'adresse des fichiers selon le protocole de la requête.
+Une visite en \texttt{http://} avait produit une page avec des liens \texttt{http://}, et
+le cache de Jetpack Boost l'a ensuite servie à tous les visiteurs. J'ai vidé le cache et
+ajouté à l'extension une redirection permanente (301) de toute requête \texttt{http://}
+vers \texttt{https://}, faite avant la construction de la page : une redirection n'étant
+jamais mise en cache, une page « http » ne peut plus y entrer. La mesure de 13:16 confirme
+le retour à la normale (100 en « Bonnes pratiques », CLS de 0,007).
+
+\subsection{Référencement par les moteurs de recherche IA}\label{sec:geo}
+
+Les assistants d'IA (ChatGPT, Perplexity, Claude, Copilot) et les AI Overviews de Google
+répondent en citant des pages web. Pour être cité, un site doit d'abord être trouvé et
+lu par leurs robots. Google précise qu'il n'existe pas d'optimisation spéciale pour ses
+fonctions d'IA : les bonnes pratiques du référencement classique s'appliquent, la page
+doit être indexée et pouvoir s'afficher avec un extrait, et le contenu doit rester exact
+et à jour. Les autres assistants s'appuient sur leurs propres robots et, pour ChatGPT et
+Copilot, en grande partie sur l'index de Bing.
+
+\begin{table}[H]
+\centering
+\caption{Actions pour les moteurs de recherche IA.}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4cm}L}
+\toprule
+\rowcolor{cremefonce}
+\textbf{Action} & \textbf{Effet} \\
+\midrule
+robots.txt ouvert & Les robots de ChatGPT, Perplexity, Claude, Gemini, Apple, Copilot et Mistral sont nommés et autorisés ; seules l'administration et les pages personnelles sont fermées ; le sitemap est signalé. Une règle \texttt{.htaccess} remplace le robots.txt par défaut d'Infomaniak (délai de 10~s entre deux pages, sans sitemap). \\
+IndexNow (protocole de Bing pour signaler les pages nouvelles ou modifiées) & Chaque publication ou modification est signalée immédiatement à Bing et aux moteurs partenaires, au lieu d'attendre leur prochain passage. \\
+Search Console et Bing Webmaster Tools & Sitemap envoyé, indexation de l'accueil et des recettes principales demandée. \\
+Données structurées & \emph{Recipe}, \emph{QAPage}, \emph{Organization} avec logo, fil d'Ariane : le contenu est compris sans ambiguïté. \\
+llms.txt et pages Markdown & Le fichier \texttt{llms.txt} résume le site pour les IA, un peu comme \texttt{robots.txt} pour les robots ; chaque recette et question existe aussi en version texte simple, lisible directement par un assistant. \\
+WebMCP & Proposition de norme qui permet à un site d'offrir des actions aux agents IA du navigateur. AfroTable propose la recherche et la lecture des recettes (3/3 au test « navigation agentique » de PageSpeed, qui vérifie qu'un agent IA peut utiliser la page). \\
+Réponses directes & Chaque recette commence par une phrase qui définit le plat, suivie des temps, des portions, des ingrédients et des étapes numérotées ; la rubrique Questions répond aux questions fréquentes. \\
+Auteur et date visibles & Chaque recette et question indique « Par AfroTable · Mise à jour le … », en accord avec les champs \texttt{author} et \texttt{dateModified} du balisage. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Aucun moteur ne garantit d'afficher ou de citer un site : ces actions rendent AfroTable
+accessible et compréhensible, la visibilité dépend ensuite de la qualité du contenu et
+des liens que le site recevra.
+
+\subsection{Résultats}
+
+Un audit de toutes les pages du site, avant et après les optimisations, donne les
+résultats suivants :
+
+\begin{table}[H]
+\centering
+\caption{Audit SEO avant et après (4 décembre 2026).}
+\small
+\begin{tabularx}{\linewidth}{L>{\centering\arraybackslash}p{2.6cm}>{\centering\arraybackslash}p{2.6cm}}
+\toprule
+\rowcolor{cremefonce}
+\textbf{Indicateur} & \textbf{Avant} & \textbf{Après} \\
+\midrule
+Adresses dans le plan du site & 0 & 56 \\
+Liens du menu menant à une erreur 404 & 3 & 0 \\
+Adresses canoniques menant à une page en erreur & 2 & 0 \\
+Pages inexistantes répondant comme une vraie page & 2 & 0 \\
+Accueils traduits indexables (contenu en double) & 3 & 0 \\
+Listes (pays, catégories, étiquettes) avec description & 0 sur 30 & 30 sur 30 \\
+Photos de plats avec texte alternatif & une minorité & 104 sur 104 \\
+Pages avec image de partage & recettes seulement & 56 sur 56 \\
+Image de partage de l'accueil conforme (JPEG 1200 × 630) & non & oui \\
+Recettes avec une image de partage conforme (JPEG 1200 × 630) & aucune & toutes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+État final des 56 pages du plan du site : toutes répondent sans erreur, chacune a un
+seul H1, un fil d'Ariane structuré et une description ; 54 ont une description de 70 à
+160 caractères ; toutes les recettes ont des données \emph{Recipe} et comptent en moyenne
+433 mots. Toutes ont une image de partage.
+
+\begin{encadre}[Limite et suivi]
+Ces résultats mesurent la qualité technique, pas encore les positions dans Google : le
+site vient seulement d'être mis en ligne. Je suivrai dans la Search Console, toutes les
+deux semaines, les impressions, les clics et la position
+moyenne pour les mots-clés du tableau ci-dessus. Je testerai aussi les fiches dans
+l'outil de test des résultats enrichis de Google. Les prochaines améliorations : les
+photos des recettes qui n'en ont pas encore, un texte d'introduction visible sur les pages pays,
+et une page « Où trouver les ingrédients », d'abord en Suisse, puis dans les autres pays
+de la diaspora.
+\end{encadre}
+
+% -----------------------------------------------------
+\section{Questions du projet}
+% -----------------------------------------------------
+
+\subsection{Aurais-je pu réaliser AfroTable avec Joomla ou Drupal ?}
+
+Oui, techniquement. Infomaniak permet d'installer en quelques clics Joomla, Drupal et
+d'autres applications sur ses offres d'hébergement Web payantes, au même titre que
+WordPress. Les trois sont des CMS libres écrits en PHP.
+
+\begin{itemize}
+    \item \textbf{Drupal} aurait même été très adapté au modèle de données : il permet de
+          créer dans son cœur des types de contenus (« Recette »), des champs et des
+          taxonomies, et le multilingue y est intégré sans extension. En contrepartie, sa
+          courbe d'apprentissage est nettement plus raide, et il vise plutôt les gros sites
+          institutionnels.
+    \item \textbf{Joomla} offre plus de structure que WordPress à l'installation et gère
+          aussi le multilingue, mais sa communauté et son catalogue d'extensions sont plus
+          petits, et son usage est en recul.
+\end{itemize}
+
+\textbf{Conclusion} : le projet aurait été réalisable avec les deux, mais WordPress reste
+le choix le plus pertinent ici. C'est le CMS imposé par le cours, le plus répandu (donc
+le plus documenté et le plus demandé par les clients), et son éditeur de blocs est simple
+pour la personne qui ajoute les recettes. Les limites de WordPress (types de contenus,
+multilingue) ont été comblées par l'extension sur mesure et par Polylang.
+
+\subsection{Jetpack Boost améliore-t-il la performance d'AfroTable ?}\label{sec:jetpack}
+
+\subsubsection{Ce que fait Jetpack Boost}
+
+Une amie m'a recommandé Jetpack Boost pour accélérer le site, en me conseillant de
+faire une sauvegarde complète avant de l'installer. Jetpack Boost est une extension de
+performance éditée par Automattic. Sa version
+gratuite propose notamment :
+
+\begin{itemize}
+    \item \textbf{Optimiser le chargement du CSS} (CSS critique) : elle repère les styles
+          nécessaires à l'affichage du haut de la page, les place en premier et reporte le
+          reste. Dans la version gratuite, ce CSS doit être régénéré à la main après des
+          changements importants ; la régénération automatique est payante ;
+    \item \textbf{Différer le JavaScript non essentiel} après le chargement de la page ;
+    \item \textbf{Concaténer et minifier} les fichiers CSS et JavaScript pour réduire le
+          nombre et la taille des requêtes ;
+    \item \textbf{Mettre en cache les pages} sous forme de fichiers statiques ;
+    \item afficher un \textbf{score de vitesse} pour mesurer l'effet des réglages.
+\end{itemize}
+
+\subsubsection{Précaution : la sauvegarde}
+
+Ce conseil de sauvegarde est justifié : une extension
+d'optimisation modifie la manière dont les styles et les scripts sont servis, et peut
+casser l'affichage. Avant le test, j'ai exporté le site complet (fichiers et base de
+données, environ 145~Mo) avec All-in-One WP Migration, et j'ai mené le test en local.
+
+\subsubsection{Installation et réglages}
+
+Jetpack Boost s'installe depuis \emph{Extensions → Ajouter}. Le test a été fait avant la
+mise en ligne, sur le site local. Dès l'ouverture, un message indiquait donc que le site
+n'est pas public : le \textbf{score de vitesse}, l'optimisation de
+l'image LCP et le réseau d'images de Jetpack passent par les serveurs de Jetpack, qui
+doivent pouvoir atteindre le site. En local, seuls les modules qui travaillent sur le
+serveur ou dans le navigateur de l'administrateur fonctionnent.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{jetpack-boost-reglages.jpg}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{jetpack-boost-actif.jpg}
+    \end{minipage}
+    \caption{Jetpack Boost avant activation (à gauche, avec l'avertissement « site non
+    public ») et après activation des modules (à droite).\\{\color{gris}\footnotesize
+    Source : administration WordPress d'AfroTable, extension Jetpack Boost.}}
+\end{figure}
+
+J'ai activé les cinq modules gratuits utilisables en local :
+
+\begin{itemize}
+    \item \textbf{CSS critiques} (génération manuelle) : 10 fichiers générés, un a échoué ;
+    \item \textbf{Pages du site en cache} ;
+    \item \textbf{Différer le JavaScript non essentiel} ;
+    \item \textbf{Concaténer les scripts JavaScript} et \textbf{Concaténer CSS}.
+\end{itemize}
+
+\subsubsection{Protocole de mesure}
+
+Lighthouse et le score de Jetpack ne peuvent pas atteindre un site local. J'ai donc mesuré
+directement dans le navigateur, avec l'API de performance (\emph{Navigation Timing},
+\emph{Paint Timing}, \emph{Largest Contentful Paint}, \emph{Layout Shift}) :
+
+\begin{enumerate}
+    \item visiteur \textbf{non connecté} (le cache de Boost ne s'applique pas aux
+          administrateurs), écran mobile de 375 × 812 px ;
+    \item cinq chargements par page, en retenant la \textbf{médiane} ;
+    \item mêmes mesures sur l'accueil et la fiche Ndolé royale, \textbf{sans} puis
+          \textbf{avec} les modules de Boost.
+\end{enumerate}
+
+\subsubsection{Résultats}
+
+\begin{table}[H]
+\centering
+\caption{Mesures en local, médiane de cinq chargements (mobile, visiteur non connecté).}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{5.2cm}CCCC}
+\toprule
+\rowcolor{cremefonce}
+\textbf{Mesure} & \textbf{Accueil sans} & \textbf{Accueil avec} & \textbf{Recette sans} & \textbf{Recette avec} \\
+\midrule
+Temps de réponse du serveur (TTFB)   & 67 ms  & \textbf{6 ms}  & 75 ms  & \textbf{6 ms} \\
+First Contentful Paint (FCP)         & 104 ms & \textbf{40 ms} & 124 ms & \textbf{48 ms} \\
+Largest Contentful Paint (LCP)       & 104 ms & \textbf{40 ms} & 124 ms & \textbf{48 ms} \\
+Cumulative Layout Shift (CLS)        & 0      & 0              & 0      & 0 \\
+Requêtes                             & 17     & 17             & 19     & 19 \\
+Fichiers JavaScript                  & 10     & 10             & 12     & 12 \\
+Taille du HTML                       & 90 Ko  & 113 Ko         & 121 Ko & 155 Ko \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+J'ai aussi vérifié que tout fonctionne avec Boost : filtres de l'accueil, recherche,
+carnet, mode sombre et ajustement des portions.
+
+\subsubsection{Analyse}
+
+\begin{itemize}
+    \item \textbf{Le cache de pages fait presque tout le gain.} WordPress n'a plus besoin
+          de construire la page à chaque visite : le serveur répond en 6~ms au lieu de
+          70~ms, et le premier affichage est 2,5 fois plus rapide. Seul le premier
+          visiteur après une modification paie le temps de construction.
+    \item \textbf{Les CSS critiques alourdissent le HTML} d'environ 25 à 35~Ko, car les
+          styles du haut de page sont recopiés dans chaque page. En local, l'effet est
+          invisible ; sur une connexion mobile lente, ils permettent d'afficher la page
+          avant la fin du téléchargement de la feuille de style.
+    \item \textbf{La concaténation et le report du JavaScript n'ont rien changé} : le
+          nombre de requêtes est identique, car les scripts d'AfroTable sont déjà
+          chargés en différé et accompagnés de leurs traductions, ce qui les exclut de
+          la concaténation.
+    \item \textbf{Aucun décalage de mise en page} (CLS à 0), avec ou sans Boost : les
+          dimensions des images et des éléments dynamiques étaient déjà réservées.
+    \item \textbf{Limites du test} : en local, il n'y a pas de latence réseau ; les écarts
+          absolus sont donc faibles. Sur l'hébergement Infomaniak, le gain du cache
+          devrait être plus visible, car la construction de la page y coûte davantage.
+\end{itemize}
+
+\subsubsection{Conclusion : je garde Jetpack Boost}
+
+Je \textbf{garde} Jetpack Boost, pour son cache de pages et ses CSS critiques, et je
+désactive la concaténation, qui n'apporte rien. Deux contraintes sont à retenir :
+\begin{itemize}
+    \item après chaque changement de design, il faut \textbf{régénérer les CSS critiques}
+          à la main (la régénération automatique est payante) et \textbf{vider le cache} ;
+    \item depuis la mise en ligne, les mesures de PageSpeed Insights sur le vrai serveur
+          confirment de bons résultats (section~\ref{sec:cwv}).
+\end{itemize}
+
+% -----------------------------------------------------
+\section{Bilan et perspectives}
+% -----------------------------------------------------
+
+\subsection*{Objectifs atteints}
+
+AfroTable est en ligne à l'adresse \url{https://afrotable.ch} avec ses premières recettes, une
+rubrique de questions et les outils prévus au départ : calcul des portions, liste de
+courses et filtres par régime. Les mesures faites après la mise en ligne vont dans le
+même sens :
+
+\begin{itemize}
+    \item PageSpeed Insights donne 99 sur mobile et 100 sur ordinateur en performance,
+          et 100 en accessibilité, bonnes pratiques et SEO (section~\ref{sec:cwv}) ;
+    \item le test des résultats enrichis valide les questions-réponses et le fil
+          d'Ariane sur l'adresse réelle (section~\ref{sec:qa}) ;
+    \item le site est validé dans la Search Console et le plan du site y est envoyé ;
+    \item une fiche d'établissement Google et le balisage du logo complètent
+          la présence de la marque (sections~\ref{sec:gbp} et~\ref{sec:logo}).
+\end{itemize}
+
+Ces chiffres mesurent la qualité technique. Il est encore trop tôt pour savoir si les
+recettes se placeront bien dans Google : ce sera visible dans la Search Console au cours
+des prochains mois.
+
+\subsection*{Difficultés rencontrées}
+
+\begin{itemize}
+    \item \textbf{La mise en ligne.} Elle a fait réapparaître Yoast SEO, resté actif sur
+          la copie locale, ce qui doublait les données structurées. Il a fallu le
+          supprimer et vider le cache avant de refaire les tests.
+    \item \textbf{Le contenu mixte.} Une page mise en cache appelait ses fichiers en
+          \texttt{http://} et s'affichait sans mise en forme. J'ai compris la cause en
+          lisant le rapport de PageSpeed, puis ajouté une redirection vers
+          \texttt{https://}.
+    \item \textbf{La fiche Google.} Les règles de Google ne prévoient pas vraiment ce
+          cas, puisqu'un blog de recettes n'accueille pas de clients. J'ai choisi de
+          rester honnête (adresse masquée, aucune information inventée) en sachant que
+          la fiche pourrait être refusée.
+    \item \textbf{Les tests en local.} Plusieurs outils (Site Kit, aperçus de partage,
+          Jetpack Boost) ne fonctionnent qu'avec un site public. Certaines vérifications
+          ont donc dû attendre la mise en ligne.
+\end{itemize}
+
+\subsection*{Utilisation de l'IA}
+
+J'ai utilisé Claude (Anthropic) pour préparer le contenu des personas, et Google Gemini
+pour les portraits fictifs et les photos de plats (section~\ref{sec:images}). L'IA m'a
+fait gagner du temps, mais j'ai dû relire et corriger chaque texte, et choisir moi-même
+les images à garder. Les photos de plats posent une vraie limite : elles partent
+d'images trouvées sur Google, dont les droits ne sont pas vérifiés. Pour une
+exploitation durable, il faudrait les remplacer par mes propres photos.
+
+\subsection*{Ce que j'ai appris}
+
+J'ai appris à structurer un contenu avant de le mettre en page, à développer un thème
+bloc et une extension WordPress, et à tenir compte de l'accessibilité et de la
+performance dès la conception. Le projet m'a aussi montré qu'un bon score en local ne
+suffit pas : seules les mesures sur le vrai serveur ont révélé le problème de contenu
+mixte.
+
+\subsection*{Prochaines étapes}
+
+\begin{itemize}
+    \item remplacer les photos de plats par mes propres photos et ajouter la mention
+          « Vecteezy.com » exigée par la licence du logo ;
+    \item enrichir le catalogue (une recette par pays, puis par région) ;
+    \item publier des histoires culinaires et des rencontres avec des cuisiniers ;
+    \item ajouter des vidéos courtes pour les gestes techniques ;
+    \item transformer le site en application installable (PWA) avec un mode hors ligne
+          pour la liste de courses.
+\end{itemize}
+
+% -----------------------------------------------------
+\section*{Sources}
+\addcontentsline{toc}{section}{Sources}
+% -----------------------------------------------------
+
+\small
+\begin{itemize}
+    \item Cocotier Market, \emph{Recettes du Cameroun} :
+          \url{https://www.cocotier-market.fr/blogs/recettes-du-cameroun}
+    \item Afrik.com, \emph{Recette} : \url{https://www.afrik.com/recette}
+    \item 196 flavors : \url{https://www.196flavors.com/}
+    \item Marmiton, recherche « africaine » :
+          \url{https://www.marmiton.org/recettes/recherche.aspx?aqt=africaine}
+    \item Vecteezy, \emph{African food restaurant logo vector illustration} (n° 25437698),
+          base du logo AfroTable : \url{https://www.vecteezy.com}
+    \item Google Gemini, génération des photos de plats et des portraits des personas :
+          \url{https://gemini.google.com}
+    \item Infomaniak, \emph{Installer une Application Web (Joomla, Drupal…)} :
+          \url{https://www.infomaniak.com/fr/support/faq/1977}
+    \item Infomaniak, \emph{Transférer un site WordPress avec All-in-One WP Migration} :
+          \url{https://www.infomaniak.com/fr/support/faq/1643}
+    \item Drupal.org, \emph{Multilingual} : \url{https://www.drupal.org/node/3100405}
+    \item Vardot, \emph{Drupal vs WordPress vs Joomla} :
+          \url{https://www.vardot.com/ideas/blog/cms-comparison}
+    \item WordPress.org, \emph{Jetpack Boost} : \url{https://wordpress.org/plugins/jetpack-boost/}
+    \item Jetpack, \emph{Improve your site speed score with Jetpack Boost} :
+          \url{https://jetpack.com/support/improve-your-site-speed-score-with-jetpack-boost/}
+    \item Jetpack, \emph{Boost} (offres gratuite et payante) : \url{https://jetpack.com/boost/}
+    \item WordPress.org, \emph{Site Kit} – forum d'assistance, vérification de propriété :
+          \url{https://wordpress.org/support/topic/your-site-may-not-be-ready-for-site-kit-verify-site-ownership-fails/}
+    \item WordPress.org, \emph{The SEO Framework} : \url{https://wordpress.org/plugins/autodescription/}
+    \item WordPress.org, \emph{Slim SEO} : \url{https://wordpress.org/plugins/slim-seo/}
+    \item Afrik.com, \emph{Recette du Ndolé à la viande} : \url{https://www.afrik.com/ndole-a-la-viande}
+    \item NKOSI, \emph{Recette Ndolé} : \url{https://www.nkosiagro.com/blogs/culture-africaine/recette-ndole}
+    \item Cameroun24, \emph{La recette du Ndolé} : \url{https://cameroun24.net/article/23613-la-recette-du-ndole.html}
+    \item Île aux épices, \emph{Poulet DG} : \url{https://ileauxepices.com/blog/2016/10/28/recette-poulet-dg-camerounais/wpid11742/}
+    \item Camer.be, \emph{La recette du dimanche : le Poulet DG} : \url{https://www.camer.be/83261/11:1/societe}
+    \item consoGlobe, \emph{Le jus de bissap, un nectar africain} : \url{https://www.consoglobe.com/?p=293367}
+    \item Du bocal à l'assiette, \emph{Sirop de bissap} : \url{https://dubocalalassiette.fr/blog/comment-faire-du-sirop-de-bissap/}
+    \item Camer.be, \emph{Le Eru, plat fétiche des populations anglophones} : \url{https://www.camer.be/fait-curieux/le-saviez-vous/cameroon-le-eru-le-plat-fetiche-des-populations-anglophones-du-cameroun.html}
+    \item LinkedIn, \emph{Make your website shareable on LinkedIn} : \url{https://www.linkedin.com/help/linkedin/answer/46687}
+    \item Meta for Developers, \emph{Images in Link Shares} : \url{https://developers.facebook.com/docs/sharing/webmasters/images}
+    \item Meta for Developers, \emph{Sharing Best Practices} : \url{https://developers.facebook.com/documentation/sharing/best-practices}
+    \item Google, \emph{Business eligibility and ownership guidelines} : \url{https://support.google.com/business/answer/13763036}
+    \item Google, \emph{Guidelines for representing your business on Google} : \url{https://support.google.com/business/answer/3038177}
+    \item Google, \emph{Choose a business category} : \url{https://support.google.com/business/answer/7249669}
+    \item Google Search Central, \emph{Données structurées de logo (Organization)} : \url{https://developers.google.com/search/docs/appearance/structured-data/organization?hl=fr}
+    \item Google Search Central, \emph{Données structurées de page de questions-réponses (QAPage)} : \url{https://developers.google.com/search/docs/appearance/structured-data/qapage?hl=fr}
+    \item Google, \emph{Test des résultats enrichis} : \url{https://search.google.com/test/rich-results}
+    \item Schema.org, \emph{Validateur de balisage} : \url{https://validator.schema.org/}
+    \item Google Search Central, \emph{Les fonctionnalités d'IA et votre site} : \url{https://developers.google.com/search/docs/appearance/ai-features}
+    \item Google, \emph{PageSpeed Insights} : \url{https://pagespeed.web.dev}
+    \item Recherches Google effectuées le 4 décembre 2026 : « recette ndolé camerounais », « recette poulet DG camerounais », « recettes camerounaises », « recette jus de bissap », « recette eru cameroun », « recettes africaines faciles »
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="2060" viewBox="0 0 1440 2060" font-family="Inter, Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<title>AfroTable – wireframe page d'accueil, desktop</title>
+<rect width="1440" height="2060" fill="#FFFFFF"/>
+<g id="En-tête">
+<rect x="0" y="0" width="1440" height="80" rx="0" fill="#FFFFFF"/>
+<line x1="0" y1="80" x2="1440" y2="80" stroke="#BDBDBD"/>
+<path d="M130.8 23.8 L142.32 24.88 L145.92 32.8 L154.2 35.68 L148.08 44.32 L143.76 56.199999999999996 L138.72 55.120000000000005 L135.84 42.879999999999995 L124.32 38.56 L121.8 30.64 Z" fill="#E6E6E6" stroke="#1F1F1F" stroke-width="1.5"/>
+<text x="166" y="46.480000000000004" font-size="20" font-weight="700" fill="#1F1F1F" text-anchor="start">AfroTable</text>
+<text x="470" y="46" font-size="15" font-weight="500" fill="#1F1F1F" text-anchor="start">Recettes</text>
+<text x="578.8" y="46" font-size="15" font-weight="500" fill="#1F1F1F" text-anchor="start">Pays &amp; régions</text>
+<text x="739.1999999999999" y="46" font-size="15" font-weight="500" fill="#1F1F1F" text-anchor="start">Questions</text>
+<text x="856.5999999999999" y="46" font-size="15" font-weight="500" fill="#1F1F1F" text-anchor="start">À propos</text>
+<rect x="1000" y="22" width="240" height="38" rx="19" fill="#F3F3F3" stroke="#BDBDBD" stroke-width="1"/>
+<circle cx="1022.4" cy="39.4" r="6.0" fill="none" stroke="#1F1F1F" stroke-width="1.6"/>
+<line x1="1026.8" y1="43.8" x2="1032.4" y2="49.400000000000006" stroke="#1F1F1F" stroke-width="1.6"/>
+<text x="1044" y="46" font-size="14" font-weight="400" fill="#6B6B6B" text-anchor="start">Rechercher une recette</text>
+<rect x="1196" y="30" width="34" height="22" rx="5" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<text x="1213" y="45" font-size="11" font-weight="500" fill="#6B6B6B" text-anchor="middle">⌘K</text>
+<circle cx="1282.0" cy="36.4" r="4.800000000000001" fill="none" stroke="#1F1F1F" stroke-width="1.6"/>
+<path d="M1273.6 50.8 Q1282.0 40.0 1290.4 50.8" fill="none" stroke="#1F1F1F" stroke-width="1.6"/>
+<text x="1300" y="46" font-size="14" font-weight="500" fill="#1F1F1F" text-anchor="start">Connexion</text>
+<circle cx="90" cy="40" r="13" fill="#2F6FEB"/>
+<text x="90" y="44.5" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+</g>
+<g id="Hero">
+<rect x="0" y="80" width="1440" height="560" rx="0" fill="#F3F3F3"/>
+<text x="120" y="230" font-size="56" font-weight="750" fill="#1F1F1F" text-anchor="start">L’Afrique se raconte</text>
+<text x="120" y="294" font-size="56" font-weight="750" fill="#1F1F1F" text-anchor="start">aussi dans l’assiette.</text>
+<text x="120" y="346" font-size="20" font-weight="500" fill="#6B6B6B" text-anchor="start">Des saveurs, des histoires et des traditions à découvrir.</text>
+<rect x="120" y="380" width="520" height="10" rx="4" fill="#E6E6E6"/>
+<rect x="120" y="398" width="500" height="10" rx="4" fill="#E6E6E6"/>
+<rect x="120" y="416" width="360" height="10" rx="4" fill="#E6E6E6"/>
+<rect x="120" y="460" width="210" height="52" rx="8" fill="#1F1F1F"/>
+<text x="225.0" y="491.04" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Voir les recettes</text>
+<rect x="346" y="460" width="230" height="52" rx="8" fill="#FFFFFF" stroke="#1F1F1F" stroke-width="1"/>
+<text x="461.0" y="491.04" font-size="14" font-weight="600" fill="#1F1F1F" text-anchor="middle">Cuisiner avec mon frigo</text>
+<circle cx="1080" cy="360" r="190" fill="#E6E6E6" stroke="#BDBDBD"/>
+<path d="M945.6510000000001 225.651 L1214.349 494.349 M1214.349 225.651 L945.6510000000001 494.349" stroke="#BDBDBD"/>
+<rect x="1031.2" y="349" width="97.6" height="22" rx="11" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<text x="1080" y="364" font-size="11" font-weight="400" fill="#6B6B6B" text-anchor="middle">Ndolé (lien)</text>
+<circle cx="915" cy="225" r="80" fill="#E6E6E6" stroke="#BDBDBD"/>
+<path d="M858.432 168.43200000000002 L971.568 281.568 M971.568 168.43200000000002 L858.432 281.568" stroke="#BDBDBD"/>
+<rect x="879.8" y="214" width="70.4" height="22" rx="11" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<text x="915" y="229" font-size="11" font-weight="400" fill="#6B6B6B" text-anchor="middle">Plantain</text>
+<circle cx="895" cy="420" r="74" fill="#E6E6E6" stroke="#BDBDBD"/>
+<path d="M842.6746 367.6746 L947.3254 472.3254 M947.3254 367.6746 L842.6746 472.3254" stroke="#BDBDBD"/>
+<rect x="876.8" y="409" width="36.4" height="22" rx="11" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<text x="895" y="424" font-size="11" font-weight="400" fill="#6B6B6B" text-anchor="middle">Riz</text>
+<circle cx="990" cy="560" r="72" fill="#E6E6E6" stroke="#BDBDBD"/>
+<path d="M939.0888 509.0888 L1040.9112 610.9112 M1040.9112 509.0888 L939.0888 610.9112" stroke="#BDBDBD"/>
+<rect x="961.6" y="549" width="56.8" height="22" rx="11" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<text x="990" y="564" font-size="11" font-weight="400" fill="#6B6B6B" text-anchor="middle">Miondo</text>
+<circle cx="90" cy="220" r="13" fill="#2F6FEB"/>
+<text x="90" y="224.5" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<circle cx="1290" cy="180" r="13" fill="#2F6FEB"/>
+<text x="1290" y="184.5" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+</g>
+<g id="Recettes">
+<text x="120" y="740" font-size="36" font-weight="750" fill="#1F1F1F" text-anchor="start">Recettes</text>
+<text x="120" y="772" font-size="16" font-weight="400" fill="#6B6B6B" text-anchor="start">Les plats, desserts et boissons d’Afrique, expliqués pas à pas.</text>
+<rect x="120" y="796" width="62.16" height="34" rx="17.0" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<text x="151.07999999999998" y="817.68" font-size="13" font-weight="500" fill="#1F1F1F" text-anchor="middle">Tout</text>
+<rect x="192.16" y="796" width="99.86" height="34" rx="17.0" fill="#1F1F1F" stroke="#1F1F1F" stroke-width="1"/>
+<text x="242.09" y="817.68" font-size="13" font-weight="500" fill="#FFFFFF" text-anchor="middle">Plats  11</text>
+<rect x="302.02" y="796" width="114.94" height="34" rx="17.0" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<text x="359.49" y="817.68" font-size="13" font-weight="500" fill="#1F1F1F" text-anchor="middle">Desserts  3</text>
+<rect x="426.96" y="796" width="114.94" height="34" rx="17.0" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<text x="484.42999999999995" y="817.68" font-size="13" font-weight="500" fill="#1F1F1F" text-anchor="middle">Boissons  7</text>
+<text x="1320" y="818" font-size="15" font-weight="600" fill="#1F1F1F" text-anchor="end">Toutes les recettes →</text>
+<circle cx="90" cy="813" r="13" fill="#2F6FEB"/>
+<text x="90" y="817.5" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<rect x="120.0" y="860" width="378.6666666666667" height="336" rx="12" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<rect x="120.0" y="860" width="378.6666666666667" height="250" rx="12" fill="#E6E6E6" stroke="#BDBDBD" stroke-width="1"/>
+<path d="M120.0 860 L498.6666666666667 1110 M498.6666666666667 860 L120.0 1110" stroke="#BDBDBD" stroke-width="1"/>
+<rect x="132.0" y="1124" width="76" height="20" rx="10" fill="#F3F3F3"/>
+<text x="170.0" y="1138" font-size="11" font-weight="500" fill="#6B6B6B" text-anchor="middle">Cameroun</text>
+<text x="132.0" y="1166" font-size="16" font-weight="650" fill="#1F1F1F" text-anchor="start">Ndolé royale</text>
+<text x="132.0" y="1186" font-size="12" font-weight="400" fill="#6B6B6B" text-anchor="start">2 h 10 · Moyen</text>
+<rect x="530.6666666666667" y="860" width="378.6666666666667" height="336" rx="12" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<rect x="530.6666666666667" y="860" width="378.6666666666667" height="250" rx="12" fill="#E6E6E6" stroke="#BDBDBD" stroke-width="1"/>
+<path d="M530.6666666666667 860 L909.3333333333335 1110 M909.3333333333335 860 L530.6666666666667 1110" stroke="#BDBDBD" stroke-width="1"/>
+<rect x="542.6666666666667" y="1124" width="76" height="20" rx="10" fill="#F3F3F3"/>
+<text x="580.6666666666667" y="1138" font-size="11" font-weight="500" fill="#6B6B6B" text-anchor="middle">Cameroun</text>
+<text x="542.6666666666667" y="1166" font-size="16" font-weight="650" fill="#1F1F1F" text-anchor="start">Poulet DG</text>
+<text x="542.6666666666667" y="1186" font-size="12" font-weight="400" fill="#6B6B6B" text-anchor="start">1 h 15 · Moyen</text>
+<rect x="941.3333333333334" y="860" width="378.6666666666667" height="336" rx="12" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<rect x="941.3333333333334" y="860" width="378.6666666666667" height="250" rx="12" fill="#E6E6E6" stroke="#BDBDBD" stroke-width="1"/>
+<path d="M941.3333333333334 860 L1320.0 1110 M1320.0 860 L941.3333333333334 1110" stroke="#BDBDBD" stroke-width="1"/>
+<rect x="953.3333333333334" y="1124" width="76" height="20" rx="10" fill="#F3F3F3"/>
+<text x="991.3333333333334" y="1138" font-size="11" font-weight="500" fill="#6B6B6B" text-anchor="middle">Cameroun</text>
+<text x="953.3333333333334" y="1166" font-size="16" font-weight="650" fill="#1F1F1F" text-anchor="start">Achu (taro sauce jaune)</text>
+<text x="953.3333333333334" y="1186" font-size="12" font-weight="400" fill="#6B6B6B" text-anchor="start">2 h 45 · Difficile</text>
+<rect x="120.0" y="1232" width="378.6666666666667" height="336" rx="12" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<rect x="120.0" y="1232" width="378.6666666666667" height="250" rx="12" fill="#E6E6E6" stroke="#BDBDBD" stroke-width="1"/>
+<path d="M120.0 1232 L498.6666666666667 1482 M498.6666666666667 1232 L120.0 1482" stroke="#BDBDBD" stroke-width="1"/>
+<rect x="132.0" y="1496" width="76" height="20" rx="10" fill="#F3F3F3"/>
+<text x="170.0" y="1510" font-size="11" font-weight="500" fill="#6B6B6B" text-anchor="middle">Cameroun</text>
+<text x="132.0" y="1538" font-size="16" font-weight="650" fill="#1F1F1F" text-anchor="start">Poisson braisé</text>
+<text x="132.0" y="1558" font-size="12" font-weight="400" fill="#6B6B6B" text-anchor="start">1 h 25 · Facile</text>
+<rect x="530.6666666666667" y="1232" width="378.6666666666667" height="336" rx="12" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<rect x="530.6666666666667" y="1232" width="378.6666666666667" height="250" rx="12" fill="#E6E6E6" stroke="#BDBDBD" stroke-width="1"/>
+<path d="M530.6666666666667 1232 L909.3333333333335 1482 M909.3333333333335 1232 L530.6666666666667 1482" stroke="#BDBDBD" stroke-width="1"/>
+<rect x="542.6666666666667" y="1496" width="76" height="20" rx="10" fill="#F3F3F3"/>
+<text x="580.6666666666667" y="1510" font-size="11" font-weight="500" fill="#6B6B6B" text-anchor="middle">Cameroun</text>
+<text x="542.6666666666667" y="1538" font-size="16" font-weight="650" fill="#1F1F1F" text-anchor="start">Eru</text>
+<text x="542.6666666666667" y="1558" font-size="12" font-weight="400" fill="#6B6B6B" text-anchor="start">1 h 20 · Moyen</text>
+<rect x="941.3333333333334" y="1232" width="378.6666666666667" height="336" rx="12" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+<rect x="941.3333333333334" y="1232" width="378.6666666666667" height="250" rx="12" fill="#E6E6E6" stroke="#BDBDBD" stroke-width="1"/>
+<path d="M941.3333333333334 1232 L1320.0 1482 M1320.0 1232 L941.3333333333334 1482" stroke="#BDBDBD" stroke-width="1"/>
+<rect x="953.3333333333334" y="1496" width="76" height="20" rx="10" fill="#F3F3F3"/>
+<text x="991.3333333333334" y="1510" font-size="11" font-weight="500" fill="#6B6B6B" text-anchor="middle">Cameroun</text>
+<text x="953.3333333333334" y="1538" font-size="16" font-weight="650" fill="#1F1F1F" text-anchor="start">Okok sucré</text>
+<text x="953.3333333333334" y="1558" font-size="12" font-weight="400" fill="#6B6B6B" text-anchor="start">35 min · Facile</text>
+<circle cx="90" cy="880" r="13" fill="#2F6FEB"/>
+<text x="90" y="884.5" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<rect x="590.0" y="1620" width="260" height="50" rx="8" fill="#FFFFFF" stroke="#1F1F1F" stroke-width="1"/>
+<text x="720.0" y="1650.04" font-size="14" font-weight="600" fill="#1F1F1F" text-anchor="middle">Voir plus de recettes</text>
+</g>
+<g id="Pied de page">
+<rect x="0" y="1740" width="1440" height="320" rx="0" fill="#1F1F1F"/>
+<path d="M129.6 1791.6 L139.84 1792.56 L143.04 1799.6 L150.4 1802.16 L144.96 1809.84 L141.12 1820.4 L136.64 1819.44 L134.08 1808.56 L123.84 1804.72 L121.6 1797.68 Z" fill="#E6E6E6" stroke="#1F1F1F" stroke-width="1.5"/>
+<text x="164" y="1814" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="start">AfroTable</text>
+<text x="120" y="1860" font-size="14" font-weight="400" fill="#CFCFCF" text-anchor="start">L’Afrique se raconte aussi dans l’assiette.</text>
+<text x="620" y="1810" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">Explorer</text>
+<text x="620" y="1844" font-size="14" font-weight="400" fill="#CFCFCF" text-anchor="start">Recettes</text>
+<text x="620" y="1874" font-size="14" font-weight="400" fill="#CFCFCF" text-anchor="start">Pays &amp; régions</text>
+<text x="620" y="1904" font-size="14" font-weight="400" fill="#CFCFCF" text-anchor="start">Ingrédients</text>
+<text x="620" y="1934" font-size="14" font-weight="400" fill="#CFCFCF" text-anchor="start">Questions</text>
+<text x="860" y="1810" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">Régions</text>
+<text x="860" y="1844" font-size="14" font-weight="400" fill="#CFCFCF" text-anchor="start">Afrique centrale</text>
+<text x="860" y="1874" font-size="14" font-weight="400" fill="#CFCFCF" text-anchor="start">Afrique de l’Ouest</text>
+<text x="860" y="1904" font-size="14" font-weight="400" fill="#CFCFCF" text-anchor="start">Afrique de l’Est</text>
+<text x="860" y="1934" font-size="14" font-weight="400" fill="#CFCFCF" text-anchor="start">Afrique du Nord</text>
+<text x="1100" y="1810" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="start">AfroTable</text>
+<text x="1100" y="1844" font-size="14" font-weight="400" fill="#CFCFCF" text-anchor="start">À propos</text>
+<text x="1100" y="1874" font-size="14" font-weight="400" fill="#CFCFCF" text-anchor="start">Contact</text>
+<text x="1100" y="1904" font-size="14" font-weight="400" fill="#CFCFCF" text-anchor="start">Rechercher</text>
+<line x1="120" y1="1990" x2="1320" y2="1990" stroke="#555555"/>
+<text x="120" y="2026" font-size="13" font-weight="400" fill="#AFAFAF" text-anchor="start">© 2026 AfroTable. Projet web, HEIG-VD.</text>
+<text x="1020" y="2026" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="start">FR</text>
+<text x="1056" y="2026" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="start">EN</text>
+<text x="1092" y="2026" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="start">DE</text>
+<text x="1128" y="2026" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="start">IT</text>
+<path d="M1192.4 2012.4 A8.0 8.0 0 1 0 1198.0 2022.4 A6.0 6.0 0 0 1 1192.4 2012.4 Z" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+<text x="1208" y="2026" font-size="13" font-weight="400" fill="#FFFFFF" text-anchor="start">Mode sombre</text>
+<circle cx="90" cy="1810" r="13" fill="#2F6FEB"/>
+<text x="90" y="1814.5" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+</g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpmZWNiYmYwNS0xZjQ5LTQ3MDYtYTQ0Mi01NDEwZjNkMzAyNjAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaAufsICUtL1Se0bt6EfLEN0AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDozYTIxMzI1MS1kODJmLTQ1YzQtYTkwMy0xNDI3ZWFjYWMyZWFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo0UCTxL9w8iOq/TVKOVGDGQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggQZgI+kSQgxUAcdyx0RZ03N3yruzsJjgt24d2t7i4oeOkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaKhfrZw9Uoglx2jAEFMyOt4AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIOAKX8kgbk1zs9hyDhk2yc+YUC1tahL6fPHmeIcPsVdQZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTwLZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmZlY2JiZjA1LTFmNDktNDcwNi1hNDQyLTU0MTBmM2QzMDI2MC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmZjOGQ5NWEyLWU0OTctNGE5ZS1iYTEzLTViNDgxZGVhMjNiYXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBBmAj6RJCDFQBx3LHRFnTc3fKu7OwmOC3bh3a3uLih46JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg9ZmYImjuuV4l+/9PHvlB+R9vG1GYdKrjv/p7bwx4voWiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggBrxbRfoNPL3XlBRsEVA93CYM/LkH7o6rVXZs4ED83eZ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFEs5Mw6j1gqcXD69QmCZHeOR93DEraCrzNktRjDRd1OyX4tHJ4ivsFjBa1i1ZdNxLKDSwJuIOKkbwiQiQzBPXg=</c2pa:manifest></metadata></svg>

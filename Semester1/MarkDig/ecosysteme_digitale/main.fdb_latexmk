@@ -1,5 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1795430518.01625 "main.tex" "main.pdf" "main" 1795430523.84851 0
+["pdflatex"] 1795881153.37542 "/Users/feze/HEIGVD/Ing des Medias/Cours/Semester1/MarkDig/ecosysteme_digitale/main.tex" "main.pdf" "main" 1795881158.37282 0
+  "/Users/feze/HEIGVD/Ing des Medias/Cours/Semester1/MarkDig/ecosysteme_digitale/main.tex" 1795430517.84507 71340 ba95dbd74c26fbb1e395cc7bd0763080 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1254269338 2375 baa924870cfb487815765f9094cf3728 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc" 1202520719 2840 216e6e45ad352e2456e1149f28885bee ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc" 1254269338 3031 6c4d3515bf7115d8518af1c9ab97ca44 ""
@@ -235,10 +236,10 @@
   "images/tech.png" 1792870661.33833 119883 b3f29fa2ddbf0b9dbd47a81f2419c221 ""
   "images/tiktok.png" 1795093182.23117 3194605 ac6f4e938408f005c6f967a6cbd19012 ""
   "images/youtube.png" 1792860264.15457 2228860 e830681e05e511c0d542fb81b2424cbe ""
-  "main.aux" 1795430523.72169 17502 0a40f3d555e9f7838407c7b724569ab0 "pdflatex"
-  "main.out" 1795430523.72316 8917 53b303b399d8438e6af4c6744f4e2b78 "pdflatex"
+  "main.aux" 1795881158.27102 17502 0a40f3d555e9f7838407c7b724569ab0 "pdflatex"
+  "main.out" 1795881158.27236 8917 53b303b399d8438e6af4c6744f4e2b78 "pdflatex"
   "main.tex" 1795430517.84507 71340 ba95dbd74c26fbb1e395cc7bd0763080 ""
-  "main.toc" 1795430523.72335 5097 1461a2d3089febb9475789d2de587ddc "pdflatex"
+  "main.toc" 1795881158.27259 5097 1461a2d3089febb9475789d2de587ddc "pdflatex"
   (generated)
   "main.aux"
   "main.log"

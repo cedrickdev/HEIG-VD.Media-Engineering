@@ -1,8 +1,8 @@
-PWD /Users/feze/HEIGVD/Ing des Medias/Cours/Semester1/MarkDig/ecosysteme_digitale/Rapport
+PWD /Users/feze/HEIGVD/Ing des Medias/Cours/Semester1/MarkDig/ecosysteme_digitale
 INPUT /usr/local/texlive/2026/texmf.cnf
 INPUT /usr/local/texlive/2026/texmf-dist/web2c/texmf.cnf
 INPUT /usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt
-INPUT main.tex
+INPUT /Users/feze/HEIGVD/Ing des Medias/Cours/Semester1/MarkDig/ecosysteme_digitale/main.tex
 OUTPUT main.log
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/base/article.cls
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/base/article.cls
